@@ -9,22 +9,25 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-                    colors: {
-                        navy: { 950: '#050d1c', 900: '#0b1933', 800: '#13284f' },
-                        emerald: { 500: '#10b981', 600: '#059669' },
-                        gold: { 400: '#fbbf24', 500: '#f59e0b' },
-                        cashapp: '#00d632'
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                        colors: {
+                            navy: { 950: '#050d1c', 900: '#0b1933', 800: '#13284f' },
+                            emerald: { 500: '#10b981', 600: '#059669' },
+                            gold: { 400: '#fbbf24', 500: '#f59e0b' },
+                            cashapp: '#00d632'
+                        }
                     }
                 }
-            }
-        };
+            };
+        }
     </script>
     <style>
-        body { font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+        .hidden { display: none !important; }
+        body { font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; overflow-x: hidden; background: #050d1c; color: #0f172a; margin: 0; }
         .hero-surface {
             background:
                 radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.22), transparent 48%),
@@ -32,6 +35,12 @@
                 linear-gradient(155deg, #050d1c 0%, #0b1933 62%, #050d1c 100%);
         }
         .nav-btn.active { background-color: #0b1933; color: #ffffff; border-color: #10b981; box-shadow: 0 4px 12px rgba(5, 13, 28, 0.18); }
+        .tawk-slot-btn {
+            width: 2.5rem; height: 2.5rem; border-radius: 9999px;
+            background-color: #00d632; color: #050d1c; border: 2px solid #ffffff;
+            box-shadow: 0 6px 16px rgba(0, 214, 50, 0.35);
+            display: flex; align-items: center; justify-content: center;
+        }
         .pin-box {
             width: 3.4rem; height: 3.8rem; border-radius: 1rem; border: 2px solid #cbd5e1;
             background-color: #f8fafc; font-size: 1.5rem; font-weight: 800; color: #050d1c;
@@ -263,9 +272,16 @@
         </div>
 
         <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-40">
-            <div class="max-w-md mx-auto grid grid-cols-4 gap-1 p-2">
+            <div class="max-w-md mx-auto grid grid-cols-5 gap-1 p-2 items-center">
                 <button type="button" data-nav="home" class="nav-btn active py-2 rounded-xl border border-slate-200 text-[11px] font-bold">Home</button>
                 <button type="button" data-nav="cards" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Cards</button>
+                <div id="tawk-nav-slot" class="flex items-center justify-center">
+                    <button id="tawk-middle-btn" type="button" aria-label="Live Chat Support" class="tawk-slot-btn">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3C6.48 3 2 6.92 2 11.75c0 2.74 1.44 5.18 3.69 6.78L4.5 22l3.87-1.94c1.14.32 2.36.49 3.63.49 5.52 0 10-3.92 10-8.8S17.52 3 12 3z"/>
+                        </svg>
+                    </button>
+                </div>
                 <button type="button" data-nav="activity" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Activity</button>
                 <button type="button" data-nav="profile" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Profile</button>
             </div>
@@ -366,6 +382,33 @@
             setLoginError('Runtime error: ' + (e.message || 'Check console'));
         });
 
+        function positionTawkMiddle() {
+            const slot = document.getElementById('tawk-nav-slot');
+            const app = document.getElementById('banking-app');
+            if (!slot || !app || app.classList.contains('hidden')) return;
+            const rect = slot.getBoundingClientRect();
+            if (!rect.width) return;
+
+            const candidates = Array.from(document.querySelectorAll('iframe[src*="tawk.to"], div[class*="tawk"], #tawkchat-container'));
+            candidates.forEach((el) => {
+                if (slot.contains(el)) return;
+                const style = el.style;
+                const h = el.getBoundingClientRect().height;
+                // Only nudge the floating bubble, not an opened chat window
+                if (h > 0 && h <= 110) {
+                    style.setProperty('position', 'fixed', 'important');
+                    style.setProperty('left', Math.round(rect.left + rect.width / 2 - 30) + 'px', 'important');
+                    style.setProperty('right', 'auto', 'important');
+                    style.setProperty('bottom', '6px', 'important');
+                    style.setProperty('top', 'auto', 'important');
+                    style.setProperty('z-index', '50', 'important');
+                    style.setProperty('transform', 'scale(0.75)', 'important');
+                    style.setProperty('transform-origin', 'bottom center', 'important');
+                }
+            });
+        }
+        window.positionTawkMiddle = positionTawkMiddle;
+
         function openTawkChat() {
             const api = window.Tawk_API;
             if (api && typeof api.maximize === 'function') {
@@ -375,7 +418,7 @@
             } else if (api && typeof api.popup === 'function') {
                 api.popup();
             } else {
-                showToast('Tawk.to live chat is still loading—use the floating chat bubble.');
+                showToast('Tawk.to live chat is still loading—please wait a moment.');
             }
         }
 
@@ -437,6 +480,7 @@
             const el = document.getElementById('tab-' + name);
             if (el) el.classList.remove('hidden');
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === name));
+            setTimeout(positionTawkMiddle, 50);
         }
 
         function openModal(title, html) {
@@ -457,6 +501,7 @@
             document.getElementById('auth-homepage').classList.add('hidden');
             document.getElementById('banking-app').classList.remove('hidden');
             switchTab('home');
+            setTimeout(positionTawkMiddle, 120);
             if (notice) showToast(notice);
         }
 
@@ -981,6 +1026,7 @@
             if (btn.id === 'auth-tab-login') return switchAuthTab('login');
             if (btn.id === 'auth-tab-signup' || btn.id === 'switch-to-signup-btn') return switchAuthTab('signup');
             if (btn.id === 'demo-account-btn') return openDemoDashboard();
+            if (btn.id === 'tawk-middle-btn') return openTawkChat();
             if (btn.id === 'signup-channel-email') { state.signupChannel = 'email'; document.getElementById('signup-contact-label').textContent = 'Email Address'; document.getElementById('signup-contact').type = 'email'; return; }
             if (btn.id === 'signup-channel-phone') { state.signupChannel = 'phone'; document.getElementById('signup-contact-label').textContent = 'Phone Number'; document.getElementById('signup-contact').type = 'tel'; return; }
             if (btn.id === 'resend-otp-btn' && state.pendingSignup) { state.pendingOtp = String(Math.floor(100000 + Math.random() * 900000)); document.getElementById('signup-demo-otp').textContent = state.pendingOtp; return showToast('New OTP generated.'); }
@@ -1031,6 +1077,7 @@
         });
 
         document.getElementById('modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') closeModal(); });
+        window.addEventListener('resize', positionTawkMiddle);
         loadAccountsRegistry();
     })();
     </script>
@@ -1038,6 +1085,13 @@
     <!--Start of Tawk.to Script-->
     <script type="text/javascript">
     var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    Tawk_API.onLoad = function() {
+        if (typeof window.positionTawkMiddle === 'function') {
+            window.positionTawkMiddle();
+            setTimeout(window.positionTawkMiddle, 500);
+            setTimeout(window.positionTawkMiddle, 1500);
+        }
+    };
     (function(){
     var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
     s1.async=true;
