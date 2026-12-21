@@ -3,92 +3,542 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Banking Dashboard Preview</title>
+  <title>Banking Interface Prototype (Demo)</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --accent: #38bdf8;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --navy: #052c65;
+      --blue: #005eb8;
+      --sky: #e8f1fb;
+      --crimson: #c8102e;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #5b6575;
+      --border: #d8e0e8;
+      --ok: #157347;
     }
+
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 20px;
+      padding-bottom: 84px;
     }
-    .app {
-      max-width: 480px;
+
+    /* Header (original geometric mark, no bank logo) */
+    .header {
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 4px solid var(--crimson);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 540px;
       margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--navy);
       display: grid;
-      gap: 16px;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border: 2px solid var(--crimson);
     }
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .label { color: var(--muted); font-size: 0.85rem; }
-    .balance { font-size: 2rem; font-weight: 700; margin: 6px 0 14px; }
-    .row { display: flex; gap: 10px; }
-    button {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 600;
+    .brand-title { font-weight: 700; font-size: 1.05rem; line-height: 1.1; }
+    .brand-sub { font-size: 0.72rem; opacity: 0.85; }
+    .chip {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 5px 9px;
+      border-radius: 999px;
       cursor: pointer;
-      background: var(--accent);
-      color: #0f172a;
     }
-    button.secondary {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text);
+
+    .main {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 14px;
     }
-    ul { list-style: none; padding: 0; margin: 12px 0 0; }
-    li {
+
+    .banner {
+      background: var(--sky);
+      border: 1px solid #bfd7f2;
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
       display: flex;
       justify-content: space-between;
-      padding: 10px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.92rem;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 1px 2px rgba(5, 44, 101, 0.05);
+    }
+    .acct-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .acct-name { font-weight: 700; color: var(--blue); font-size: 0.98rem; }
+    .acct-num { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .acct-bal { font-size: 1.35rem; font-weight: 800; text-align: right; }
+    .acct-lbl { font-size: 0.74rem; color: var(--muted); text-align: right; }
+
+    .acct-details {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .acct-details.open { display: grid; }
+    .detail-k { color: var(--muted); font-size: 0.72rem; }
+    .detail-v { font-weight: 600; }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .quick-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 6px;
+      display: grid;
+      gap: 4px;
+      place-items: center;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .quick-btn:active { background: var(--sky); }
+
+    .tx-list { list-style: none; margin: 0; padding: 0; }
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-top: 1px solid #edf1f5;
+      gap: 10px;
+    }
+    .tx-item:first-child { border-top: none; }
+    .tx-title { font-weight: 600; font-size: 0.9rem; }
+    .tx-meta { font-size: 0.76rem; color: var(--muted); }
+    .tx-amt.pos { color: var(--ok); font-weight: 700; }
+    .tx-amt.neg { color: var(--text); font-weight: 700; }
+
+    .credit-bar {
+      height: 8px;
+      background: #e5e9ef;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .credit-fill {
+      height: 100%;
+      width: 28%;
+      background: var(--blue);
+    }
+
+    .field { display: grid; gap: 6px; margin-bottom: 10px; }
+    label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-outline {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--blue);
+      background: #fff;
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .card-visual {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      display: grid;
+      gap: 18px;
+    }
+    .card-visual.locked { filter: grayscale(0.85); opacity: 0.78; }
+    .card-num { font-size: 1.15rem; letter-spacing: 2px; font-weight: 600; }
+    .card-foot { display: flex; justify-content: space-between; font-size: 0.8rem; }
+
+    .view { display: none; gap: 14px; }
+    .view.active { display: grid; }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 20;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 10px 4px 14px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      color: var(--blue);
+      border-top: 3px solid var(--crimson);
+      padding-top: 7px;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="card">
-      <div class="label">Available Balance (Demo)</div>
-      <div class="balance" id="balance">$4,250.00</div>
-      <div class="row">
-        <button onclick="adjustBalance(150)">+ Deposit $150</button>
-        <button class="secondary" onclick="adjustBalance(-75)">- Send $75</button>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="mark">CB</div>
+        <div>
+          <div class="brand-title">Demo Retail Banking</div>
+          <div class="brand-sub">Simulated UI • No real bank affiliation</div>
+        </div>
       </div>
+      <button class="chip" onclick="resetDemo()">Reset Demo</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="banner">
+      <span><strong>Prototype mode:</strong> Balances &amp; transfers save locally in your browser.</span>
+      <button class="link-btn" onclick="switchView('payments')">Transfer</button>
     </div>
 
-    <div class="card">
-      <div class="label">Recent Activity</div>
-      <ul id="tx-list">
-        <li><span>Opening Balance</span><strong>+$4,250.00</strong></li>
-      </ul>
-    </div>
-  </div>
+    <!-- ACCOUNTS VIEW -->
+    <section id="view-accounts" class="view active">
+      <div class="quick-grid">
+        <button class="quick-btn" onclick="switchView('payments')"><span>⇄</span>Transfer</button>
+        <button class="quick-btn" onclick="quickDeposit()"><span>+</span>Deposit</button>
+        <button class="quick-btn" onclick="switchView('cards')"><span>▯</span>Card Lock</button>
+        <button class="quick-btn" onclick="switchView('activity')"><span>≡</span>Statements</button>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <h2>Accounts</h2>
+          <button class="link-btn" onclick="toggleAllDetails()">Routing &amp; details</button>
+        </div>
+
+        <div style="display:grid; gap:10px;">
+          <div class="card" onclick="toggleDetails('chk')">
+            <div class="acct-row">
+              <div>
+                <div class="acct-name">Everyday Checking</div>
+                <div class="acct-num">Account •••• 4821</div>
+              </div>
+              <div>
+                <div class="acct-bal" id="bal-checking">$4,250.00</div>
+                <div class="acct-lbl">Available</div>
+              </div>
+            </div>
+            <div class="acct-details" id="details-chk">
+              <div><div class="detail-k">Routing (Demo)</div><div class="detail-v">021000089</div></div>
+              <div><div class="detail-k">Interest Rate</div><div class="detail-v">0.05% APY</div></div>
+            </div>
+          </div>
+
+          <div class="card" onclick="toggleDetails('sav')">
+            <div class="acct-row">
+              <div>
+                <div class="acct-name">Accelerate Savings</div>
+                <div class="acct-num">Account •••• 9104</div>
+              </div>
+              <div>
+                <div class="acct-bal" id="bal-savings">$12,840.50</div>
+                <div class="acct-lbl">Present balance</div>
+              </div>
+            </div>
+            <div class="acct-details" id="details-sav">
+              <div><div class="detail-k">Monthly Limit</div><div class="detail-v">6 transfers</div></div>
+              <div><div class="detail-k">APY (Simulated)</div><div class="detail-v">3.85%</div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="acct-row">
+              <div>
+                <div class="acct-name">Rewards Cash Card</div>
+                <div class="acct-num">Card •••• 7319</div>
+              </div>
+              <div>
+                <div class="acct-bal" id="bal-card">$1,420.00</div>
+                <div class="acct-lbl">Current balance</div>
+              </div>
+            </div>
+            <div class="credit-bar"><div class="credit-fill" id="credit-fill"></div></div>
+            <div class="acct-num">$3,580.00 available of $5,000.00 demo limit</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>Recent Activity</h2>
+          <button class="link-btn" onclick="switchView('activity')">See all</button>
+        </div>
+        <ul class="tx-list" id="tx-short"></ul>
+      </div>
+    </section>
+
+    <!-- PAYMENTS VIEW -->
+    <section id="view-payments" class="view">
+      <div class="card">
+        <div class="section-head"><h2>Transfer &amp; Pay</h2></div>
+        <form onsubmit="submitTransfer(event)">
+          <div class="field">
+            <label for="from-acct">From</label>
+            <select id="from-acct">
+              <option value="checking">Everyday Checking (•••• 4821)</option>
+              <option value="savings">Accelerate Savings (•••• 9104)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="to-acct">To</label>
+            <select id="to-acct">
+              <option value="savings">Accelerate Savings (•••• 9104)</option>
+              <option value="checking">Everyday Checking (•••• 4821)</option>
+              <option value="card">Rewards Cash Card Payment (•••• 7319)</option>
+              <option value="external">External Payee / Utility</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="amount">Amount (USD)</label>
+            <input id="amount" type="number" min="1" step="0.01" placeholder="125.00" required />
+          </div>
+          <div class="field">
+            <label for="memo">Memo</label>
+            <input id="memo" type="text" placeholder="Monthly transfer" />
+          </div>
+          <button class="btn-primary" type="submit">Submit Demo Transfer</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- CARDS VIEW -->
+    <section id="view-cards" class="view">
+      <div class="card-visual" id="card-visual">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-weight:700;">Debit &amp; Rewards</span>
+          <span id="card-status" style="font-size:0.78rem; background:rgba(255,255,255,0.2); padding:3px 8px; border-radius:999px;">Active</span>
+        </div>
+        <div class="card-num">•••• •••• •••• 4821</div>
+        <div class="card-foot">
+          <span>EXP 09/29</span>
+          <span>CONTACTLESS ON</span>
+        </div>
+      </div>
+      <div class="card" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-outline" onclick="toggleCardLock()">Lock / Unlock Card</button>
+        <button class="btn-outline" onclick="alert('Demo alert: Travel notice saved for prototype.')">Set Travel Notice</button>
+      </div>
+    </section>
+
+    <!-- ACTIVITY VIEW -->
+    <section id="view-activity" class="view">
+      <div class="card">
+        <div class="section-head"><h2>Full Activity Log</h2></div>
+        <ul class="tx-list" id="tx-full"></ul>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="accounts" onclick="switchView('accounts')">Accounts</button>
+    <button class="nav-btn" data-view="payments" onclick="switchView('payments')">Payments</button>
+    <button class="nav-btn" data-view="cards" onclick="switchView('cards')">Cards</button>
+    <button class="nav-btn" data-view="activity" onclick="switchView('activity')">Activity</button>
+  </nav>
 
   <script>
-    let balance = 4250;
-    function adjustBalance(amount) {
-      balance += amount;
-      document.getElementById("balance").textContent =
-        balance.toLocaleString("en-US", { style: "currency", currency: "USD" });
+    const STORAGE_KEY = "demo_retail_banking_v1";
+    const defaultState = {
+      checking: 4250,
+      savings: 12840.5,
+      card: 1420,
+      cardLocked: false,
+      tx: [
+        { title: "Payroll Direct Deposit", meta: "Checking • Today", amt: 1200 },
+        { title: "Auto-Save Transfer", meta: "Savings • Yesterday", amt: 250 },
+        { title: "Supermarket Purchase", meta: "Card •••• 7319", amt: -64.2 }
+      ]
+    };
 
-      const li = document.createElement("li");
-      const sign = amount >= 0 ? "+" : "-";
-      li.innerHTML = `<span>${amount >= 0 ? "Deposit" : "Transfer"}</span><strong>${sign}$${Math.abs(amount).toFixed(2)}</strong>`;
-      document.getElementById("tx-list").prepend(li);
+    let state = loadState();
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
     }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+    const fmt = (n) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+
+    function render() {
+      document.getElementById("bal-checking").textContent = fmt(state.checking);
+      document.getElementById("bal-savings").textContent = fmt(state.savings);
+      document.getElementById("bal-card").textContent = fmt(state.card);
+      const pct = Math.min(100, Math.max(4, (state.card / 5000) * 100));
+      document.getElementById("credit-fill").style.width = pct + "%";
+
+      const visual = document.getElementById("card-visual");
+      const status = document.getElementById("card-status");
+      visual.classList.toggle("locked", state.cardLocked);
+      status.textContent = state.cardLocked ? "Locked" : "Active";
+
+      const itemHtml = (t) => `
+        <li class="tx-item">
+          <div>
+            <div class="tx-title">${t.title}</div>
+            <div class="tx-meta">${t.meta}</div>
+          </div>
+          <div class="tx-amt ${t.amt >= 0 ? "pos" : "neg"}">${t.amt >= 0 ? "+" : "-"}${fmt(Math.abs(t.amt))}</div>
+        </li>`;
+
+      document.getElementById("tx-short").innerHTML = state.tx.slice(0, 3).map(itemHtml).join("");
+      document.getElementById("tx-full").innerHTML = state.tx.map(itemHtml).join("");
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleDetails(id) {
+      document.getElementById("details-" + id).classList.toggle("open");
+    }
+    function toggleAllDetails() {
+      document.querySelectorAll(".acct-details").forEach(el => el.classList.toggle("open"));
+    }
+    function toggleCardLock() {
+      state.cardLocked = !state.cardLocked;
+      saveState();
+      render();
+    }
+    function quickDeposit() {
+      state.checking += 150;
+      state.tx.unshift({ title: "Mobile Check Deposit (Demo)", meta: "Checking • Just now", amt: 150 });
+      saveState();
+      render();
+    }
+    function submitTransfer(e) {
+      e.preventDefault();
+      const from = document.getElementById("from-acct").value;
+      const to = document.getElementById("to-acct").value;
+      const amt = parseFloat(document.getElementById("amount").value);
+      const memo = document.getElementById("memo").value.trim() || "Transfer";
+      if (!amt || amt <= 0) return;
+
+      state[from] = Math.max(0, state[from] - amt);
+      if (to === "card") {
+        state.card = Math.max(0, state.card - amt);
+      } else if (to !== "external") {
+        state[to] += amt;
+      }
+
+      state.tx.unshift({
+        title: memo,
+        meta: `${from} → ${to} • Just now`,
+        amt: to === "external" ? -amt : amt
+      });
+      saveState();
+      render();
+      e.target.reset();
+      switchView("accounts");
+    }
+    function resetDemo() {
+      state = structuredClone(defaultState);
+      saveState();
+      render();
+    }
+
+    render();
   </script>
 </body>
 </html>
