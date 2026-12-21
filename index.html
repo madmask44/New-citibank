@@ -1,544 +1,805 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Banking Interface Prototype (Demo)</title>
-  <style>
-    :root {
-      --navy: #052c65;
-      --blue: #005eb8;
-      --sky: #e8f1fb;
-      --crimson: #c8102e;
-      --bg: #eef2f6;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #5b6575;
-      --border: #d8e0e8;
-      --ok: #157347;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
-    }
-
-    /* Header (original geometric mark, no bank logo) */
-    .header {
-      background: var(--navy);
-      color: #fff;
-      border-bottom: 4px solid var(--crimson);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .header-inner {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      background: #fff;
-      color: var(--navy);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-      border: 2px solid var(--crimson);
-    }
-    .brand-title { font-weight: 700; font-size: 1.05rem; line-height: 1.1; }
-    .brand-sub { font-size: 0.72rem; opacity: 0.85; }
-    .chip {
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.28);
-      color: #fff;
-      font-size: 0.72rem;
-      padding: 5px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .main {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 16px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .banner {
-      background: var(--sky);
-      border: 1px solid #bfd7f2;
-      color: var(--navy);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
-    }
-    .section-head h2 {
-      margin: 0;
-      font-size: 0.98rem;
-      color: var(--navy);
-    }
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--blue);
-      font-weight: 600;
-      font-size: 0.82rem;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      box-shadow: 0 1px 2px rgba(5, 44, 101, 0.05);
-    }
-    .acct-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .acct-name { font-weight: 700; color: var(--blue); font-size: 0.98rem; }
-    .acct-num { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-    .acct-bal { font-size: 1.35rem; font-weight: 800; text-align: right; }
-    .acct-lbl { font-size: 0.74rem; color: var(--muted); text-align: right; }
-
-    .acct-details {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      display: none;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      font-size: 0.8rem;
-    }
-    .acct-details.open { display: grid; }
-    .detail-k { color: var(--muted); font-size: 0.72rem; }
-    .detail-v { font-weight: 600; }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    .quick-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 6px;
-      display: grid;
-      gap: 4px;
-      place-items: center;
-      color: var(--navy);
-      font-weight: 600;
-      font-size: 0.76rem;
-      cursor: pointer;
-    }
-    .quick-btn:active { background: var(--sky); }
-
-    .tx-list { list-style: none; margin: 0; padding: 0; }
-    .tx-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 11px 0;
-      border-top: 1px solid #edf1f5;
-      gap: 10px;
-    }
-    .tx-item:first-child { border-top: none; }
-    .tx-title { font-weight: 600; font-size: 0.9rem; }
-    .tx-meta { font-size: 0.76rem; color: var(--muted); }
-    .tx-amt.pos { color: var(--ok); font-weight: 700; }
-    .tx-amt.neg { color: var(--text); font-weight: 700; }
-
-    .credit-bar {
-      height: 8px;
-      background: #e5e9ef;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0 6px;
-    }
-    .credit-fill {
-      height: 100%;
-      width: 28%;
-      background: var(--blue);
-    }
-
-    .field { display: grid; gap: 6px; margin-bottom: 10px; }
-    label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      background: #fff;
-    }
-    .btn-primary {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      background: var(--blue);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    .btn-outline {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--blue);
-      background: #fff;
-      color: var(--blue);
-      font-weight: 600;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .card-visual {
-      background: linear-gradient(135deg, var(--navy), var(--blue));
-      color: #fff;
-      border-radius: 14px;
-      padding: 18px;
-      display: grid;
-      gap: 18px;
-    }
-    .card-visual.locked { filter: grayscale(0.85); opacity: 0.78; }
-    .card-num { font-size: 1.15rem; letter-spacing: 2px; font-weight: 600; }
-    .card-foot { display: flex; justify-content: space-between; font-size: 0.8rem; }
-
-    .view { display: none; gap: 14px; }
-    .view.active { display: grid; }
-
-    .bottom-nav {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      z-index: 20;
-    }
-    .nav-btn {
-      background: none;
-      border: none;
-      padding: 10px 4px 14px;
-      font-size: 0.74rem;
-      color: var(--muted);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .nav-btn.active {
-      color: var(--blue);
-      border-top: 3px solid var(--crimson);
-      padding-top: 7px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex National Bank | Online Banking Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#0F2544',
+                            900: '#0A192F',
+                            950: '#06101F',
+                        },
+                        emerald: {
+                            500: '#10B981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #F4F6F9;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Subtle card shine effect for Visa card */
+        .visa-card-bg {
+            background: linear-gradient(135deg, #0A192F 0%, #173A6A 55%, #0F2544 100%);
+        }
+        .visa-card-frozen {
+            filter: grayscale(85%) brightness(0.85);
+        }
+        /* Custom scrollbar for clean desktop feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+    </style>
 </head>
-<body>
-  <header class="header">
-    <div class="header-inner">
-      <div class="brand-wrap">
-        <div class="mark">CB</div>
-        <div>
-          <div class="brand-title">Demo Retail Banking</div>
-          <div class="brand-sub">Simulated UI • No real bank affiliation</div>
+<body class="text-slate-800 antialiased selection:bg-blue-100 selection:text-navy-900">
+
+    <!-- App Wrapper -->
+    <div class="min-h-screen flex flex-col md:flex-row">
+
+        <!-- Desktop Sidebar Navigation -->
+        <aside class="hidden md:flex md:flex-col md:w-64 bg-navy-900 text-white sticky top-0 h-screen shrink-0 z-30">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 px-6 py-6 border-b border-white/10">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-blue-500 flex items-center justify-center shadow-lg">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight leading-none">APEX</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold mt-0.5">National Bank</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 px-4 py-6 space-y-1.5" id="desktop-nav">
+                <button data-tab="overview" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all bg-white/10 text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    Overview
+                </button>
+                <button data-tab="accounts" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                    Accounts
+                </button>
+                <button data-tab="transfers" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                    Transfers
+                </button>
+                <button data-tab="cards" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+                    Cards
+                </button>
+                <button data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-300 hover:bg-white/5 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Settings
+                </button>
+            </nav>
+
+            <!-- FDIC Badge Footer -->
+            <div class="p-4 m-4 rounded-xl bg-white/5 border border-white/10">
+                <div class="flex items-center gap-2 text-xs text-slate-300 font-medium">
+                    <span class="px-1.5 py-0.5 bg-white text-navy-900 font-extrabold rounded text-[10px]">FDIC</span>
+                    <span>Member FDIC Insured</span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1">Equal Housing Lender • US</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0 pb-20 md:pb-10">
+
+            <!-- Top Bar -->
+            <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+                <!-- Mobile Logo / Desktop Greeting -->
+                <div class="flex items-center gap-3">
+                    <div class="md:hidden w-8 h-8 rounded-lg bg-navy-900 flex items-center justify-center">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-navy-900 leading-tight" id="page-title">Overview</h2>
+                        <p class="text-xs text-slate-500 hidden sm:block">Welcome back, Jordan Miller</p>
+                    </div>
+                </div>
+
+                <!-- Right Controls: Notifications & Avatar -->
+                <div class="flex items-center gap-3">
+                    <button onclick="showToast('You have 2 new security notifications.')" class="relative p-2 rounded-full text-slate-500 hover:bg-slate-100 hover:text-navy-900 transition-colors" aria-label="Notifications">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
+                    </button>
+                    <button onclick="switchTab('settings')" class="flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-full hover:bg-slate-100 transition-colors">
+                        <img src="https://placehold.co/80x80/0A192F/FFFFFF?text=JM" alt="Jordan Miller" class="w-8 h-8 rounded-full object-cover ring-2 ring-slate-200">
+                        <span class="text-sm font-medium text-slate-700 hidden sm:inline">Jordan Miller</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Tab Views Container -->
+            <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+
+                <!-- ==================== OVERVIEW TAB ==================== -->
+                <section id="tab-overview" class="tab-content space-y-6">
+
+                    <!-- Prominent Total Balance Card -->
+                    <div class="bg-navy-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+                        <!-- Subtle decorative circles -->
+                        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-blue-500/10 blur-2xl pointer-events-none"></div>
+                        <div class="absolute -left-12 -bottom-16 w-48 h-48 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+
+                        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                            <div>
+                                <div class="flex items-center gap-2 text-slate-300 text-sm font-medium">
+                                    <span>Total Balance (USD)</span>
+                                    <button id="toggle-balance-btn" onclick="toggleBalances()" class="p-1 rounded-md hover:bg-white/10 transition-colors" title="Show/Hide Balances">
+                                        <svg id="eye-icon-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                        </svg>
+                                        <svg id="eye-icon-closed" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="mt-2 flex items-baseline gap-3">
+                                    <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight balance-value" data-real="$48,920.45">$48,920.45</h3>
+                                    <span class="inline-flex items-center text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+                                        +$2,410.00 this mo
+                                    </span>
+                                </div>
+                                <div class="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-slate-300">
+                                    <span>Checking: <strong class="text-white balance-value" data-real="$12,420.45">$12,420.45</strong></span>
+                                    <span>High-Yield Savings: <strong class="text-white balance-value" data-real="$36,500.00">$36,500.00</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- Quick Action Buttons -->
+                            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
+                                <button onclick="switchTab('transfers')" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-white text-navy-900 hover:bg-slate-100 font-semibold text-xs sm:text-sm transition-all shadow-sm">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                                    <span>Transfer</span>
+                                </button>
+                                <button onclick="openPayPalModal()" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-white text-[#003087] hover:bg-blue-50 font-bold text-xs sm:text-sm transition-all shadow-sm border border-blue-100">
+                                    <!-- Crisp Layered Blue PayPal 'P' Monogram SVG -->
+                                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M19.5 6.8c-.4 2.7-2.4 4.8-5.6 4.8h-2l-.9 5.7-.2 1.2H7.2l.4-2.5 1.4-8.8.1-.5c.1-.7.7-1.2 1.4-1.2h5.2c1.8 0 3.3.4 3.8 1.3z" fill="#003087"/>
+                                        <path d="M21.2 9.2c-.3 2.5-2.1 4.5-5 4.5h-1.8l-.8 5.2-.1.6h-3.1l.2-1.1 1.2-7.5c.1-.6.6-1 1.2-1h4.1c1.6 0 2.9.3 3.5 1 .4-.4.5-1 .6-1.7z" fill="#0070E0"/>
+                                        <path d="M15.8 5.5H10.5c-.7 0-1.3.5-1.4 1.2l-1.8 11.3-.1.5h3.6l.9-5.7.2-1.2h2c3.2 0 5.2-2.1 5.6-4.8.2-1.1-.1-2-.8-2.6-.7-.5-1.7-.7-2.9-.7z" fill="#003087" opacity="0.92"/>
+                                        <path d="M11.6 11.6l-.9 5.7h2.8l.7-4.4h1.4c2.4 0 4.1-1.3 4.5-3.6-.5-.7-1.5-1.1-2.8-1.1h-4.3c-.6 0-1.1.4-1.2 1l-.2 2.4z" fill="#0079C1" opacity="0.9"/>
+                                    </svg>
+                                    <span>Transfer to PayPal</span>
+                                </button>
+                                <button onclick="showToast('Mobile Check Deposit opened.')" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition-all border border-white/10">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                    <span>Deposit</span>
+                                </button>
+                                <button onclick="showToast('Zelle® Send Money ready.')" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm transition-all shadow-sm">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                                    <span>Zelle®</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accounts Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                        <!-- Checking Account Card -->
+                        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Everyday Checking</span>
+                                    <h4 class="text-lg font-bold text-navy-900 mt-0.5">Apex Total Checking</h4>
+                                </div>
+                                <span class="p-2 rounded-xl bg-blue-50 text-blue-700">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                                </span>
+                            </div>
+                            <div class="mt-5">
+                                <p class="text-xs text-slate-500">Available Balance</p>
+                                <p id="checking-balance-display" class="text-2xl sm:text-3xl font-bold text-navy-900 mt-0.5 balance-value" data-real="$12,420.45">$12,420.45</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                                <div class="flex items-center gap-3">
+                                    <span>Account: <strong class="text-slate-700 font-mono">•••• 4829</strong></span>
+                                    <span>Routing: <strong class="text-slate-700 font-mono">021000021</strong></span>
+                                </div>
+                                <button onclick="copyText('021000021', 'Routing number copied!')" class="text-blue-600 hover:text-blue-800 font-semibold">Copy</button>
+                            </div>
+                        </div>
+
+                        <!-- High-Yield Savings Account Card -->
+                        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Savings</span>
+                                        <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">4.25% APY</span>
+                                    </div>
+                                    <h4 class="text-lg font-bold text-navy-900 mt-0.5">High-Yield Savings</h4>
+                                </div>
+                                <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                                </span>
+                            </div>
+                            <div class="mt-5">
+                                <p class="text-xs text-slate-500">Available Balance</p>
+                                <p id="savings-balance-display" class="text-2xl sm:text-3xl font-bold text-navy-900 mt-0.5 balance-value" data-real="$36,500.00">$36,500.00</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                                <span>Account: <strong class="text-slate-700 font-mono">•••• 9104</strong></span>
+                                <span class="text-emerald-600 font-semibold">+$128.40 interest YTD</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lower Grid: Card Mockup + Spending Overview + Recent Transactions -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                        <!-- Left Column: Debit Card + Monthly Spending (5 cols) -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <!-- Interactive Visa Card Visual -->
+                            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-navy-900">Apex Debit Card</h4>
+                                    <span id="card-status-badge" class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-50 text-emerald-700">Active</span>
+                                </div>
+
+                                <!-- Card Graphic -->
+                                <div id="visa-card" class="visa-card-bg rounded-2xl p-5 text-white shadow-lg transition-all duration-300 relative overflow-hidden">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs uppercase tracking-widest text-slate-300 font-semibold">Apex National</span>
+                                        <!-- Contactless icon -->
+                                        <svg class="w-6 h-6 text-white/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.5 16.5a5 5 0 010-9M12 19a8.5 8.5 0 010-14M15.5 21.5a12 12 0 010-19"/>
+                                        </svg>
+                                    </div>
+                                    <!-- Chip -->
+                                    <div class="mt-5 w-10 h-7 rounded-md bg-gradient-to-br from-amber-200 to-amber-400 border border-amber-500/40"></div>
+                                    <!-- Number -->
+                                    <p id="card-number-display" class="mt-5 font-mono text-lg sm:text-xl tracking-widest font-semibold">
+                                        •••• &nbsp;•••• &nbsp;•••• &nbsp;4829
+                                    </p>
+                                    <div class="mt-5 flex items-end justify-between">
+                                        <div>
+                                            <p class="text-[9px] uppercase tracking-wider text-slate-400">Card Holder</p>
+                                            <p class="text-xs font-semibold tracking-wide mt-0.5">JORDAN MILLER</p>
+                                        </div>
+                                        <div class="flex gap-4">
+                                            <div>
+                                                <p class="text-[9px] uppercase tracking-wider text-slate-400">Expires</p>
+                                                <p id="card-exp-display" class="text-xs font-mono font-semibold mt-0.5">••/••</p>
+                                            </div>
+                                            <div>
+                                                <p class="text-[9px] uppercase tracking-wider text-slate-400">CVV</p>
+                                                <p id="card-cvv-display" class="text-xs font-mono font-semibold mt-0.5">•••</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-xl font-extrabold italic tracking-tighter">VISA</div>
+                                    </div>
+                                </div>
+
+                                <!-- Card Action Toggles -->
+                                <div class="mt-4 grid grid-cols-2 gap-3">
+                                    <button onclick="toggleFreezeCard()" id="freeze-btn" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors">
+                                        <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3m15.364-6.364l-12.728 12.728m0-12.728l12.728 12.728"/></svg>
+                                        <span id="freeze-btn-text">Freeze Card</span>
+                                    </button>
+                                    <button onclick="toggleCardDetails()" id="details-btn" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors">
+                                        <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                        <span id="details-btn-text">Show Details</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Monthly Spending Overview -->
+                            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div>
+                                        <h4 class="font-bold text-navy-900">Monthly Spending</h4>
+                                        <p class="text-xs text-slate-500">December 2026 Budget</p>
+                                    </div>
+                                    <span class="text-sm font-bold text-navy-900">$2,845 <span class="text-xs font-normal text-slate-400">/ $4,000</span></span>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <!-- Groceries -->
+                                    <div>
+                                        <div class="flex justify-between text-xs font-medium mb-1.5">
+                                            <span class="text-slate-700">Groceries</span>
+                                            <span class="text-slate-900 font-semibold">$820 / $1,000</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                            <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 82%"></div>
+                                        </div>
+                                    </div>
+                                    <!-- Dining -->
+                                    <div>
+                                        <div class="flex justify-between text-xs font-medium mb-1.5">
+                                            <span class="text-slate-700">Dining & Restaurants</span>
+                                            <span class="text-slate-900 font-semibold">$540 / $800</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: 67%"></div>
+                                        </div>
+                                    </div>
+                                    <!-- Utilities -->
+                                    <div>
+                                        <div class="flex justify-between text-xs font-medium mb-1.5">
+                                            <span class="text-slate-700">Utilities & Bills</span>
+                                            <span class="text-slate-900 font-semibold">$385 / $500</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                            <div class="bg-amber-500 h-2.5 rounded-full" style="width: 77%"></div>
+                                        </div>
+                                    </div>
+                                    <!-- Subscriptions -->
+                                    <div>
+                                        <div class="flex justify-between text-xs font-medium mb-1.5">
+                                            <span class="text-slate-700">Subscriptions & Software</span>
+                                            <span class="text-slate-900 font-semibold">$142 / $200</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                            <div class="bg-indigo-500 h-2.5 rounded-full" style="width: 71%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Recent Transactions (7 cols) -->
+                        <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h4 class="font-bold text-navy-900">Recent Transactions</h4>
+                                    <p class="text-xs text-slate-500">Latest activity on Checking •••• 4829</p>
+                                </div>
+                                <button onclick="showToast('Full statement export prepared.')" class="text-xs font-semibold text-blue-600 hover:text-blue-800">View All</button>
+                            </div>
+
+                            <div id="recent-transactions-list" class="divide-y divide-slate-100 flex-1">
+                                <!-- Transaction 1: Direct Deposit -->
+                                <div class="py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/70 -mx-2 px-2 rounded-xl transition-colors">
+                                    <div class="flex items-center gap-3.5 min-w-0">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <p class="text-sm font-semibold text-navy-900 truncate">Direct Deposit - Payroll</p>
+                                            <p class="text-xs text-slate-500">Today, 8:00 AM • Income</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm font-bold text-emerald-600 shrink-0">+$4,250.00</span>
+                                </div>
+
+                                <!-- Transaction 2: Whole Foods -->
+                                <div class="py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/70 -mx-2 px-2 rounded-xl transition-colors">
+                                    <div class="flex items-center gap-3.5 min-w-0">
+                                        <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <p class="text-sm font-semibold text-navy-900 truncate">Whole Foods Market</p>
+                                            <p class="text-xs text-slate-500">Yesterday, 6:18 PM • Groceries</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm font-bold text-slate-900 shrink-0">-$142.87</span>
+                                </div>
+
+                                <!-- Transaction 3: Con Edison -->
+                                <div class="py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/70 -mx-2 px-2 rounded-xl transition-colors">
+                                    <div class="flex items-center gap-3.5 min-w-0">
+                                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <p class="text-sm font-semibold text-navy-900 truncate">Con Edison Electric</p>
+                                            <p class="text-xs text-slate-500">Dec 18, 2026 • Utilities</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm font-bold text-slate-900 shrink-0">-$118.40</span>
+                                </div>
+
+                                <!-- Transaction 4: Apple.com -->
+                                <div class="py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/70 -mx-2 px-2 rounded-xl transition-colors">
+                                    <div class="flex items-center gap-3.5 min-w-0">
+                                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <p class="text-sm font-semibold text-navy-900 truncate">Apple.com / Bill</p>
+                                            <p class="text-xs text-slate-500">Dec 16, 2026 • Subscriptions</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm font-bold text-slate-900 shrink-0">-$19.99</span>
+                                </div>
+
+                                <!-- Transaction 5: Delta Air Lines -->
+                                <div class="py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/70 -mx-2 px-2 rounded-xl transition-colors">
+                                    <div class="flex items-center gap-3.5 min-w-0">
+                                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <p class="text-sm font-semibold text-navy-900 truncate">Delta Air Lines</p>
+                                            <p class="text-xs text-slate-500">Dec 14, 2026 • Travel</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm font-bold text-slate-900 shrink-0">-$384.20</span>
+                                </div>
+
+                                <!-- Transaction 6: Interest Paid -->
+                                <div class="py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/70 -mx-2 px-2 rounded-xl transition-colors">
+                                    <div class="flex items-center gap-3.5 min-w-0">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <p class="text-sm font-semibold text-navy-900 truncate">APY Interest Payment</p>
+                                            <p class="text-xs text-slate-500">Dec 01, 2026 • Savings</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm font-bold text-emerald-600 shrink-0">+$128.40</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== ACCOUNTS TAB ==================== -->
+                <section id="tab-accounts" class="tab-content hidden space-y-6">
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+                        <h3 class="text-lg font-bold text-navy-900 mb-1">Your Deposit Accounts</h3>
+                        <p class="text-sm text-slate-500 mb-6">Manage your Apex checking and savings accounts.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-5 rounded-xl border border-slate-200 bg-slate-50">
+                                <p class="text-xs font-semibold text-blue-600 uppercase">Checking •••• 4829</p>
+                                <p class="text-2xl font-bold text-navy-900 mt-1 balance-value" data-real="$12,420.45">$12,420.45</p>
+                                <p class="text-xs text-slate-500 mt-2">Routing: 021000021</p>
+                            </div>
+                            <div class="p-5 rounded-xl border border-slate-200 bg-slate-50">
+                                <p class="text-xs font-semibold text-emerald-600 uppercase">Savings •••• 9104 • 4.25% APY</p>
+                                <p class="text-2xl font-bold text-navy-900 mt-1 balance-value" data-real="$36,500.00">$36,500.00</p>
+                                <p class="text-xs text-slate-500 mt-2">FDIC Insured up to $250,000</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== TRANSFERS TAB ==================== -->
+                <section id="tab-transfers" class="tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                            <h3 class="text-lg font-bold text-navy-900 mb-1">Make a Transfer</h3>
+                            <p class="text-sm text-slate-500 mb-6">Instant internal transfers between Apex accounts.</p>
+                            <form onsubmit="handleTransfer(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">From Account</label>
+                                    <select class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-900">
+                                        <option>Apex Total Checking (•••• 4829) — $12,420.45</option>
+                                        <option>High-Yield Savings (•••• 9104) — $36,500.00</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">To Account</label>
+                                    <select class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-900">
+                                        <option>High-Yield Savings (•••• 9104)</option>
+                                        <option>External Bank (ACH)</option>
+                                        <option>Zelle® Recipient</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Amount (USD)</label>
+                                    <div class="relative">
+                                        <span class="absolute left-3.5 top-2.5 text-slate-400 font-semibold">$</span>
+                                        <input type="number" step="0.01" min="1" required placeholder="0.00" class="w-full rounded-xl border border-slate-300 pl-8 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy-900">
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-semibold py-3 rounded-xl text-sm transition-colors shadow-sm">
+                                    Submit Transfer
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Linked Accounts & Wallets Card -->
+                        <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-5">
+                            <div>
+                                <h3 class="text-lg font-bold text-navy-900 mb-1">Linked Accounts & Wallets</h3>
+                                <p class="text-sm text-slate-500">Send money instantly to connected digital wallets.</p>
+                            </div>
+
+                            <!-- Linked PayPal Wallet -->
+                            <div class="p-4 rounded-2xl border border-blue-100 bg-blue-50/40 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-xl bg-white shadow-sm border border-blue-100 flex items-center justify-center shrink-0">
+                                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                                                <path d="M19.5 6.8c-.4 2.7-2.4 4.8-5.6 4.8h-2l-.9 5.7-.2 1.2H7.2l.4-2.5 1.4-8.8.1-.5c.1-.7.7-1.2 1.4-1.2h5.2c1.8 0 3.3.4 3.8 1.3z" fill="#003087"/>
+                                                <path d="M21.2 9.2c-.3 2.5-2.1 4.5-5 4.5h-1.8l-.8 5.2-.1.6h-3.1l.2-1.1 1.2-7.5c.1-.6.6-1 1.2-1h4.1c1.6 0 2.9.3 3.5 1 .4-.4.5-1 .6-1.7z" fill="#0070E0"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="flex items-center gap-1.5">
+                                                <span class="font-extrabold tracking-tight text-[#003087] text-base">Pay</span><span class="font-extrabold tracking-tight text-[#0070E0] text-base -ml-1.5">Pal</span>
+                                                <span class="ml-1 px-2 py-0.5 text-[10px] font-bold uppercase rounded-full bg-emerald-100 text-emerald-700">Linked</span>
+                                            </div>
+                                            <p class="text-xs text-slate-500">jordan.miller@email.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button onclick="openPayPalModal()" class="w-full py-2.5 px-4 rounded-xl bg-[#0070E0] hover:bg-[#003087] text-white font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2">
+                                    <span>Transfer to PayPal</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Add another wallet placeholder -->
+                            <button onclick="showToast('External wallet linking coming soon.')" class="w-full p-4 rounded-2xl border border-dashed border-slate-300 hover:border-slate-400 hover:bg-slate-50 text-sm font-semibold text-slate-600 transition-colors flex items-center justify-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                Link Another Wallet or Bank
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== SETTINGS TAB ==================== -->
+                <section id="tab-settings" class="tab-content hidden space-y-6">
+                    <div class="max-w-2xl bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-5">
+                        <div>
+                            <h3 class="text-lg font-bold text-navy-900">Profile & Security Settings</h3>
+                            <p class="text-sm text-slate-500">Manage preferences for Jordan Miller (jordan.miller@example.com)</p>
+                        </div>
+                        <div class="divide-y divide-slate-100">
+                            <div class="py-4 flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-semibold text-navy-900">Two-Factor Authentication (2FA)</p>
+                                    <p class="text-xs text-slate-500">Protect logins with SMS & Authenticator App</p>
+                                </div>
+                                <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-emerald-700">Enabled</span>
+                            </div>
+                            <div class="py-4 flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm font-semibold text-navy-900">Paperless Statements</p>
+                                    <p class="text-xs text-slate-500">Receive monthly PDF statements via email</p>
+                                </div>
+                                <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
         </div>
-      </div>
-      <button class="chip" onclick="resetDemo()">Reset Demo</button>
+
+        <!-- Mobile Bottom Navigation Bar -->
+        <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-2 py-2 flex items-center justify-around z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.03)]" id="mobile-nav">
+            <button data-tab="overview" class="mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-navy-900 font-semibold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <span class="text-[10px]">Overview</span>
+            </button>
+            <button data-tab="accounts" class="mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                <span class="text-[10px]">Accounts</span>
+            </button>
+            <button data-tab="transfers" class="mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                <span class="text-[10px]">Transfers</span>
+            </button>
+            <button data-tab="cards" class="mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4z"/></svg>
+                <span class="text-[10px]">Cards</span>
+            </button>
+            <button data-tab="settings" class="mobile-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-slate-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>
+                <span class="text-[10px]">Settings</span>
+            </button>
+        </nav>
+
     </div>
-  </header>
 
-  <main class="main">
-    <div class="banner">
-      <span><strong>Prototype mode:</strong> Balances &amp; transfers save locally in your browser.</span>
-      <button class="link-btn" onclick="switchView('payments')">Transfer</button>
+    <!-- Custom Toast Notification (replaces alert) -->
+    <div id="toast" class="fixed top-20 right-4 z-50 hidden bg-navy-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 border border-white/10 transition-all">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toast-msg">Notification</span>
     </div>
 
-    <!-- ACCOUNTS VIEW -->
-    <section id="view-accounts" class="view active">
-      <div class="quick-grid">
-        <button class="quick-btn" onclick="switchView('payments')"><span>⇄</span>Transfer</button>
-        <button class="quick-btn" onclick="quickDeposit()"><span>+</span>Deposit</button>
-        <button class="quick-btn" onclick="switchView('cards')"><span>▯</span>Card Lock</button>
-        <button class="quick-btn" onclick="switchView('activity')"><span>≡</span>Statements</button>
-      </div>
-
-      <div>
-        <div class="section-head">
-          <h2>Accounts</h2>
-          <button class="link-btn" onclick="toggleAllDetails()">Routing &amp; details</button>
-        </div>
-
-        <div style="display:grid; gap:10px;">
-          <div class="card" onclick="toggleDetails('chk')">
-            <div class="acct-row">
-              <div>
-                <div class="acct-name">Everyday Checking</div>
-                <div class="acct-num">Account •••• 4821</div>
-              </div>
-              <div>
-                <div class="acct-bal" id="bal-checking">$4,250.00</div>
-                <div class="acct-lbl">Available</div>
-              </div>
+    <!-- ==================== TRANSFER TO PAYPAL MODAL ==================== -->
+    <div id="paypal-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-navy-950/60 backdrop-blur-sm p-0 sm:p-4" aria-modal="true" role="dialog">
+        <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-gradient-to-r from-[#003087] to-[#0070E0] text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center shadow-sm">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                            <path d="M19.5 6.8c-.4 2.7-2.4 4.8-5.6 4.8h-2l-.9 5.7-.2 1.2H7.2l.4-2.5 1.4-8.8.1-.5c.1-.7.7-1.2 1.4-1.2h5.2c1.8 0 3.3.4 3.8 1.3z" fill="#003087"/>
+                            <path d="M21.2 9.2c-.3 2.5-2.1 4.5-5 4.5h-1.8l-.8 5.2-.1.6h-3.1l.2-1.1 1.2-7.5c.1-.6.6-1 1.2-1h4.1c1.6 0 2.9.3 3.5 1 .4-.4.5-1 .6-1.7z" fill="#0070E0"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bold text-base leading-none">Transfer to PayPal</h3>
+                            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide rounded-full bg-white/20 text-white">Instant</span>
+                        </div>
+                        <p class="text-[11px] text-blue-100 mt-1">Secure US Bank-to-PayPal Transfer</p>
+                    </div>
+                </div>
+                <button onclick="closePayPalModal()" class="p-1.5 rounded-full hover:bg-white/20 transition-colors" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
             </div>
-            <div class="acct-details" id="details-chk">
-              <div><div class="detail-k">Routing (Demo)</div><div class="detail-v">021000089</div></div>
-              <div><div class="detail-k">Interest Rate</div><div class="detail-v">0.05% APY</div></div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-6 overflow-y-auto">
+                <!-- FORM VIEW -->
+                <form id="paypal-form" onsubmit="submitPayPalTransfer(event)" class="space-y-4">
+                    <!-- Source Account -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">From Account</label>
+                        <select id="pp-source-account" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0070E0]">
+                            <option value="checking">Apex Total Checking (•••• 4829) — $12,420.45</option>
+                            <option value="savings">High-Yield Savings (•••• 9104) — $36,500.00</option>
+                        </select>
+                    </div>
+
+                    <!-- Recipient Email / Phone -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Recipient PayPal Email or Phone</label>
+                        <input id="pp-recipient" type="text" required placeholder="name@email.com or (555) 123-4567" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0070E0]">
+                        <div class="mt-2 flex items-center gap-2 flex-wrap">
+                            <span class="text-[11px] text-slate-400 font-medium">Saved:</span>
+                            <button type="button" onclick="selectPayPalContact('alex.rivera@email.com')" class="px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 text-[#003087] text-[11px] font-semibold transition-colors">
+                                alex.rivera@email.com
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Amount & Quick Chips -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Amount (USD)</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-2.5 text-slate-400 font-bold">$</span>
+                            <input id="pp-amount" type="number" step="0.01" min="1" required placeholder="0.00" oninput="updatePayPalSummary()" class="w-full rounded-xl border border-slate-300 pl-8 pr-4 py-2.5 text-base font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-[#0070E0]">
+                        </div>
+                        <div class="mt-2 grid grid-cols-4 gap-2">
+                            <button type="button" onclick="setPayPalAmount(50)" class="py-1.5 rounded-lg border border-slate-200 hover:border-[#0070E0] hover:bg-blue-50 text-xs font-semibold text-slate-700 transition-colors">$50</button>
+                            <button type="button" onclick="setPayPalAmount(100)" class="py-1.5 rounded-lg border border-slate-200 hover:border-[#0070E0] hover:bg-blue-50 text-xs font-semibold text-slate-700 transition-colors">$100</button>
+                            <button type="button" onclick="setPayPalAmount(250)" class="py-1.5 rounded-lg border border-slate-200 hover:border-[#0070E0] hover:bg-blue-50 text-xs font-semibold text-slate-700 transition-colors">$250</button>
+                            <button type="button" onclick="setPayPalAmount(500)" class="py-1.5 rounded-lg border border-slate-200 hover:border-[#0070E0] hover:bg-blue-50 text-xs font-semibold text-slate-700 transition-colors">$500</button>
+                        </div>
+                    </div>
+
+                    <!-- Transfer Speed -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Transfer Speed</label>
+                        <div class="grid grid-cols-1 gap-2">
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-[#0070E0] bg-blue-50/50 cursor-pointer">
+                                <div class="flex items-center gap-2.5">
+                                    <input type="radio" name="pp-speed" value="instant" checked onchange="updatePayPalSummary()" class="accent-[#0070E0]">
+                                    <div>
+                                        <p class="text-xs font-bold text-navy-900">Instant Transfer</p>
+                                        <p class="text-[11px] text-slate-500">Arrives in minutes</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-[#003087]">$1.50 fee</span>
+                            </label>
+                            <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                                <div class="flex items-center gap-2.5">
+                                    <input type="radio" name="pp-speed" value="standard" onchange="updatePayPalSummary()" class="accent-[#0070E0]">
+                                    <div>
+                                        <p class="text-xs font-bold text-navy-900">Standard Transfer</p>
+                                        <p class="text-[11px] text-slate-500">1–3 business days</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-emerald-600">Free</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Optional Note -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Note <span class="text-slate-400 font-normal">(optional)</span></label>
+                        <input id="pp-note" type="text" placeholder="Dinner split, rent, invoice..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0070E0]">
+                    </div>
+
+                    <!-- Live Summary -->
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Transfer Amount</span>
+                            <span id="pp-summary-amount" class="font-semibold text-slate-900">$0.00</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Transfer Fee</span>
+                            <span id="pp-summary-fee" class="font-semibold text-slate-900">$1.50</span>
+                        </div>
+                        <div class="pt-1.5 border-t border-slate-200 flex justify-between text-sm font-bold text-navy-900">
+                            <span>Total Debit</span>
+                            <span id="pp-summary-total">$1.50</span>
+                        </div>
+                    </div>
+
+                    <p id="pp-error" class="hidden text-xs font-semibold text-rose-600 text-center"></p>
+
+                    <button id="pp-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-[#0070E0] hover:bg-[#003087] text-white font-bold text-sm transition-colors shadow-md flex items-center justify-center gap-2">
+                        <span>Send to PayPal</span>
+                    </button>
+                </form>
+
+                <!-- CONFIRMATION RECEIPT VIEW -->
+                <div id="paypal-receipt" class="hidden text-center space-y-5 py-2">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center ring-8 ring-emerald-50">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-extrabold text-navy-900">Transfer Sent!</h4>
+                        <p class="text-xs text-slate-500 mt-1">Your money is on its way via PayPal.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-2.5 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Recipient</span>
+                            <span id="rec-recipient" class="font-bold text-navy-900"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Total Debited</span>
+                            <span id="rec-total" class="font-bold text-navy-900"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Speed</span>
+                            <span id="rec-speed" class="font-semibold text-[#0070E0]"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Transaction ID</span>
+                            <span id="rec-id" class="font-mono font-semibold text-slate-700"></span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Date & Time</span>
+                            <span id="rec-time" class="font-semibold text-slate-700"></span>
+                        </div>
+                    </div>
+                    <button onclick="closePayPalModal()" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-colors">
+                        Done
+                    </button>
+                </div>
             </div>
-          </div>
-
-          <div class="card" onclick="toggleDetails('sav')">
-            <div class="acct-row">
-              <div>
-                <div class="acct-name">Accelerate Savings</div>
-                <div class="acct-num">Account •••• 9104</div>
-              </div>
-              <div>
-                <div class="acct-bal" id="bal-savings">$12,840.50</div>
-                <div class="acct-lbl">Present balance</div>
-              </div>
-            </div>
-            <div class="acct-details" id="details-sav">
-              <div><div class="detail-k">Monthly Limit</div><div class="detail-v">6 transfers</div></div>
-              <div><div class="detail-k">APY (Simulated)</div><div class="detail-v">3.85%</div></div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="acct-row">
-              <div>
-                <div class="acct-name">Rewards Cash Card</div>
-                <div class="acct-num">Card •••• 7319</div>
-              </div>
-              <div>
-                <div class="acct-bal" id="bal-card">$1,420.00</div>
-                <div class="acct-lbl">Current balance</div>
-              </div>
-            </div>
-            <div class="credit-bar"><div class="credit-fill" id="credit-fill"></div></div>
-            <div class="acct-num">$3,580.00 available of $5,000.00 demo limit</div>
-          </div>
         </div>
-      </div>
+    </div>
 
-      <div class="card">
-        <div class="section-head">
-          <h2>Recent Activity</h2>
-          <button class="link-btn" onclick="switchView('activity')">See all</button>
-        </div>
-        <ul class="tx-list" id="tx-short"></ul>
-      </div>
-    </section>
-
-    <!-- PAYMENTS VIEW -->
-    <section id="view-payments" class="view">
-      <div class="card">
-        <div class="section-head"><h2>Transfer &amp; Pay</h2></div>
-        <form onsubmit="submitTransfer(event)">
-          <div class="field">
-            <label for="from-acct">From</label>
-            <select id="from-acct">
-              <option value="checking">Everyday Checking (•••• 4821)</option>
-              <option value="savings">Accelerate Savings (•••• 9104)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="to-acct">To</label>
-            <select id="to-acct">
-              <option value="savings">Accelerate Savings (•••• 9104)</option>
-              <option value="checking">Everyday Checking (•••• 4821)</option>
-              <option value="card">Rewards Cash Card Payment (•••• 7319)</option>
-              <option value="external">External Payee / Utility</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="amount">Amount (USD)</label>
-            <input id="amount" type="number" min="1" step="0.01" placeholder="125.00" required />
-          </div>
-          <div class="field">
-            <label for="memo">Memo</label>
-            <input id="memo" type="text" placeholder="Monthly transfer" />
-          </div>
-          <button class="btn-primary" type="submit">Submit Demo Transfer</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- CARDS VIEW -->
-    <section id="view-cards" class="view">
-      <div class="card-visual" id="card-visual">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-weight:700;">Debit &amp; Rewards</span>
-          <span id="card-status" style="font-size:0.78rem; background:rgba(255,255,255,0.2); padding:3px 8px; border-radius:999px;">Active</span>
-        </div>
-        <div class="card-num">•••• •••• •••• 4821</div>
-        <div class="card-foot">
-          <span>EXP 09/29</span>
-          <span>CONTACTLESS ON</span>
-        </div>
-      </div>
-      <div class="card" style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn-outline" onclick="toggleCardLock()">Lock / Unlock Card</button>
-        <button class="btn-outline" onclick="alert('Demo alert: Travel notice saved for prototype.')">Set Travel Notice</button>
-      </div>
-    </section>
-
-    <!-- ACTIVITY VIEW -->
-    <section id="view-activity" class="view">
-      <div class="card">
-        <div class="section-head"><h2>Full Activity Log</h2></div>
-        <ul class="tx-list" id="tx-full"></ul>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-view="accounts" onclick="switchView('accounts')">Accounts</button>
-    <button class="nav-btn" data-view="payments" onclick="switchView('payments')">Payments</button>
-    <button class="nav-btn" data-view="cards" onclick="switchView('cards')">Cards</button>
-    <button class="nav-btn" data-view="activity" onclick="switchView('activity')">Activity</button>
-  </nav>
-
-  <script>
-    const STORAGE_KEY = "demo_retail_banking_v1";
-    const defaultState = {
-      checking: 4250,
-      savings: 12840.5,
-      card: 1420,
-      cardLocked: false,
-      tx: [
-        { title: "Payroll Direct Deposit", meta: "Checking • Today", amt: 1200 },
-        { title: "Auto-Save Transfer", meta: "Savings • Yesterday", amt: 250 },
-        { title: "Supermarket Purchase", meta: "Card •••• 7319", amt: -64.2 }
-      ]
-    };
-
-    let state = loadState();
-    function loadState() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultState);
-      } catch {
-        return structuredClone(defaultState);
-      }
-    }
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-    const fmt = (n) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
-
-    function render() {
-      document.getElementById("bal-checking").textContent = fmt(state.checking);
-      document.getElementById("bal-savings").textContent = fmt(state.savings);
-      document.getElementById("bal-card").textContent = fmt(state.card);
-      const pct = Math.min(100, Math.max(4, (state.card / 5000) * 100));
-      document.getElementById("credit-fill").style.width = pct + "%";
-
-      const visual = document.getElementById("card-visual");
-      const status = document.getElementById("card-status");
-      visual.classList.toggle("locked", state.cardLocked);
-      status.textContent = state.cardLocked ? "Locked" : "Active";
-
-      const itemHtml = (t) => `
-        <li class="tx-item">
-          <div>
-            <div class="tx-title">${t.title}</div>
-            <div class="tx-meta">${t.meta}</div>
-          </div>
-          <div class="tx-amt ${t.amt >= 0 ? "pos" : "neg"}">${t.amt >= 0 ? "+" : "-"}${fmt(Math.abs(t.amt))}</div>
-        </li>`;
-
-      document.getElementById("tx-short").innerHTML = state.tx.slice(0, 3).map(itemHtml).join("");
-      document.getElementById("tx-full").innerHTML = state.tx.map(itemHtml).join("");
-    }
-
-    function switchView(name) {
-      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function toggleDetails(id) {
-      document.getElementById("details-" + id).classList.toggle("open");
-    }
-    function toggleAllDetails() {
-      document.querySelectorAll(".acct-details").forEach(el => el.classList.toggle("open"));
-    }
-    function toggleCardLock() {
-      state.cardLocked = !state.cardLocked;
-      saveState();
-      render();
-    }
-    function quickDeposit() {
-      state.checking += 150;
-      state.tx.unshift({ title: "Mobile Check Deposit (Demo)", meta: "Checking • Just now", amt: 150 });
-      saveState();
-      render();
-    }
-    function submitTransfer(e) {
-      e.preventDefault();
-      const from = document.getElementById("from-acct").value;
-      const to = document.getElementById("to-acct").value;
-      const amt = parseFloat(document.getElementById("amount").value);
-      const memo = document.getElementById("memo").value.trim() || "Transfer";
-      if (!amt || amt <= 0) return;
-
-      state[from] = Math.max(0, state[from] - amt);
-      if (to === "card") {
-        state.card = Math.max(0, state.card - amt);
-      } else if (to !== "external") {
-        state[to] += amt;
-      }
-
-      state.tx.unshift({
-        title: memo,
-        meta: `${from} → ${to} • Just now`,
-        amt: to === "external" ? -amt : amt
-      });
-      saveState();
-      render();
-      e.target.reset();
-      switchView("accounts");
-    }
-    function resetDemo() {
-      state = structuredClone(defaultState);
-      saveState();
-      render();
-    }
-
-    render();
-  </script>
-</body>
-</html>
+    <script>
+        // State variables
+        let balancesVisible = true;
+        let isCardFrozen = false;
+        let isCardDetailsShown = false;
+        let checkingBalance = 12420.45;
+        let savingsBalance = 36500.00;
