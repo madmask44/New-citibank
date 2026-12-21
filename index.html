@@ -340,7 +340,7 @@
         const state = {
             signupChannel: 'email', pendingSignup: null, pendingOtp: null,
             balanceHidden: false, activeMuiKey: '', pendingTx: null, pinDigits: [],
-            failedAttempts: 0, lockoutUntil: 0, accountsRegistry: [],
+            accountsRegistry: [], loans: [],
             chatHistory: [{ sender: 'agent', text: 'Welcome to Apex Customer Care. Tap "Issue MuI Key" to generate a MuI Key for transfers.' }],
             user: {
                 id: 'APX-482190', name: 'Jordan Taylor', email: 'demo@apexbank.example',
@@ -418,12 +418,18 @@
 
         function renderTransactions() {
             const list = state.user.transactions || [];
-            const markup = (items) => items.map(t => `
-                <div class="py-2.5 flex items-center justify-between gap-2">
-                    <div><p class="text-xs font-bold text-slate-900">${t.title}</p><p class="text-[11px] text-slate-500">${t.meta}</p></div>
-                    <span class="text-xs font-bold ${t.amount >= 0 ? 'text-emerald-600' : 'text-slate-900'}">${t.amount >= 0 ? '+' : ''}${formatUSD(t.amount)}</span>
-                </div>
-            `).join('');
+            const markup = (items) => items.map(t => {
+                const isPending = t.type === 'pending';
+                const pos = Number(t.amount) >= 0;
+                const amtText = isPending ? 'Pending' : (pos ? '+' : '') + formatUSD(t.amount);
+                const colorClass = isPending ? 'text-amber-600' : (pos ? 'text-emerald-600' : 'text-slate-900');
+                return `
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                        <div><p class="text-xs font-bold text-slate-900">${t.title}</p><p class="text-[11px] text-slate-500">${t.meta}</p></div>
+                        <span class="text-xs font-bold ${colorClass}">${amtText}</span>
+                    </div>
+                `;
+            }).join('');
             document.getElementById('home-transactions-list').innerHTML = markup(list.slice(0, 4));
             document.getElementById('all-transactions-list').innerHTML = markup(list);
         }
@@ -562,17 +568,16 @@
                             <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1.5">
                                 <p class="font-bold text-sm">MuI Key Required</p>
                                 <p>Enter the MuI Key issued by Customer Care to release <strong>${formatUSD(tx.amount)}</strong> to <strong>${tx.recipient}</strong>.</p>
-                                <button id="gate-issue-mui-btn" type="button" class="px-3 py-1.5 rounded-lg bg-navy-950 text-white font-bold">Issue MuI Key Now</button>
+                                <button id="gate-support-btn" type="button" class="px-3 py-1.5 rounded-lg bg-navy-950 text-white font-bold">Contact Customer Support</button>
                             </div>
                             <input id="tx-mui-key" type="text" required placeholder="MUI-XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase">
                             <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold">Enable Safe Payment & Complete</button>
                         </form>
                     `);
-                    document.getElementById('gate-issue-mui-btn').addEventListener('click', () => {
-                        state.activeMuiKey = generateMuiKey();
-                        document.getElementById('active-mui-key-display').textContent = state.activeMuiKey;
-                        document.getElementById('tx-mui-key').value = state.activeMuiKey;
-                        showToast('Issued ' + state.activeMuiKey);
+                    document.getElementById('gate-support-btn').addEventListener('click', () => {
+                        closeModal();
+                        switchTab('support');
+                        showToast('Request your MuI Key in Customer Care.');
                     });
                     document.getElementById('mui-gate-form').addEventListener('submit', (ev) => {
                         ev.preventDefault();
@@ -593,7 +598,9 @@
             const US_BANKS = [
                 { name: 'JPMorgan Chase', routing: '021000021' }, { name: 'Bank of America', routing: '026009593' },
                 { name: 'Wells Fargo', routing: '121000248' }, { name: 'Citibank', routing: '021000089' },
-                { name: 'Capital One', routing: '051405515' }, { name: 'U.S. Bank', routing: '091000022' }
+                { name: 'Capital One', routing: '051405515' }, { name: 'U.S. Bank', routing: '091000022' },
+                { name: 'TD Bank', routing: '031101266' }, { name: 'PNC Bank', routing: '043000096' },
+                { name: 'Truist Bank', routing: '061000104' }, { name: 'Goldman Sachs', routing: '021000021' }
             ];
             window.__mmState = { acctType: 'Checking', acctVisible: false, selectedBank: US_BANKS[0] };
             window.mmSelectBank = (name, routing) => {
@@ -607,20 +614,24 @@
                 const dd = document.getElementById('mm-bank-dropdown');
                 const matches = US_BANKS.filter(b => b.name.toLowerCase().includes(s) || b.routing.includes(s));
                 if (s && matches.length) {
-                    dd.innerHTML = matches.map(b => `<button type="button" onclick="window.mmSelectBank('${b.name}','${b.routing}')" class="w-full px-3.5 py-2.5 text-left text-xs hover:bg-[#F1ECFF] flex justify-between"><span class="font-semibold">${b.name}</span><span class="font-mono text-[#6C3BFF] font-bold">${b.routing}</span></button>`).join('');
+                    dd.innerHTML = matches.map(b => `<button type="button" onclick="window.mmSelectBank('${b.name.replace(/'/g,"\\'")}','${b.routing}')" class="w-full px-3.5 py-2.5 text-left text-xs hover:bg-[#F1ECFF] flex justify-between border-b border-slate-100 last:border-b-0"><span class="font-semibold">${b.name}</span><span class="font-mono text-[#6C3BFF] font-bold">${b.routing}</span></button>`).join('');
                     dd.classList.remove('hidden');
                 } else dd.classList.add('hidden');
             };
             window.mmToggleAcctVisibility = () => {
                 const inp = document.getElementById('mm-acct-input');
+                const eye = document.getElementById('mm-acct-eye');
                 window.__mmState.acctVisible = !window.__mmState.acctVisible;
                 inp.type = window.__mmState.acctVisible ? 'text' : 'password';
+                if (eye) eye.textContent = window.__mmState.acctVisible ? 'Hide' : 'Show';
             };
             window.mmSetAcctType = (type) => {
-                window.__mmState.acctType = type;
-                const isChk = type === 'Checking';
-                document.getElementById('mm-type-checking').className = isChk ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold' : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold';
-                document.getElementById('mm-type-savings').className = !isChk ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold' : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold';
+                window.__mmState.acctType = type === 'Savings' ? 'Savings' : 'Checking';
+                const isChk = window.__mmState.acctType === 'Checking';
+                document.getElementById('mm-type-checking').className = isChk ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2';
+                document.getElementById('mm-type-savings').className = !isChk ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2';
+                document.getElementById('mm-icon-checking').innerHTML = isChk ? '✓' : '<span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span>';
+                document.getElementById('mm-icon-savings').innerHTML = !isChk ? '✓' : '<span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span>';
             };
             window.mmSubmitTransfer = (e) => {
                 e.preventDefault();
@@ -634,22 +645,52 @@
             };
             openModal('MadMask Wallet — Add Recipient and Transfer', `
                 <form onsubmit="window.mmSubmitTransfer(event)" class="space-y-3.5 text-xs">
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-[#F1ECFF] text-[#6C3BFF] font-bold flex items-center justify-center">&lt;</button>
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-[#6C3BFF] text-white font-extrabold flex items-center justify-center">M</div>
+                            <div class="leading-tight"><p class="font-extrabold text-slate-900 text-sm">MadMask</p><p class="text-[10px] font-semibold text-[#6C3BFF]">Wallet</p></div>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-[#F1ECFF] text-[#6C3BFF] font-bold flex items-center justify-center">...</span>
+                    </div>
+                    <div><h4 class="text-base font-extrabold text-slate-900">Add Recipient and Transfer</h4><p class="text-[11px] text-slate-500">Enter recipient bank details to send money securely.</p></div>
                     <input id="mm-recipient-input" type="text" required placeholder="Recipient name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                     <div class="relative">
+                        <div class="flex items-center justify-between mb-1"><label class="font-semibold text-slate-700">Routing Number</label><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span></div>
                         <input id="mm-routing-input" type="text" required oninput="window.mmFilterBanks(this.value)" placeholder="Search US bank or 9-digit routing (021000021)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                         <div id="mm-bank-dropdown" class="hidden absolute z-20 inset-x-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg max-h-40 overflow-y-auto"></div>
                     </div>
-                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">✓ <span id="mm-bank-status-text">JPMorgan Chase • Routing <span class="font-mono font-bold">021000021</span> verified</span></div>
-                    <div class="flex gap-2">
-                        <input id="mm-acct-input" type="password" required placeholder="Recipient account number" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                        <button type="button" onclick="window.mmToggleAcctVisibility()" class="px-3 rounded-xl border border-slate-300 font-bold">Show</button>
+                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5 text-emerald-900">
+                        <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">✓</span>
+                        <span id="mm-bank-status-text">JPMorgan Chase • Routing <span class="font-mono font-bold">021000021</span> verified</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="font-semibold text-slate-700">Account Number</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="window.mmToggleAcctVisibility()" id="mm-acct-eye" class="text-[11px] font-bold text-[#6C3BFF]">Show</button>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span>
+                            </div>
+                        </div>
+                        <input id="mm-acct-input" type="password" required placeholder="Recipient account number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                     </div>
                     <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl border border-slate-200 bg-slate-50">
-                        <button id="mm-type-checking" type="button" onclick="window.mmSetAcctType('Checking')" class="py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold">Checking</button>
-                        <button id="mm-type-savings" type="button" onclick="window.mmSetAcctType('Savings')" class="py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold">Savings</button>
+                        <button id="mm-type-checking" type="button" onclick="window.mmSetAcctType('Checking')" class="py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2"><span id="mm-icon-checking">✓</span> Checking</button>
+                        <button id="mm-type-savings" type="button" onclick="window.mmSetAcctType('Savings')" class="py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2"><span id="mm-icon-savings" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span> Savings</button>
                     </div>
-                    <input id="mm-amount-input" type="number" min="1" step="0.01" required placeholder="Amount (USD)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-lg font-extrabold">
-                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#6C3BFF] text-white text-sm font-extrabold">Continue -&gt;</button>
+                    <div>
+                        <div class="flex items-center justify-between mb-1"><label class="font-semibold text-slate-700">Amount (USD)</label><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span></div>
+                        <input id="mm-amount-input" type="number" min="1" step="0.01" required placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-lg font-extrabold text-slate-900">
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#F1ECFF] flex items-center justify-between">
+                        <div><p class="font-bold text-slate-900">From: saving Wallet</p><p class="text-[11px] text-[#6C3BFF]">• Active USD source</p></div>
+                        <span class="text-[#6C3BFF] font-bold">&gt;</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                        <div><p class="font-bold text-slate-900">Standard • 1-3 business days</p><p class="text-[11px] text-slate-500">Delivery note: Sample timing only.</p></div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#6C3BFF] hover:bg-[#5829f5] text-white text-sm font-extrabold">Continue -&gt;</button>
                 </form>
             `);
         }
@@ -657,21 +698,43 @@
         function openPayPalModal() {
             openModal('PayPal — Send Money', `
                 <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="closeModal()" class="text-sm font-bold text-slate-700">&lt;-</button>
+                        <span class="text-xs font-extrabold text-slate-900">Send</span>
+                        <span class="w-5"></span>
+                    </div>
                     <div class="flex items-center gap-3">
                         <div class="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">🌿</div>
-                        <div><p id="pp-recipient-display" class="text-base font-extrabold text-slate-900">Recipient</p><p class="text-xs text-slate-500">PayPal email or $tag</p></div>
+                        <div class="flex-1 min-w-0">
+                            <p id="pp-recipient-display" class="text-base font-extrabold text-slate-900 truncate">Recipient</p>
+                            <p class="text-xs text-slate-500">Enter PayPal email or $tag</p>
+                        </div>
                     </div>
                     <input id="pp-recipient-input" type="text" required oninput="document.getElementById('pp-recipient-display').textContent = this.value.trim() || 'Recipient'" placeholder="name@example.com or $tag" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                     <div class="flex items-center justify-between py-2">
-                        <div class="flex items-center font-extrabold text-4xl text-slate-950"><span>$</span><span class="pp-cursor"></span><input id="pp-amount-input" type="number" min="1" step="0.01" value="1" class="w-32 focus:outline-none bg-transparent"></div>
-                        <span class="px-3 py-1.5 rounded-full border border-slate-300 text-xs font-bold">USD v</span>
+                        <div class="flex items-center font-extrabold text-4xl text-slate-950">
+                            <span>$</span><span class="pp-cursor"></span>
+                            <input id="pp-amount-input" type="number" min="1" step="0.01" placeholder="0" class="w-36 focus:outline-none bg-transparent">
+                        </div>
+                        <span class="px-3 py-1.5 rounded-full border border-slate-300 text-xs font-bold text-slate-800">USD v</span>
                     </div>
-                    <button id="pp-send-btn" type="button" class="w-full py-3.5 rounded-full bg-slate-950 text-white text-sm font-extrabold">Review & Send</button>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+                        <p class="font-extrabold text-slate-900 text-sm">Review</p>
+                        <div class="flex justify-between"><span class="text-slate-500">Bank Account</span><span class="font-semibold">Checking •••• 4821 &gt;</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">PayPal fee</span><span>$0.00</span></div>
+                        <div class="flex justify-between font-extrabold text-slate-900 pt-1 border-t border-slate-200"><span>Total</span><span id="pp-total-display">$0.00</span></div>
+                        <button id="pp-send-btn" type="button" class="w-full py-3.5 rounded-full bg-slate-950 text-white text-sm font-extrabold mt-2">Send</button>
+                    </div>
                 </div>
             `);
+            const amtEl = document.getElementById('pp-amount-input');
+            const totalEl = document.getElementById('pp-total-display');
+            amtEl.addEventListener('input', () => {
+                totalEl.textContent = formatUSD(Math.max(0, Number(amtEl.value) || 0));
+            });
             document.getElementById('pp-send-btn').addEventListener('click', () => {
                 const recipient = document.getElementById('pp-recipient-input').value.trim();
-                const amount = Number(document.getElementById('pp-amount-input').value);
+                const amount = Number(amtEl.value);
                 if (!recipient || amount < 1) return showToast('Enter PayPal email/$tag and $1+.');
                 if (amount > state.user.checkingBalance) return showToast('Insufficient Checking balance.');
                 startPinStep({ channel: 'PayPal', recipient, amount, reason: 'PayPal Instant Transfer' });
@@ -679,14 +742,14 @@
         }
 
         function openCashAppModal() {
-            let amountStr = '1';
+            let amountStr = '0';
             openModal('Cash App', `
                 <div class="rounded-3xl bg-cashapp text-navy-950 p-4 space-y-4">
-                    <div class="flex items-center justify-between text-xs font-extrabold"><span>QR • Search</span><span>USD v</span><span>History</span></div>
-                    <div class="text-center py-2"><p id="ca-amount-display" class="text-5xl font-extrabold">$1</p><p class="text-[11px] font-semibold opacity-80">$1.00 minimum</p></div>
+                    <div class="flex items-center justify-between text-xs font-extrabold"><span>QR • Search</span><span>USD v</span><span>History • Profile</span></div>
+                    <div class="text-center py-2"><p id="ca-amount-display" class="text-5xl font-extrabold">$0</p><p class="text-[11px] font-semibold opacity-80">$1.00 minimum</p></div>
                     <input id="ca-recipient-input" type="text" placeholder="Recipient $cashtag" class="w-full px-3.5 py-2 rounded-xl bg-white/90 text-slate-900 text-sm font-semibold">
                     <div class="grid grid-cols-3 gap-2 text-center font-extrabold text-lg">
-                        ${['1','2','3','4','5','6','7','8','9','.','0','<'].map(k => `<button type="button" data-ca-key="${k}" class="py-2.5 rounded-xl bg-black/10">${k}</button>`).join('')}
+                        ${['1','2','3','4','5','6','7','8','9','.','0','<'].map(k => `<button type="button" data-ca-key="${k}" class="py-2.5 rounded-xl bg-black/10 active:bg-black/20">${k}</button>`).join('')}
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <button id="ca-request-btn" type="button" class="py-3 rounded-full bg-white/80 text-navy-950 text-sm font-extrabold">Request</button>
@@ -721,26 +784,77 @@
             openModal('LOAN Wallet — Personal Loan Application', `
                 <form id="loan-apply-form" class="space-y-4 text-xs">
                     <div class="p-3.5 rounded-2xl bg-[#6C3BFF] text-white flex items-center justify-between">
-                        <div><p class="text-[11px] opacity-80">Estimated Monthly Payment</p><p id="loan-monthly-display" class="text-2xl font-extrabold">$53 /month</p></div>
+                        <div>
+                            <p class="text-[11px] opacity-80">Estimated Monthly Payment</p>
+                            <p id="loan-monthly-display" class="text-2xl font-extrabold">$53 /month</p>
+                            <p id="loan-basis-display" class="text-[10px] opacity-80">Based on $1,000 • 24 months • Sample APR 12%</p>
+                        </div>
                         <span class="px-2.5 py-1 rounded-full bg-white/15 font-bold">USD</span>
                     </div>
-                    <input id="loan-amount-range" type="range" min="500" max="10000" step="100" value="1000" class="w-full accent-[#6C3BFF]">
-                    <p id="loan-amount-label" class="font-bold text-[#6C3BFF]">$1,000</p>
+                    <div>
+                        <div class="flex justify-between font-bold mb-1"><span>Loan Amount</span><span id="loan-amount-label" class="text-[#6C3BFF]">$1,000</span></div>
+                        <input id="loan-amount-range" type="range" min="500" max="10000" step="100" value="1000" class="w-full accent-[#6C3BFF]">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="font-semibold text-slate-600 block mb-1">Loan Purpose</label>
+                            <select id="loan-purpose" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                <option>Personal</option>
+                                <option>Debt Consolidation</option>
+                                <option>Home Improvement</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="font-semibold text-slate-600 block mb-1">Term</label>
+                            <select id="loan-term" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                <option value="12">12 months</option>
+                                <option value="24" selected>24 months</option>
+                                <option value="36">36 months</option>
+                            </select>
+                        </div>
+                    </div>
                     <button type="submit" class="w-full py-3 rounded-xl bg-[#6C3BFF] text-white text-sm font-extrabold">Check Eligibility</button>
                 </form>
             `);
             const range = document.getElementById('loan-amount-range');
-            range.addEventListener('input', () => {
+            const termEl = document.getElementById('loan-term');
+            const recalc = () => {
                 const amt = Number(range.value) || 1000;
+                const months = Number(termEl.value) || 24;
+                const r = 0.12 / 12;
+                const monthly = Math.round((amt * r) / (1 - Math.pow(1 + r, -months)));
                 document.getElementById('loan-amount-label').textContent = '$' + amt.toLocaleString('en-US');
-                document.getElementById('loan-monthly-display').textContent = '$' + Math.round((amt * 0.01) / (1 - Math.pow(1.01, -24))) + ' /month';
-            });
+                document.getElementById('loan-monthly-display').textContent = '$' + monthly.toLocaleString('en-US') + ' /month';
+                document.getElementById('loan-basis-display').textContent = `Based on $${amt.toLocaleString('en-US')} • ${months} months • Sample APR 12%`;
+            };
+            range.addEventListener('input', recalc);
+            termEl.addEventListener('change', recalc);
             document.getElementById('loan-apply-form').addEventListener('submit', (e) => {
                 e.preventDefault();
                 const amt = Number(range.value) || 1000;
-                state.user.transactions.unshift({ title: 'Personal Loan Application', meta: 'Status: Pending Review', amount: 0, type: 'pending' });
+                const months = Number(termEl.value) || 24;
+                const purpose = document.getElementById('loan-purpose').value;
+                const loanId = 'LN-' + String(Math.floor(100000 + Math.random() * 900000));
+                state.loans.unshift({ id: loanId, amount: amt, term: months, purpose, status: 'Pending Bank Approval' });
+                state.user.transactions.unshift({
+                    title: `Personal Loan (${purpose}) — ${loanId}`,
+                    meta: `Status: Pending Bank Approval • ${months} mo`,
+                    amount: 0,
+                    type: 'pending'
+                });
                 renderTransactions(); saveCurrentAccountToRegistry();
-                openModal('Loan Eligibility Pending', `<p class="text-xs text-slate-600">Application for <strong>${formatUSD(amt)}</strong> is still pending review.</p>`);
+                openModal('Loan Pending Bank Approval', `
+                    <div class="space-y-3 text-xs text-slate-600">
+                        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 space-y-1">
+                            <p class="font-extrabold text-sm">Status: Pending Bank Approval</p>
+                            <p>Reference: <span class="font-mono font-bold">${loanId}</span></p>
+                            <p>Amount: <strong>${formatUSD(amt)}</strong> • Term: <strong>${months} months</strong> • Purpose: <strong>${purpose}</strong></p>
+                        </div>
+                        <p>Your loan request is recorded in Activity as pending until the bank approves it. No funds have been credited to your balance yet.</p>
+                        <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Done</button>
+                    </div>
+                `);
             });
         }
 
