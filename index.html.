@@ -246,21 +246,6 @@
                 </div>
             </section>
 
-            <section id="tab-support" class="tab-panel hidden space-y-3">
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4 text-center">
-                    <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
-                        </svg>
-                    </div>
-                    <div class="space-y-1">
-                        <h2 class="text-base font-bold text-slate-900">Live Chat Support</h2>
-                        <p class="text-xs text-slate-500">Tap the button below to chat directly with us via Tawk.to.</p>
-                    </div>
-                    <button id="open-tawk-btn" type="button" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">Start Live Chat</button>
-                </div>
-            </section>
-
             <section id="tab-profile" class="tab-panel hidden space-y-3">
                 <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
                     <h2 class="text-base font-bold text-slate-900">Account Profile</h2>
@@ -278,11 +263,10 @@
         </div>
 
         <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-40">
-            <div class="max-w-md mx-auto grid grid-cols-5 gap-1 p-2">
+            <div class="max-w-md mx-auto grid grid-cols-4 gap-1 p-2">
                 <button type="button" data-nav="home" class="nav-btn active py-2 rounded-xl border border-slate-200 text-[11px] font-bold">Home</button>
                 <button type="button" data-nav="cards" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Cards</button>
                 <button type="button" data-nav="activity" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Activity</button>
-                <button type="button" data-nav="support" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Support</button>
                 <button type="button" data-nav="profile" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Profile</button>
             </div>
         </nav>
@@ -383,10 +367,15 @@
         });
 
         function openTawkChat() {
-            if (window.Tawk_API && typeof window.Tawk_API.maximize === 'function') {
-                window.Tawk_API.maximize();
+            const api = window.Tawk_API;
+            if (api && typeof api.maximize === 'function') {
+                api.maximize();
+            } else if (api && typeof api.toggle === 'function') {
+                api.toggle();
+            } else if (api && typeof api.popup === 'function') {
+                api.popup();
             } else {
-                showToast('Live chat is loading, please tap the chat icon.');
+                showToast('Tawk.to live chat is still loading—use the floating chat bubble.');
             }
         }
 
@@ -1006,7 +995,6 @@
             if (btn.id === 'tile-cashapp-btn') return openCashAppModal();
             if (btn.id === 'tile-loan-btn' || btn.id === 'cards-loan-btn') return openLoanModal();
             if (btn.id === 'header-settings-btn' || btn.id === 'cards-settings-btn' || btn.id === 'profile-settings-btn') return openSettingsModal();
-            if (btn.id === 'open-tawk-btn') return openTawkChat();
         });
 
         document.addEventListener('submit', (e) => {
