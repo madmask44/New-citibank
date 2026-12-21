@@ -24,7 +24,7 @@
                             950: '#020617',
                         },
                         royal: '#2563EB',
-                        zelle: '#6D1ED4',
+                        cashapp: '#00D632',
                         paypalDark: '#003087',
                         paypalLight: '#0079C1',
                     }
@@ -205,9 +205,12 @@
                                     <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                     <span>Deposit</span>
                                 </button>
-                                <button onclick="openZelleModal()" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-3 rounded-xl bg-zelle hover:bg-purple-800 text-white font-semibold text-xs sm:text-sm transition-all shadow-sm active:scale-95">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-                                    <span>Zelle®</span>
+                                <button onclick="openCashAppModal()" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-3 rounded-xl bg-cashapp hover:bg-emerald-500 text-navy-950 font-bold text-xs sm:text-sm transition-all shadow-sm active:scale-95">
+                                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#0F172A"/>
+                                        <path d="M14.7 8.4c-.3-.4-.8-.7-1.5-.8l.3-1.4h-1.3l-.3 1.3c-1.5.2-2.5 1-2.5 2.2 0 1.3.9 1.9 2.3 2.3 1.1.3 1.4.6 1.4 1.1 0 .6-.6 1-1.5 1-.8 0-1.5-.3-2-.8l-.9 1.1c.6.6 1.4.9 2.4 1l-.3 1.4h1.3l.3-1.4c1.6-.2 2.6-1.1 2.6-2.4 0-1.3-.9-1.9-2.4-2.3-1-.3-1.3-.5-1.3-1 0-.5.5-.9 1.3-.9.7 0 1.3.2 1.8.6l.8-1.1z" fill="#00D632"/>
+                                    </svg>
+                                    <span>Cash App</span>
                                 </button>
                             </div>
                         </div>
@@ -340,15 +343,15 @@
                                 </svg>
                             </div>
                             <h4 class="font-bold text-paypalDark group-hover:underline">Transfer to PayPal</h4>
-                            <p class="text-xs text-slate-500 mt-1">Instant or Standard transfer to any PayPal account.</p>
-                        </button>
-
-                        <button onclick="openZelleModal()" class="text-left bg-white p-5 rounded-2xl border border-purple-100 shadow-sm hover:shadow-md hover:border-purple-300 transition-all group">
-                            <div class="w-11 h-11 rounded-xl bg-purple-50 text-zelle flex items-center justify-center mb-4 font-extrabold text-lg">
-                                Z
+                        <button onclick="openCashAppModal()" class="text-left bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm hover:shadow-md hover:border-cashapp transition-all group">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5.5" fill="#00D632"/>
+                                    <path d="M14.9 8.3c-.3-.4-.8-.7-1.6-.8l.3-1.5h-1.3l-.3 1.4c-1.6.2-2.6 1-2.6 2.3 0 1.4 1 2 2.4 2.4 1.1.3 1.5.6 1.5 1.2 0 .6-.6 1-1.6 1-.9 0-1.6-.3-2.1-.8l-.9 1.1c.6.6 1.5 1 2.5 1.1l-.3 1.5h1.3l.3-1.5c1.7-.2 2.7-1.2 2.7-2.5 0-1.4-.9-2-2.5-2.4-1.1-.3-1.4-.6-1.4-1.1 0-.5.5-.9 1.4-.9.7 0 1.4.2 1.9.6l.8-1.1z" fill="#FFFFFF"/>
+                                </svg>
                             </div>
-                            <h4 class="font-bold text-zelle group-hover:underline">Send with Zelle®</h4>
-                            <p class="text-xs text-slate-500 mt-1">Send money in minutes to US friends & family.</p>
+                            <h4 class="font-bold text-navy-900 group-hover:underline">Send with Cash App</h4>
+                            <p class="text-xs text-slate-500 mt-1">Instant or Standard transfer to any $cashtag.</p>
                         </button>
 
                         <button onclick="openTransferModal()" class="text-left bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all group">
@@ -384,16 +387,16 @@
                                         <p class="text-sm font-bold text-paypalDark">PayPal <span class="ml-1 px-2 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-700 font-bold">Connected</span></p>
                                         <p class="text-xs text-slate-500">jordan.miller@email.com</p>
                                     </div>
-                                </div>
-                                <button onclick="openSettingsPanel('linked')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-navy-900">Manage</button>
-                            </div>
-
-                            <div class="p-4 rounded-xl border border-purple-100 bg-purple-50/40 flex items-center justify-between gap-3">
+                            <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex items-center justify-between gap-3">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-xl bg-zelle text-white shadow-sm flex items-center justify-center font-extrabold">Z</div>
+                                    <div class="w-10 h-10 rounded-xl bg-cashapp text-white shadow-sm flex items-center justify-center">
+                                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                            <path d="M14.9 8.3c-.3-.4-.8-.7-1.6-.8l.3-1.5h-1.3l-.3 1.4c-1.6.2-2.6 1-2.6 2.3 0 1.4 1 2 2.4 2.4 1.1.3 1.5.6 1.5 1.2 0 .6-.6 1-1.6 1-.9 0-1.6-.3-2.1-.8l-.9 1.1c.6.6 1.5 1 2.5 1.1l-.3 1.5h1.3l.3-1.5c1.7-.2 2.7-1.2 2.7-2.5 0-1.4-.9-2-2.5-2.4-1.1-.3-1.4-.6-1.4-1.1 0-.5.5-.9 1.4-.9.7 0 1.4.2 1.9.6l.8-1.1z" fill="#FFFFFF"/>
+                                        </svg>
+                                    </div>
                                     <div>
-                                        <p class="text-sm font-bold text-zelle">Zelle® <span class="ml-1 px-2 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-700 font-bold">Enrolled</span></p>
-                                        <p class="text-xs text-slate-500">(212) 555-0194</p>
+                                        <p class="text-sm font-bold text-navy-900">Cash App <span class="ml-1 px-2 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-700 font-bold">Connected</span></p>
+                                        <p class="text-xs text-slate-500">$jordanmiller • (212) 555-0194</p>
                                     </div>
                                 </div>
                                 <button onclick="openSettingsPanel('linked')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-navy-900">Manage</button>
@@ -539,8 +542,8 @@
                         <!-- 5. Linked Apps -->
                         <button onclick="openSettingsPanel('linked')" class="w-full p-4 sm:px-6 flex items-center justify-between hover:bg-slate-50 transition-colors text-left">
                             <div class="flex items-center gap-3.5">
-                                <div class="w-9 h-9 rounded-xl bg-purple-50 text-zelle flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg></div>
-                                <div><p class="text-sm font-semibold text-navy-900">Linked Apps & Wallets</p><p class="text-xs text-slate-500">PayPal, Zelle®, external banks</p></div>
+                                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg></div>
+                                <div><p class="text-sm font-semibold text-navy-900">Linked Apps & Wallets</p><p class="text-xs text-slate-500">PayPal, Cash App, external banks</p></div>
                             </div>
                             <span class="text-slate-400">›</span>
                         </button>
@@ -719,9 +722,9 @@
             list.innerHTML = state.transactions.map(tx => {
                 const isPos = tx.amount > 0;
                 const badgeBg = tx.icon === 'paypal' ? 'bg-blue-50 text-paypalDark'
-                              : tx.icon === 'zelle' ? 'bg-purple-50 text-zelle'
+                              : tx.icon === 'cashapp' ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
                               : isPos ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-600';
-                const symbol = tx.icon === 'paypal' ? 'P' : tx.icon === 'zelle' ? 'Z' : (isPos ? '↓' : '•');
+                const symbol = tx.icon === 'paypal' ? 'P' : tx.icon === 'cashapp' ? '$' : (isPos ? '↓' : '•');
                 return `
                     <div class="py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50 -mx-2 px-2 rounded-xl transition-colors">
                         <div class="flex items-center gap-3.5 min-w-0">
@@ -796,15 +799,560 @@
                         <p class="text-xs font-bold text-paypalDark">PayPal Wallet Linked</p>
                         <p class="text-xs text-blue-700 mt-0.5">Instant transfers to PayPal are enabled for your account.</p>
                     </div>
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                        <p class="text-xs font-bold text-navy-900">Security Check</p>
-                        <p class="text-xs text-slate-600 mt-0.5">New login detected from Chrome on Mobile. If this was you, no action is needed.</p>
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                        <p class="text-xs font-bold text-emerald-800">Cash App Connected</p>
+                        <p class="text-xs text-emerald-700 mt-0.5">Send money to any $cashtag directly from Apex National Bank.</p>
                     </div>
-                    <button onclick="closeModal(); showToast('All notifications marked as read.')" class="w-full py-2.5 rounded-xl bg-navy-900 text-white text-xs font-semibold">Mark All as Read</button>
+        // --- 4. Send with Cash App Modal ---
+        function openCashAppModal() {
+            openModal('Send Money with Cash App', `
+                <form onsubmit="submitCashApp(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">From Account</label>
+                        <select id="ca-from" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                            <option value="checking">Total Checking (•••• 4821) — ${fmt(state.checkingBalance)}</option>
+                            <option value="savings">High-Yield Savings (•••• 9104) — ${fmt(state.savingsBalance)}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 mb-2">Quick Contacts</p>
+                        <div class="flex gap-2 overflow-x-auto pb-1">
+                            ${[['Alex Rivera', '$alexrivera'], ['Maya Chen', '$mayachen'], ['Sam Patel', '$sampatel']].map(([n, c]) => `
+                                <button type="button" onclick="document.getElementById('ca-to').value='${c}'" class="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shrink-0 hover:bg-emerald-100">${n} (${c})</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">$Cashtag, Email, or Phone</label>
+                        <input id="ca-to" type="text" required placeholder="$cashtag, name@email.com, or (555) 000-0000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (USD)</label>
+                        <input id="ca-amt" type="number" step="0.01" min="1" required placeholder="0.00" oninput="document.getElementById('ca-total').textContent = fmt((parseFloat(this.value)||0) + (document.querySelector('input[name=caSpeed]:checked').value==='instant'?1.75:0))" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold">
+                        <div class="mt-2 grid grid-cols-4 gap-2">
+                            ${[25,50,100,250].map(v => `<button type="button" onclick="document.getElementById('ca-amt').value=${v}; document.getElementById('ca-amt').dispatchEvent(new Event('input'))" class="py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 text-xs font-semibold">$${v}</button>`).join('')}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="p-2.5 rounded-xl border border-cashapp bg-emerald-50/50 text-xs flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="caSpeed" value="instant" checked onchange="document.getElementById('ca-amt').dispatchEvent(new Event('input'))" class="accent-emerald-600">
+                            <span><strong>Instant</strong> ($1.75 fee)</span>
+                        </label>
+                        <label class="p-2.5 rounded-xl border border-slate-200 text-xs flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="caSpeed" value="standard" onchange="document.getElementById('ca-amt').dispatchEvent(new Event('input'))" class="accent-emerald-600">
+                            <span><strong>Standard</strong> (Free)</span>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">For (optional note)</label>
+                        <input id="ca-memo" type="text" placeholder="Coffee, tickets, rent..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between text-sm font-bold text-navy-900">
+                        <span>Total Debit</span>
+                        <span id="ca-total">$1.75</span>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-cashapp hover:bg-emerald-500 text-navy-950 font-extrabold text-sm">Send with Cash App</button>
+                </form>
+            `, 'bg-[#00A827]');
+        }
+
+        function submitCashApp(e) {
+            e.preventDefault();
+            const from = document.getElementById('ca-from').value;
+            const rawTo = document.getElementById('ca-to').value.trim();
+            const to = rawTo.startsWith('$') || rawTo.includes('@') || /^\(?\d/.test(rawTo) ? rawTo : '$' + rawTo;
+            const amt = parseFloat(document.getElementById('ca-amt').value);
+            const isInstant = document.querySelector('input[name=caSpeed]:checked').value === 'instant';
+            const total = amt + (isInstant ? 1.75 : 0);
+            const memo = document.getElementById('ca-memo').value.trim();
+
+            if (from === 'checking' && total > state.checkingBalance) return showToast('Insufficient Checking balance.');
+            if (from === 'savings' && total > state.savingsBalance) return showToast('Insufficient Savings balance.');
+
+            if (from === 'checking') state.checkingBalance -= total;
+            else state.savingsBalance -= total;
+
+            state.transactions.unshift({
+                title: `Cash App to ${to}`,
+                meta: `Just now • ${isInstant ? 'Instant' : 'Standard'}${memo ? ' • ' + memo : ''}`,
+                amount: -total,
+                type: 'expense',
+                icon: 'cashapp'
+            });
+            updateBalancesUI();
+            renderTransactions();
+
+            const receiptId = 'CA-' + Math.floor(10000000 + Math.random() * 90000000);
+            openModal('Cash App Receipt', `
+                <div class="space-y-4 text-center">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-extrabold">$</div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Transfer Sent</p>
+                        <p class="text-3xl font-extrabold text-navy-900 mt-1">${fmt(amt)}</p>
+                        <p class="text-xs text-slate-500 mt-1">to <strong>${to}</strong></p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-left space-y-2 text-xs">
+                        <div class="flex justify-between"><span class="text-slate-500">Speed</span><span class="font-semibold">${isInstant ? 'Instant ($1.75 fee)' : 'Standard (Free)'}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">From</span><span class="font-semibold">${from === 'checking' ? 'Checking •••• 4821' : 'Savings •••• 9104'}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Receipt ID</span><span class="font-mono font-semibold">${receiptId}</span></div>
+                    </div>
+                    <button onclick="closeModal()" class="w-full py-3 rounded-xl bg-navy-900 text-white font-bold text-sm">Done</button>
                 </div>
-            `);
+            `, 'bg-[#00A827]');
+            showToast(`Sent ${fmt(amt)} via Cash App to ${to}!`);
         }
 
         // --- Routing & Account Details Modal ---
         function openRoutingModal(name, routing, account) {
-            openModal(na
+            openModal(name + ' Details', `
+                <div class="space-y-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500">ABA Routing Number</p>
+                            <p class="text-lg font-mono font-bold text-navy-900">${routing}</p>
+                        </div>
+                        <button onclick="copyText('${routing}', 'Routing number copied!')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-royal hover:bg-blue-50">Copy</button>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-slate-500">Account Number</p>
+                            <p class="text-lg font-mono font-bold text-navy-900">${account}</p>
+                        </div>
+                        <button onclick="copyText('${account}', 'Account number copied!')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-royal hover:bg-blue-50">Copy</button>
+                    </div>
+                    <p class="text-[11px] text-slate-500">Use these numbers for direct deposits, ACH transfers, and bill pay in the United States.</p>
+                    <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold">Done</button>
+                </div>
+            `);
+        }
+
+        // --- 1. Internal / ACH Transfer Modal ---
+        function openTransferModal(defaultFrom = 'checking') {
+            openModal('Internal / ACH Transfer', `
+                <form onsubmit="submitInternalTransfer(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">From Account</label>
+                        <select id="tr-from" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                            <option value="checking" ${defaultFrom === 'checking' ? 'selected' : ''}>Total Checking (•••• 4821) — ${fmt(state.checkingBalance)}</option>
+                            <option value="savings" ${defaultFrom === 'savings' ? 'selected' : ''}>High-Yield Savings (•••• 9104) — ${fmt(state.savingsBalance)}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">To Account</label>
+                        <select id="tr-to" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                            <option value="savings" ${defaultFrom === 'checking' ? 'selected' : ''}>High-Yield Savings (•••• 9104)</option>
+                            <option value="checking" ${defaultFrom === 'savings' ? 'selected' : ''}>Total Checking (•••• 4821)</option>
+                            <option value="external">External US Bank (ACH • 1-3 days)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (USD)</label>
+                        <input id="tr-amount" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm">Submit Transfer</button>
+                </form>
+            `);
+        }
+
+        function submitInternalTransfer(e) {
+            e.preventDefault();
+            const from = document.getElementById('tr-from').value;
+            const to = document.getElementById('tr-to').value;
+            const amt = parseFloat(document.getElementById('tr-amount').value);
+            if (from === to) return showToast('Please choose two different accounts.');
+            if (from === 'checking' && amt > state.checkingBalance) return showToast('Insufficient Checking balance.');
+            if (from === 'savings' && amt > state.savingsBalance) return showToast('Insufficient Savings balance.');
+
+            if (from === 'checking') state.checkingBalance -= amt;
+            else state.savingsBalance -= amt;
+
+            if (to === 'checking') state.checkingBalance += amt;
+            else if (to === 'savings') state.savingsBalance += amt;
+
+            state.transactions.unshift({
+                title: to === 'external' ? 'External ACH Transfer' : 'Internal Account Transfer',
+                meta: 'Just now • Completed',
+                amount: -amt,
+                type: 'expense',
+                icon: 'out'
+            });
+            updateBalancesUI();
+            renderTransactions();
+            closeModal();
+            showToast(`Transfer of ${fmt(amt)} completed!`);
+        }
+
+        // --- 2. Transfer to PayPal Modal ---
+        function openPayPalModal() {
+            openModal('Transfer to PayPal', `
+                <form onsubmit="submitPayPalTransfer(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">From Account</label>
+                        <select id="pp-from" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                            <option value="checking">Total Checking (•••• 4821) — ${fmt(state.checkingBalance)}</option>
+                            <option value="savings">High-Yield Savings (•••• 9104) — ${fmt(state.savingsBalance)}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Recipient PayPal Email or Phone</label>
+                        <input id="pp-to" type="text" required value="jordan.miller@email.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (USD)</label>
+                        <input id="pp-amt" type="number" step="0.01" min="1" required placeholder="0.00" oninput="document.getElementById('pp-total').textContent = fmt((parseFloat(this.value)||0) + (document.querySelector('input[name=ppSpeed]:checked').value==='instant'?1.5:0))" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold">
+                        <div class="mt-2 grid grid-cols-4 gap-2">
+                            ${[50,100,250,500].map(v => `<button type="button" onclick="document.getElementById('pp-amt').value=${v}; document.getElementById('pp-amt').dispatchEvent(new Event('input'))" class="py-1.5 rounded-lg border border-slate-200 hover:bg-blue-50 text-xs font-semibold">$${v}</button>`).join('')}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="p-2.5 rounded-xl border border-paypalLight bg-blue-50/50 text-xs flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="ppSpeed" value="instant" checked onchange="document.getElementById('pp-amt').dispatchEvent(new Event('input'))" class="accent-paypalLight">
+                            <span><strong>Instant</strong> ($1.50 fee)</span>
+                        </label>
+                        <label class="p-2.5 rounded-xl border border-slate-200 text-xs flex items-center gap-2 cursor-pointer">
+                            <input type="radio" name="ppSpeed" value="standard" onchange="document.getElementById('pp-amt').dispatchEvent(new Event('input'))" class="accent-paypalLight">
+                            <span><strong>Standard</strong> (Free)</span>
+                        </label>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between text-sm font-bold text-navy-900">
+                        <span>Total Debit</span>
+                        <span id="pp-total">$1.50</span>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-paypalLight hover:bg-paypalDark text-white font-bold text-sm">Send to PayPal</button>
+                </form>
+            `, 'bg-gradient-to-r from-[#003087] to-[#0079C1]');
+        }
+
+        function submitPayPalTransfer(e) {
+            e.preventDefault();
+            const from = document.getElementById('pp-from').value;
+            const to = document.getElementById('pp-to').value;
+            const amt = parseFloat(document.getElementById('pp-amt').value);
+            const isInstant = document.querySelector('input[name=ppSpeed]:checked').value === 'instant';
+            const total = amt + (isInstant ? 1.5 : 0);
+            if (from === 'checking' && total > state.checkingBalance) return showToast('Insufficient Checking balance.');
+            if (from === 'savings' && total > state.savingsBalance) return showToast('Insufficient Savings balance.');
+
+            if (from === 'checking') state.checkingBalance -= total;
+            else state.savingsBalance -= total;
+
+            state.transactions.unshift({
+                title: `PayPal Transfer — ${to}`,
+                meta: `Just now • ${isInstant ? 'Instant' : 'Standard'}`,
+                amount: -total,
+                type: 'expense',
+                icon: 'paypal'
+            });
+            updateBalancesUI();
+            renderTransactions();
+            closeModal();
+            showToast(`Sent ${fmt(amt)} to PayPal (${to})!`);
+        }
+
+        // --- 3. Mobile Check Deposit Modal ---
+        let checkFrontCaptured = false;
+        let checkBackCaptured = false;
+        function openDepositModal() {
+            checkFrontCaptured = false;
+            checkBackCaptured = false;
+            openModal('Mobile Check Deposit', `
+                <form onsubmit="submitDeposit(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Deposit To</label>
+                        <select id="dep-acct" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                            <option value="checking">Total Checking (•••• 4821)</option>
+                            <option value="savings">High-Yield Savings (•••• 9104)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Check Amount (USD)</label>
+                        <input id="dep-amt" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="btn-check-front" onclick="checkFrontCaptured=true; this.className='p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-700 text-xs font-bold'; this.textContent='✓ Front Captured';" class="p-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-royal text-slate-600 text-xs font-semibold">
+                            📷 Capture Front
+                        </button>
+                        <button type="button" id="btn-check-back" onclick="checkBackCaptured=true; this.className='p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-700 text-xs font-bold'; this.textContent='✓ Back Captured';" class="p-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-royal text-slate-600 text-xs font-semibold">
+                            📷 Capture Back
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-500">Sign the back and write "For Mobile Deposit Only at Apex National Bank".</p>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Submit Deposit</button>
+                </form>
+            `, 'bg-emerald-700');
+        }
+
+        function submitDeposit(e) {
+            e.preventDefault();
+            if (!checkFrontCaptured || !checkBackCaptured) return showToast('Please capture both front & back of the check.');
+            const acct = document.getElementById('dep-acct').value;
+            const amt = parseFloat(document.getElementById('dep-amt').value);
+            if (acct === 'checking') state.checkingBalance += amt;
+            else state.savingsBalance += amt;
+            state.transactions.unshift({
+                title: 'Mobile Check Deposit',
+                meta: `Just now • Deposited to ${acct === 'checking' ? 'Checking' : 'Savings'}`,
+                amount: amt,
+                type: 'income',
+                icon: 'in'
+            });
+            updateBalancesUI();
+            renderTransactions();
+            closeModal();
+            showToast(`Check deposit of ${fmt(amt)} submitted!`);
+        }
+
+        // --- 4. Send with Zelle® Modal ---
+        function openZelleModal() {
+            openModal('Send Money with Zelle®', `
+                <form onsubmit="submitZelle(event)" class="space-y-4">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 mb-2">Quick Contacts</p>
+                        <div class="flex gap-2 overflow-x-auto pb-1">
+                            ${[['Alex Rivera', 'alex@email.com'], ['Maya Chen', '(646) 555-0142'], ['Sam Patel', 'sam.p@email.com']].map(([n, c]) => `
+                                <button type="button" onclick="document.getElementById('zel-to').value='${c}'" class="px-3 py-1.5 rounded-full bg-purple-50 border border-purple-100 text-zelle text-xs font-semibold shrink-0 hover:bg-purple-100">${n}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Email, Mobile Number, or Zelle® Tag</label>
+                        <input id="zel-to" type="text" required placeholder="name@email.com or (555) 000-0000" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (USD)</label>
+                        <input id="zel-amt" type="number" step="0.01" min="1" required placeholder="0.00" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Memo (optional)</label>
+                        <input id="zel-memo" type="text" placeholder="Dinner split, rent..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-zelle hover:bg-purple-800 text-white font-bold text-sm">Send Now with Zelle®</button>
+                </form>
+            `, 'bg-[#6D1ED4]');
+        }
+
+        function submitZelle(e) {
+            e.preventDefault();
+            const to = document.getElementById('zel-to').value;
+            const amt = parseFloat(document.getElementById('zel-amt').value);
+            if (amt > state.checkingBalance) return showToast('Insufficient Checking balance.');
+            state.checkingBalance -= amt;
+            state.transactions.unshift({
+                title: `Zelle® to ${to}`,
+                meta: 'Just now • Sent via Checking',
+                amount: -amt,
+                type: 'expense',
+                icon: 'zelle'
+            });
+            updateBalancesUI();
+            renderTransactions();
+            closeModal();
+            showToast(`Sent ${fmt(amt)} via Zelle® to ${to}!`);
+        }
+
+        // --- Card Controls ---
+        function toggleFreezeCard() {
+            state.cardFrozen = !state.cardFrozen;
+            document.getElementById('visa-card').classList.toggle('visa-card-frozen', state.cardFrozen);
+            const badge = document.getElementById('card-status-badge');
+            badge.textContent = state.cardFrozen ? 'Frozen' : 'Active';
+            badge.className = state.cardFrozen
+                ? 'px-2.5 py-0.5 text-xs font-bold rounded-full bg-rose-50 text-rose-700'
+                : 'px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-50 text-emerald-700';
+            document.getElementById('freeze-btn-text').textContent = state.cardFrozen ? 'Unfreeze Card' : 'Freeze Card';
+            showToast(state.cardFrozen ? 'Debit card •••• 4821 has been frozen.' : 'Debit card •••• 4821 is now active.');
+        }
+
+        function toggleCardDetails() {
+            state.cardDetailsShown = !state.cardDetailsShown;
+            document.getElementById('card-number-display').innerHTML = state.cardDetailsShown
+                ? '4532 &nbsp;8910 &nbsp;2241 &nbsp;4821'
+                : '•••• &nbsp;•••• &nbsp;•••• &nbsp;4821';
+            document.getElementById('card-exp-display').textContent = state.cardDetailsShown ? '09/29' : '••/••';
+            document.getElementById('card-cvv-display').textContent = state.cardDetailsShown ? '842' : '•••';
+            document.getElementById('details-btn-text').textContent = state.cardDetailsShown ? 'Hide Details' : 'Show Details';
+        }
+
+        function openLostCardModal() {
+            openModal('Report Lost or Stolen Card', `
+                <div class="space-y-4">
+                    <p class="text-sm text-slate-600">We will immediately deactivate card <strong>•••• 4821</strong> and ship a free replacement to your address on file.</p>
+                    <button onclick="if(!state.cardFrozen) toggleFreezeCard(); closeModal(); showToast('Card deactivated. Replacement ordered (3-5 business days).')" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">Confirm & Replace Card</button>
+                    <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Cancel</button>
+                </div>
+            `, 'bg-rose-700');
+        }
+
+        // --- Comprehensive Settings Sub-Panels ---
+        function openProfileFromHeader() {
+            switchTab('settings');
+            openSettingsPanel('profile');
+        }
+
+        function closeSettingsPanel() {
+            document.getElementById('settings-subpanel').classList.add('hidden');
+            document.getElementById('settings-menu').classList.remove('hidden');
+        }
+
+        function makeToggle(label, sub, key) {
+            const on = state.settings[key];
+            return `
+                <div class="py-3.5 flex items-center justify-between gap-4 border-b border-slate-100 last:border-0">
+                    <div>
+                        <p class="text-sm font-semibold text-navy-900">${label}</p>
+                        <p class="text-xs text-slate-500">${sub}</p>
+                    </div>
+                    <button type="button" onclick="state.settings['${key}']=!state.settings['${key}']; this.className=state.settings['${key}']?'w-11 h-6 rounded-full bg-emerald-500 p-0.5 transition-colors flex justify-end':'w-11 h-6 rounded-full bg-slate-300 p-0.5 transition-colors flex justify-start'; showToast('${label} updated.');" class="${on ? 'w-11 h-6 rounded-full bg-emerald-500 p-0.5 transition-colors flex justify-end' : 'w-11 h-6 rounded-full bg-slate-300 p-0.5 transition-colors flex justify-start'}">
+                        <span class="w-5 h-5 rounded-full bg-white shadow"></span>
+                    </button>
+                </div>
+            `;
+        }
+
+        function openSettingsPanel(key) {
+            document.getElementById('settings-menu').classList.add('hidden');
+            const panel = document.getElementById('settings-subpanel');
+            const title = document.getElementById('settings-subpanel-title');
+            const body = document.getElementById('settings-subpanel-body');
+            panel.classList.remove('hidden');
+
+            if (key === 'profile') {
+                title.textContent = 'Profile & Personal Info';
+                body.innerHTML = `
+                    <form onsubmit="saveProfile(event)" class="space-y-4">
+                        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Full Name</label><input id="set-name" value="${state.user.name}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></div>
+                        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label><input id="set-email" type="email" value="${state.user.email}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></div>
+                        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Phone Number</label><input id="set-phone" value="${state.user.phone}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></div>
+                        <div><label class="block text-xs font-semibold text-slate-600 mb-1">Mailing Address</label><input id="set-address" value="${state.user.address}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"></div>
+                        <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold">Save Changes</button>
+                    </form>
+                `;
+            } else if (key === 'security') {
+                title.textContent = 'Security & Privacy';
+                body.innerHTML = `
+                    <div class="space-y-2">
+                        ${makeToggle('Face ID / Biometric Login', 'Sign in faster using device biometrics', 'faceId')}
+                        ${makeToggle('Two-Factor Authentication (2FA)', 'Require verification code on new devices', 'twoFactor')}
+                        <div class="py-3.5 flex items-center justify-between border-b border-slate-100">
+                            <div><p class="text-sm font-semibold text-navy-900">Auto-Lock Timer</p><p class="text-xs text-slate-500">Lock app after inactivity</p></div>
+                            <select onchange="state.settings.autoLock=this.value; showToast('Auto-lock set to ' + this.value)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs bg-white">
+                                <option>1 minute</option><option selected>5 minutes</option><option>15 minutes</option>
+                            </select>
+                        </div>
+                        <div class="pt-3 flex flex-wrap gap-3">
+                            <button onclick="openModal('Change Password', '<form onsubmit=\\'event.preventDefault(); closeModal(); showToast(\"Password updated successfully!\");\\' class=\\'space-y-3\\'><input type=\\'password\\' required placeholder=\\'Current Password\\' class=\\'w-full rounded-xl border px-3 py-2 text-sm\\'><input type=\\'password\\' required placeholder=\\'New Password\\' class=\\'w-full rounded-xl border px-3 py-2 text-sm\\'><button class=\\'w-full py-2.5 rounded-xl bg-navy-900 text-white text-sm font-semibold\\'>Update Password</button></form>')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-navy-900">Change Password</button>
+                        </div>
+                        <div class="pt-4">
+                            <p class="text-xs font-bold uppercase text-slate-400 mb-2">Active Devices</p>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs">
+                                <div><p class="font-semibold text-navy-900">iPhone 16 Pro • New York, NY</p><p class="text-slate-500">Current session</p></div>
+                                <span class="text-emerald-600 font-bold">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (key === 'notifications') {
+                title.textContent = 'Notifications & Alerts';
+                body.innerHTML = `
+                    ${makeToggle('Large Purchases (>$250)', 'Instant push alert for big card charges', 'alertsLargePurchase')}
+                    ${makeToggle('Low Balance Alerts', 'Notify when Checking drops below $500', 'alertsLowBalance')}
+                    ${makeToggle('Direct Deposit Alerts', 'Know the moment payroll hits', 'alertsDirectDeposit')}
+                        ${makeToggle('PayPal & Cash App Transfers', 'Receipts for instant P2P transfers', 'alertsP2P')}
+                    `;
+                `;
+            } else if (key === 'controls') {
+                title.textContent = 'Account & Card Controls';
+                body.innerHTML = `
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1"><span>Daily Debit Purchase Limit</span><span id="sc-debit" class="text-royal">$${state.settings.dailyDebitLimit.toLocaleString()}</span></div>
+                            <input type="range" min="500" max="10000" step="250" value="${state.settings.dailyDebitLimit}" oninput="state.settings.dailyDebitLimit=Number(this.value); document.getElementById('sc-debit').textContent='$'+this.value" class="w-full accent-royal">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1"><span>ATM Withdrawal Limit</span><span id="sc-atm" class="text-royal">$${state.settings.atmLimit.toLocaleString()}</span></div>
+                            <input type="range" min="200" max="2000" step="100" value="${state.settings.atmLimit}" oninput="state.settings.atmLimit=Number(this.value); document.getElementById('sc-atm').textContent='$'+this.value" class="w-full accent-royal">
+                        </div>
+                        ${makeToggle('International Travel Notice', 'Prevent declines while traveling abroad', 'travelNotice')}
+                        ${makeToggle('Overdraft Protection', 'Auto-cover Checking from Savings', 'overdraftProtection')}
+                        <button onclick="showToast('Account & card controls saved!')" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-semibold">Save Controls</button>
+                    </div>
+                `;
+            } else if (key === 'linked') {
+                title.textContent = 'Linked Apps & Wallets';
+                body.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-xl border border-blue-100 bg-blue-50/40 flex justify-between items-center">
+                            <div><p class="text-sm font-bold text-paypalDark">PayPal</p><p class="text-xs text-slate-500">jordan.miller@email.com • Instant enabled</p></div>
+                            <button onclick="showToast('PayPal connection verified.')" class="px-3 py-1.5 rounded-lg bg-white border text-xs font-semibold">Connected</button>
+                        </div>
+                        <div class="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 flex justify-between items-center">
+                            <div><p class="text-sm font-bold text-navy-900">Cash App</p><p class="text-xs text-slate-500">$jordanmiller • Connected</p></div>
+                            <button onclick="showToast('Cash App connection verified.')" class="px-3 py-1.5 rounded-lg bg-white border text-xs font-semibold">Active</button>
+                        </div>
+                    </div>
+                `;
+            } else if (key === 'statements') {
+                title.textContent = 'Statements & Tax Documents';
+                body.innerHTML = `
+                    <div class="divide-y divide-slate-100">
+                        ${['December 2026 eStatement', 'November 2026 eStatement', 'October 2026 eStatement', '2025 Form 1099-INT (Tax)'].map(doc => `
+                            <div class="py-3.5 flex items-center justify-between">
+                                <span class="text-sm font-medium text-navy-900">${doc}</span>
+                                <button onclick="showToast('Downloading ${doc} (PDF)...')" class="text-xs font-semibold text-royal hover:underline">Download PDF</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (key === 'help') {
+                title.textContent = 'Help, Routing & Legal';
+                body.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                            <div><p class="text-xs text-slate-500">Apex National Bank Routing #</p><p class="text-lg font-mono font-bold text-navy-900">021000021</p></div>
+                            <button onclick="copyText('021000021', 'Routing number 021000021 copied!')" class="px-3 py-1.5 rounded-lg bg-white border text-xs font-semibold text-royal">Copy</button>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <p class="text-sm font-bold text-navy-900">24/7 Customer Support</p>
+                            <p class="text-xs text-slate-600 mt-0.5">Call 1-800-555-APEX (2739) or chat with an agent anytime.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="px-2.5 py-1 rounded bg-navy-900 text-white font-bold">Member FDIC Insured</span>
+                            <button onclick="showToast('Privacy Policy opened.')" class="px-3 py-1 rounded border text-slate-600">Privacy Policy</button>
+                            <button onclick="showToast('Terms of Service opened.')" class="px-3 py-1 rounded border text-slate-600">Terms of Service</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            state.user.name = document.getElementById('set-name').value;
+            state.user.email = document.getElementById('set-email').value;
+            state.user.phone = document.getElementById('set-phone').value;
+            state.user.address = document.getElementById('set-address').value;
+
+            document.getElementById('header-user-name').textContent = state.user.name;
+            document.getElementById('header-greeting').textContent = 'Good morning, ' + state.user.name;
+            document.getElementById('settings-profile-name').textContent = state.user.name;
+            document.getElementById('settings-profile-email').textContent = `${state.user.email} • Member since 2021`;
+            document.getElementById('card-holder-name').textContent = state.user.name.toUpperCase();
+            showToast('Profile information saved!');
+        }
+
+        function openSignOutModal() {
+            openModal('Sign Out', `
+                <div class="space-y-4">
+                    <p class="text-sm text-slate-600">Are you sure you want to sign out of <strong>Apex National Bank</strong>?</p>
+                    <button onclick="closeModal(); showToast('Signed out safely. (Demo mode stays active)')" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">Yes, Sign Out</button>
+                    <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Cancel</button>
+                </div>
+            `);
+        }
+
+        // --- Init ---
+        updateBalancesUI();
+        renderTransactions();
+    </script>
+</body>
+</html>
