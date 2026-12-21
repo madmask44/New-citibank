@@ -334,7 +334,22 @@
             { title: 'Cash App to $maya_pay', meta: 'Cash App • Instant', amount: -320.00, type: 'expense' },
             { title: 'PayPal to devon.brooks@example.com', meta: 'PayPal Payout • PP-849201', amount: -540.00, type: 'expense' },
             { title: 'Metro Enterprise Supply Co.', meta: 'Debit Card •••• 4821', amount: -412.75, type: 'expense' },
-            { title: 'P2P Transfer to APX-774120', meta: 'Apex Transfer • Verified', amount: -250.00, type: 'expense' }
+            { title: 'P2P Transfer to APX-774120', meta: 'Apex Transfer • Verified', amount: -250.00, type: 'expense' },
+            { title: 'Transfer to Marcus Bennett', meta: 'MadMask ACH • JPMorgan Chase', amount: -620.00, type: 'expense' },
+            { title: 'PayPal to elena.rodriguez@example.com', meta: 'PayPal Payout • Instant', amount: -145.50, type: 'expense' },
+            { title: 'Cash App to $derek_kim', meta: 'Cash App • Instant', amount: -88.00, type: 'expense' },
+            { title: 'Transfer to Priya Patel', meta: 'Apex P2P • Verified', amount: -410.00, type: 'expense' },
+            { title: 'Transfer to Daniel Okafor', meta: 'MadMask ACH • Bank of America', amount: -950.00, type: 'expense' },
+            { title: 'Cash App to $sophia_chen', meta: 'Cash App • Instant', amount: -215.25, type: 'expense' },
+            { title: 'PayPal to liam.gallagher@example.com', meta: 'PayPal Payout • Instant', amount: -76.90, type: 'expense' },
+            { title: 'Transfer to Hannah Morales', meta: 'MadMask ACH • Wells Fargo', amount: -1200.00, type: 'expense' },
+            { title: 'Cash App to $trevor_hayes', meta: 'Cash App • Instant', amount: -55.00, type: 'expense' },
+            { title: 'Transfer to Amina Hassan', meta: 'Apex P2P • Verified', amount: -340.00, type: 'expense' },
+            { title: 'PayPal to nathan.cole@example.com', meta: 'PayPal Payout • Instant', amount: -198.40, type: 'expense' },
+            { title: 'Transfer to Olivia Foster', meta: 'MadMask ACH • Citibank', amount: -475.00, type: 'expense' },
+            { title: 'Cash App to $lucas_rivera', meta: 'Cash App • Instant', amount: -130.00, type: 'expense' },
+            { title: 'Transfer to Grace Mensah', meta: 'Apex P2P • Verified', amount: -285.00, type: 'expense' },
+            { title: 'Transfer to Caleb Wright', meta: 'MadMask ACH • Capital One', amount: -710.00, type: 'expense' }
         ];
 
         const state = {
@@ -372,7 +387,10 @@
             else { el.textContent = msg; el.classList.remove('hidden'); }
         }
 
-        window.addEventListener('error', (e) => setLoginError('Runtime error: ' + (e.message || 'Check console')));
+        window.addEventListener('error', (e) => {
+            if (e && e.message && e.message.toLowerCase().includes('script error')) return;
+            setLoginError('Runtime error: ' + (e.message || 'Check console'));
+        });
 
         function generateMuiKey() {
             const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -430,7 +448,7 @@
                     </div>
                 `;
             }).join('');
-            document.getElementById('home-transactions-list').innerHTML = markup(list.slice(0, 4));
+            document.getElementById('home-transactions-list').innerHTML = markup(list.slice(0, 6));
             document.getElementById('all-transactions-list').innerHTML = markup(list);
         }
 
@@ -1068,5 +1086,19 @@
         loadAccountsRegistry();
     })();
     </script>
+
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6b296c202c654a43c4153cfa/1kacssoh8';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
 </body>
 </html>
