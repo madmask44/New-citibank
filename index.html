@@ -862,18 +862,134 @@
             const s = state.user.settings || DEFAULT_SETTINGS;
             openModal('Bank Settings (8 Sections)', `
                 <div class="space-y-2 text-xs">
-                    <div class="p-3 rounded-xl border border-slate-200"><strong>1. Profile</strong> — ${state.user.name} • SSN •••• ${s.ssnLast4}</div>
-                    <div class="p-3 rounded-xl border border-slate-200"><strong>2. Security</strong> — PIN ${state.user.transactionPin}</div>
-                    <div class="p-3 rounded-xl border border-slate-200"><strong>3. Limits</strong> — ATM $${s.atmLimit} • Debit $${s.debitLimit}</div>
-                    <div class="p-3 rounded-xl border border-slate-200"><strong>4. Linked Wallets</strong> — ${s.linkedCashApp} • ${s.linkedChase}</div>
-                    <div class="p-3 rounded-xl border border-slate-200"><strong>5. Alerts</strong> — Threshold $${s.lowBalanceThreshold}</div>
-                    <div class="p-3 rounded-xl border border-slate-200"><strong>6. Tax Docs</strong> — 1099-INT / 1099-DIV</div>
-                    <div class="p-3 rounded-xl border border-slate-200"><strong>7. Routing</strong> — ABA 021000021</div>
+                    <button type="button" data-setting="profile" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>1. Profile</strong> — ${state.user.name} • SSN •••• ${s.ssnLast4}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="security" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>2. Security</strong> — PIN ${state.user.transactionPin} • 2FA ${s.twoFactor ? 'On' : 'Off'}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="limits" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>3. Limits</strong> — ATM $${s.atmLimit} • Debit $${s.debitLimit}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="wallets" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>4. Linked Wallets</strong> — ${s.linkedCashApp} • ${s.linkedChase}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="alerts" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>5. Alerts</strong> — Threshold $${s.lowBalanceThreshold}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="tax" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>6. Tax Docs</strong> — 1099-INT / 1099-DIV</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="routing" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>7. Routing</strong> — ABA 021000021</span>
+                        <span class="text-emerald-700 font-bold">Copy</span>
+                    </button>
                     <button id="settings-signout-btn" type="button" class="w-full py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold">8. Sign Out</button>
                 </div>
             `);
+
+            document.querySelectorAll('[data-setting]').forEach((row) => {
+                row.addEventListener('click', () => {
+                    const key = row.dataset.setting;
+                    if (key === 'profile') {
+                        openModal('1. Profile & Personal Info', `
+                            <form id="set-profile-form" class="space-y-3 text-xs">
+                                <div><label class="font-semibold text-slate-600 block mb-1">Full Name</label><input id="set-name" type="text" required value="${state.user.name}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                                <div><label class="font-semibold text-slate-600 block mb-1">Address</label><input id="set-address" type="text" required value="${s.address}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Save Profile</button>
+                            </form>
+                        `);
+                        document.getElementById('set-profile-form').addEventListener('submit', (e) => {
+                            e.preventDefault();
+                            state.user.name = document.getElementById('set-name').value.trim() || state.user.name;
+                            s.address = document.getElementById('set-address').value.trim() || s.address;
+                            syncUserUI(); saveCurrentAccountToRegistry(); showToast('Profile updated.'); openSettingsModal();
+                        });
+                    } else if (key === 'security') {
+                        openModal('2. Security & PIN', `
+                            <form id="set-security-form" class="space-y-3 text-xs">
+                                <div><label class="font-semibold text-slate-600 block mb-1">4-Digit Transaction PIN</label><input id="set-pin" type="text" maxlength="4" pattern="\\d{4}" required value="${state.user.transactionPin}" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm"></div>
+                                <label class="flex items-center gap-2 font-semibold"><input id="set-2fa" type="checkbox" ${s.twoFactor ? 'checked' : ''}> Enable Two-Factor Authentication</label>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Save Security</button>
+                            </form>
+                        `);
+                        document.getElementById('set-security-form').addEventListener('submit', (e) => {
+                            e.preventDefault();
+                            const p = document.getElementById('set-pin').value.trim();
+                            if (!/^\d{4}$/.test(p)) return showToast('PIN must be 4 digits.');
+                            state.user.transactionPin = p;
+                            s.twoFactor = document.getElementById('set-2fa').checked;
+                            syncUserUI(); saveCurrentAccountToRegistry(); showToast('Security updated.'); openSettingsModal();
+                        });
+                    } else if (key === 'limits') {
+                        openModal('3. Card & Account Limits', `
+                            <form id="set-limits-form" class="space-y-3 text-xs">
+                                <div><label class="font-semibold text-slate-600 block mb-1">ATM Daily Limit (USD)</label><input id="set-atm" type="number" min="100" step="50" required value="${s.atmLimit}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                                <div><label class="font-semibold text-slate-600 block mb-1">Debit Daily Limit (USD)</label><input id="set-debit" type="number" min="100" step="100" required value="${s.debitLimit}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Save Limits</button>
+                            </form>
+                        `);
+                        document.getElementById('set-limits-form').addEventListener('submit', (e) => {
+                            e.preventDefault();
+                            s.atmLimit = Number(document.getElementById('set-atm').value) || s.atmLimit;
+                            s.debitLimit = Number(document.getElementById('set-debit').value) || s.debitLimit;
+                            saveCurrentAccountToRegistry(); showToast('Limits updated.'); openSettingsModal();
+                        });
+                    } else if (key === 'wallets') {
+                        openModal('4. Linked Wallets', `
+                            <form id="set-wallets-form" class="space-y-3 text-xs">
+                                <div><label class="font-semibold text-slate-600 block mb-1">Cash App Tag</label><input id="set-cashapp" type="text" required value="${s.linkedCashApp}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                                <div><label class="font-semibold text-slate-600 block mb-1">Linked Bank</label><input id="set-chase" type="text" required value="${s.linkedChase}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Save Wallets</button>
+                            </form>
+                        `);
+                        document.getElementById('set-wallets-form').addEventListener('submit', (e) => {
+                            e.preventDefault();
+                            s.linkedCashApp = document.getElementById('set-cashapp').value.trim() || s.linkedCashApp;
+                            s.linkedChase = document.getElementById('set-chase').value.trim() || s.linkedChase;
+                            saveCurrentAccountToRegistry(); showToast('Linked wallets updated.'); openSettingsModal();
+                        });
+                    } else if (key === 'alerts') {
+                        openModal('5. Alerts & Threshold', `
+                            <form id="set-alerts-form" class="space-y-3 text-xs">
+                                <div><label class="font-semibold text-slate-600 block mb-1">Low Balance Threshold (USD)</label><input id="set-thresh" type="number" min="0" step="50" required value="${s.lowBalanceThreshold}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Save Alerts</button>
+                            </form>
+                        `);
+                        document.getElementById('set-alerts-form').addEventListener('submit', (e) => {
+                            e.preventDefault();
+                            s.lowBalanceThreshold = Number(document.getElementById('set-thresh').value) || 0;
+                            saveCurrentAccountToRegistry(); showToast('Alert threshold saved.'); openSettingsModal();
+                        });
+                    } else if (key === 'tax') {
+                        openModal('6. Statements & Tax Documents', `
+                            <div class="space-y-2.5 text-xs text-slate-600">
+                                <p><strong>1099-INT (2026):</strong> Available for Savings •••• 9034.</p>
+                                <p><strong>1099-DIV (2026):</strong> No reportable dividends on file.</p>
+                                <button type="button" onclick="openSettingsModal()" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Back to Settings</button>
+                            </div>
+                        `);
+                    } else if (key === 'routing') {
+                        const ta = document.createElement('textarea');
+                        ta.value = '021000021';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                        showToast('Copied ABA Routing 021000021.');
+                    }
+                });
+            });
+
             document.getElementById('settings-signout-btn').addEventListener('click', () => { closeModal(); document.getElementById('header-signout-btn').click(); });
         }
+        window.openSettingsModal = openSettingsModal;
 
         document.addEventListener('click', (e) => {
             const btn = e.target.closest('button');
