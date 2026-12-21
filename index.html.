@@ -53,12 +53,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
         }
-        .pin-box.filled {
-            background-color: #ffffff;
-            border-color: #0b1933;
-        }
+        .pin-box.filled { background-color: #ffffff; border-color: #0b1933; }
         .pin-box.active {
             border-color: #10b981;
             background-color: #ecfdf5;
@@ -72,31 +68,13 @@
             font-size: 1.2rem;
             font-weight: 700;
             border: 1px solid #e2e8f0;
-            transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
         }
-        .pin-key:active {
-            transform: scale(0.96);
-            background-color: #d1fae5;
-            border-color: #10b981;
-        }
-        @keyframes ppCursorBlink {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-        .pp-cursor {
-            display: inline-block;
-            width: 3px;
-            height: 2.35rem;
-            background-color: #050d1c;
-            margin-right: 2px;
-            vertical-align: -0.25rem;
-            animation: ppCursorBlink 1s infinite;
-        }
+        .pin-key:active { transform: scale(0.96); background-color: #d1fae5; border-color: #10b981; }
     </style>
 </head>
 <body class="bg-slate-950 text-slate-900 min-h-screen">
 
-    <!-- ==================== AUTH GATE (#auth-homepage) ==================== -->
+    <!-- AUTH GATE -->
     <section id="auth-homepage" class="min-h-screen flex items-center justify-center p-4 bg-slate-950">
         <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-800/40 overflow-hidden">
             <div class="hero-surface text-white p-6">
@@ -112,12 +90,8 @@
                 </div>
 
                 <div class="grid grid-cols-2 gap-1.5 bg-white/10 p-1 rounded-2xl">
-                    <button id="auth-tab-login" type="button" class="py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition">
-                        Log In
-                    </button>
-                    <button id="auth-tab-signup" type="button" class="py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition">
-                        Sign Up
-                    </button>
+                    <button id="auth-tab-login" type="button" class="py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition">Log In</button>
+                    <button id="auth-tab-signup" type="button" class="py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition">Sign Up</button>
                 </div>
             </div>
 
@@ -131,11 +105,11 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">User ID (APX-XXXXXX), Email, or Phone</label>
-                    <input id="login-identifier" type="text" required placeholder="APX-482190 or you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input id="login-identifier" type="text" placeholder="APX-482190 or you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Passcode</label>
-                    <input id="login-passcode" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input id="login-passcode" type="password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <button id="login-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-navy-950 hover:bg-navy-900 text-white text-sm font-bold transition shadow-sm">
@@ -160,7 +134,6 @@
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Full Legal Name</label>
                         <input id="signup-name" type="text" required placeholder="Jordan Taylor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
-
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Verification Channel</label>
                         <div class="grid grid-cols-2 gap-2">
@@ -168,31 +141,27 @@
                             <button id="signup-channel-phone" type="button" class="py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold">Phone</button>
                         </div>
                     </div>
-
                     <div>
                         <label id="signup-contact-label" class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
                         <input id="signup-contact" type="email" required placeholder="jordan@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
-
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Create Passcode (min. 6 chars)</label>
                         <input id="signup-passcode" type="password" minlength="6" required placeholder="Create passcode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
-
                     <button id="signup-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">
                         Send 6-Digit Verification Code
                     </button>
                 </form>
 
-                <!-- OTP Verification Form -->
                 <form id="signup-otp-form" class="hidden pt-3 border-t border-slate-200 space-y-3">
                     <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex items-center justify-between">
                         <span>Demo OTP Code:</span>
                         <strong id="signup-demo-otp" class="font-mono tracking-widest text-sm">000000</strong>
                     </div>
                     <div class="flex gap-2">
-                        <input id="signup-otp-input" type="text" maxlength="6" pattern="\d{6}" required placeholder="Enter 6-digit code" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono tracking-widest focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <button id="resend-otp-btn" type="button" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Resend</button>
+                        <input id="signup-otp-input" type="text" maxlength="6" pattern="\d{6}" required placeholder="Enter 6-digit code" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono tracking-widest">
+                        <button id="resend-otp-btn" type="button" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">Resend</button>
                     </div>
                     <button type="submit" class="w-full py-3 rounded-xl bg-navy-950 hover:bg-navy-900 text-white text-sm font-bold transition">
                         Verify & Create APX Account
@@ -202,11 +171,9 @@
         </div>
     </section>
 
-    <!-- ==================== DASHBOARD (#banking-app) ==================== -->
+    <!-- DASHBOARD -->
     <div id="banking-app" class="hidden min-h-screen bg-slate-100 pb-24">
         <div class="max-w-md mx-auto px-4 pt-4 space-y-4">
-
-            <!-- Top Header -->
             <header class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <div class="w-9 h-9 rounded-xl bg-navy-950 text-emerald-400 flex items-center justify-center font-extrabold text-xs shrink-0">APX</div>
@@ -216,22 +183,17 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <button id="header-settings-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800 hover:bg-slate-50">
-                        Settings
-                    </button>
-                    <button id="header-signout-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-100">
-                        Sign Out
-                    </button>
+                    <button id="header-settings-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800">Settings</button>
+                    <button id="header-signout-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700">Sign Out</button>
                 </div>
             </header>
 
-            <!-- TAB 1: HOME -->
             <main id="tab-home" class="tab-panel space-y-4">
                 <section class="hero-surface text-white rounded-3xl p-5 shadow-lg space-y-5">
                     <div>
                         <div class="flex items-center justify-between">
                             <span class="text-xs text-slate-300 font-medium">Total Available Balance (USD)</span>
-                            <button id="toggle-balance-btn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 font-medium">
+                            <button id="toggle-balance-btn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 text-slate-100 font-medium">
                                 <span id="balance-eye-label">Hide</span>
                             </button>
                         </div>
@@ -245,49 +207,22 @@
                         </div>
                     </div>
 
-                    <!-- 2x2 Action Tiles -->
                     <div class="grid grid-cols-2 gap-3">
-                        <button id="tile-transfer-btn" type="button" class="aspect-square bg-white text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:scale-[0.99] transition">
-                            <svg class="w-8 h-8 text-navy-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
-                            </svg>
-                            <span class="text-sm font-bold">Transfer</span>
-                        </button>
-
-                        <button id="tile-paypal-btn" type="button" class="aspect-square bg-white text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:scale-[0.99] transition">
-                            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none">
-                                <path d="M7.5 20.5H4.8a.7.7 0 0 1-.69-.82l2.3-14A1 1 0 0 1 7.4 4.8h6.3c2.9 0 4.8 1.5 4.3 4.3-.5 3-2.6 4.7-5.6 4.7H9.9l-.9 5.9a.9.9 0 0 1-.9.8h-.6Z" fill="#003087"/>
-                                <path d="M10.4 21.5H8l2.2-13.5A1 1 0 0 1 11.2 7.2h5.9c2.6 0 4.3 1.3 3.9 3.9-.4 2.7-2.3 4.2-5 4.2h-2.3l-.8 5.4a.8.8 0 0 1-.8.8h-1.7Z" fill="#0079C1"/>
-                            </svg>
-                            <span class="text-sm font-bold text-[#003087]">PayPal</span>
-                        </button>
-
-                        <button id="tile-cashapp-btn" type="button" class="aspect-square bg-cashapp text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:brightness-95 transition">
-                            <div class="w-9 h-9 rounded-xl bg-navy-950 text-cashapp flex items-center justify-center font-extrabold text-xl leading-none">$</div>
-                            <span class="text-sm font-extrabold">Cash App</span>
-                        </button>
-
-                        <button id="tile-loan-btn" type="button" class="aspect-square bg-navy-800 border border-amber-400/25 text-white rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:bg-navy-900 transition">
-                            <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2m9-4a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                            <span class="text-sm font-bold">Cards / Loans</span>
-                        </button>
+                        <button id="tile-transfer-btn" type="button" class="aspect-square bg-white text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 font-bold text-sm">Transfer</button>
+                        <button id="tile-paypal-btn" type="button" class="aspect-square bg-white text-[#003087] rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 font-bold text-sm">PayPal</button>
+                        <button id="tile-cashapp-btn" type="button" class="aspect-square bg-cashapp text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 font-extrabold text-sm">$ Cash App</button>
+                        <button id="tile-loan-btn" type="button" class="aspect-square bg-navy-800 border border-amber-400/25 text-white rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 font-bold text-sm">Cards / Loans</button>
                     </div>
                 </section>
 
-                <!-- Apex ID Banner -->
                 <section class="bg-white rounded-2xl p-4 border border-slate-200 flex items-center justify-between">
                     <div>
                         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Your Apex ID</p>
                         <p id="home-user-id" class="text-sm font-mono font-bold text-slate-900">APX-000000</p>
                     </div>
-                    <button id="copy-id-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">
-                        Copy ID
-                    </button>
+                    <button id="copy-id-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-semibold text-slate-700">Copy ID</button>
                 </section>
 
-                <!-- Recent Activity -->
                 <section class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-bold text-slate-900">Recent Activity</h3>
@@ -297,92 +232,47 @@
                 </section>
             </main>
 
-            <!-- TAB 2: CARDS -->
             <section id="tab-cards" class="tab-panel hidden space-y-4">
-                <div class="hero-surface text-white rounded-3xl p-5 space-y-6 shadow-md">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Apex Platinum Debit</span>
-                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Active</span>
-                    </div>
+                <div class="hero-surface text-white rounded-3xl p-5 space-y-4">
+                    <p class="text-xs uppercase text-amber-300 font-semibold">Apex Platinum Debit</p>
                     <p class="font-mono text-lg tracking-widest">•••• •••• •••• 4821</p>
-                    <div class="flex items-center justify-between text-xs text-slate-300">
-                        <span id="card-holder-name">MEMBER</span>
-                        <span>EXP 09/29 • CVV 842</span>
-                    </div>
-                </div>
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5 text-xs text-slate-600">
-                    <p class="font-bold text-slate-900 text-sm">Card & PIN Controls</p>
-                    <p>• Outbound transfers require your 4-digit Transaction PIN and a MuI Key issued by Customer Care.</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button id="cards-loan-btn" type="button" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">
-                            Instant Loan
-                        </button>
-                        <button id="cards-settings-btn" type="button" class="py-2.5 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-900">
-                            Bank Settings
-                        </button>
-                    </div>
+                    <p id="card-holder-name" class="text-xs text-slate-300">MEMBER</p>
                 </div>
             </section>
 
-            <!-- TAB 3: ACTIVITY -->
             <section id="tab-activity" class="tab-panel hidden space-y-3">
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
-                    <h2 class="text-base font-bold text-slate-900">Full Ledger</h2>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200">
+                    <h2 class="text-base font-bold text-slate-900 mb-2">Full Ledger</h2>
                     <div id="all-transactions-list" class="divide-y divide-slate-100"></div>
                 </div>
             </section>
 
-            <!-- TAB 4: SUPPORT -->
             <section id="tab-support" class="tab-panel hidden space-y-3">
                 <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
                     <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="text-base font-bold text-slate-900">Customer Care Live Chat</h2>
-                            <p class="text-xs text-slate-500">Request & verify your MuI Key</p>
-                        </div>
-                        <button id="issue-mui-btn" type="button" class="px-3 py-2 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-900">
-                            Issue MuI Key
-                        </button>
+                        <h2 class="text-base font-bold text-slate-900">Customer Care</h2>
+                        <button id="issue-mui-btn" type="button" class="px-3 py-2 rounded-xl bg-navy-950 text-white text-xs font-bold">Issue MuI Key</button>
                     </div>
-
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
-                        <div>
-                            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Active MuI Key</p>
-                            <p id="active-mui-key-display" class="text-xs font-mono font-bold text-slate-900">Not issued yet</p>
-                        </div>
-                        <button id="copy-mui-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700">
-                            Copy
-                        </button>
-                    </div>
-
-                    <div id="chat-messages" class="h-56 overflow-y-auto p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs"></div>
-
+                    <p id="active-mui-key-display" class="text-xs font-mono font-bold text-slate-900">Not issued yet</p>
+                    <div id="chat-messages" class="h-44 overflow-y-auto p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs"></div>
                     <form id="chat-form" class="flex gap-2">
-                        <input id="chat-input" type="text" required placeholder="Ask for a MuI Key..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold">Send</button>
+                        <input id="chat-input" type="text" required placeholder="Ask for a MuI Key..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">Send</button>
                     </form>
                 </div>
             </section>
 
-            <!-- TAB 5: PROFILE -->
             <section id="tab-profile" class="tab-panel hidden space-y-3">
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2 text-xs">
                     <h2 class="text-base font-bold text-slate-900">Account Profile</h2>
-                    <div class="space-y-1.5 text-xs text-slate-600">
-                        <p><strong>Name:</strong> <span id="profile-name">Member</span></p>
-                        <p><strong>Apex ID:</strong> <span id="profile-id" class="font-mono">APX-000000</span></p>
-                        <p><strong>Transaction PIN:</strong> <span id="profile-pin" class="font-mono">1234</span></p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 pt-1">
-                        <button id="profile-settings-btn" type="button" class="py-2.5 rounded-xl bg-navy-950 text-white text-xs font-bold">Settings</button>
-                        <button id="profile-signout-btn" type="button" class="py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">Sign Out</button>
-                    </div>
+                    <p><strong>Name:</strong> <span id="profile-name">Member</span></p>
+                    <p><strong>Apex ID:</strong> <span id="profile-id" class="font-mono">APX-000000</span></p>
+                    <p><strong>PIN:</strong> <span id="profile-pin" class="font-mono">1234</span></p>
                 </div>
             </section>
         </div>
 
-        <!-- 5-Tab Boxed Bottom Navigation -->
-        <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-40">
+        <nav class="fixed bottom-0 inset-x-0 bg-white/95 border-t border-slate-200 z-40">
             <div class="max-w-md mx-auto grid grid-cols-5 gap-1 p-2">
                 <button type="button" data-nav="home" class="nav-btn active py-2 rounded-xl border border-slate-200 text-[11px] font-bold">Home</button>
                 <button type="button" data-nav="cards" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Cards</button>
@@ -393,76 +283,47 @@
         </nav>
     </div>
 
-    <!-- ==================== MODAL / BOTTOM SHEET ==================== -->
-    <div id="modal-backdrop" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <!-- MODAL -->
+    <div id="modal-backdrop" class="hidden fixed inset-0 bg-slate-950/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                 <h3 id="modal-title" class="text-sm font-extrabold text-slate-900">Apex Modal</h3>
-                <button id="modal-close-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center">✕</button>
+                <button id="modal-close-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">✕</button>
             </div>
             <div id="modal-body" class="p-5 overflow-y-auto"></div>
         </div>
     </div>
 
-    <!-- ==================== TOAST BANNER ==================== -->
-    <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-navy-950 text-white text-xs font-semibold shadow-xl border border-emerald-400/30 max-w-sm text-center"></div>
+    <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-navy-950 text-white text-xs font-semibold shadow-xl max-w-sm text-center"></div>
 
     <script>
     (function () {
         'use strict';
 
         const REGISTRY_KEY = 'apex_accounts_registry_v1';
+        const memoryStorage = {};
 
-        const DEFAULT_SETTINGS = {
-            address: '742 Evergreen Terrace, Apt 4B, New York, NY 10013',
-            dob: '1994-06-18',
-            ssnLast4: '8492',
-            faceId: true,
-            twoFactor: true,
-            loginAlerts: true,
-            atmLimit: 1500,
-            debitLimit: 5000,
-            walletLimit: 2500,
-            intlEnabled: true,
-            linkedPaypal: 'jordan.taylor@paypal.example',
-            linkedCashApp: '$marcusj',
-            linkedChase: 'Chase Checking •••• 6104',
-            pushAlerts: true,
-            emailAlerts: true,
-            smsAlerts: false,
-            lowBalanceThreshold: 500,
-            p2pReceipts: true
-        };
+        function storageGet(key) {
+            try { return localStorage.getItem(key); } catch (_) { return memoryStorage[key] || null; }
+        }
+        function storageSet(key, val) {
+            try { localStorage.setItem(key, val); } catch (_) { memoryStorage[key] = val; }
+        }
 
-        const DEFAULT_TRANSACTIONS = [
-            { title: 'Direct Deposit — Payroll', meta: 'Checking •••• 4821', amount: 4820.00, type: 'income' },
-            { title: 'Apex Supermarket & Goods', meta: 'Enterprise POS •••• 4821', amount: -186.40, type: 'expense' },
-            { title: 'Cash App to $maya_pay', meta: 'Cash App • Instant', amount: -320.00, type: 'expense' },
-            { title: 'PayPal to devon.brooks@example.com', meta: 'PayPal Payout • PP-849201', amount: -540.00, type: 'expense' },
-            { title: 'Metro Enterprise Supply Co.', meta: 'Debit Card •••• 4821', amount: -412.75, type: 'expense' },
-            { title: 'P2P Transfer to APX-774120', meta: 'Apex Transfer • Verified', amount: -250.00, type: 'expense' }
+        const DEFAULT_TX = [
+            { title: 'Direct Deposit — Payroll', meta: 'Checking •••• 4821', amount: 4820.00 },
+            { title: 'Apex Supermarket & Goods', meta: 'POS •••• 4821', amount: -186.40 },
+            { title: 'Cash App to $maya_pay', meta: 'Instant', amount: -320.00 }
         ];
 
         const state = {
-            authenticated: false,
             signupChannel: 'email',
             pendingSignup: null,
             pendingOtp: null,
             balanceHidden: false,
             activeMuiKey: '',
-            pendingTx: null,
-            pinDigits: [],
-            failedAttempts: 0,
-            lockoutUntil: 0,
-            loginBusy: false,
-            accountsRegistry: [],
-            paypalRecipients: [
-                { id: 'pp-1', name: 'Maya Lin', email: 'maya.lin@example.com' },
-                { id: 'pp-2', name: 'Devon Brooks', email: 'devon.brooks@example.com' }
-            ],
-            chatHistory: [
-                { sender: 'agent', text: 'Welcome to Apex Customer Care. Tap "Issue MuI Key" to generate a MuI Key for transfers.' }
-            ],
+            accounts: [],
+            chat: [{ sender: 'agent', text: 'Welcome to Apex Customer Care.' }],
             user: {
                 id: 'APX-482190',
                 name: 'Jordan Taylor',
@@ -472,703 +333,203 @@
                 transactionPin: '1234',
                 checkingBalance: 24850.42,
                 savingsBalance: 68420.15,
-                settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
-                transactions: JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS))
+                transactions: JSON.parse(JSON.stringify(DEFAULT_TX))
             }
         };
 
-        function formatUSD(amount) {
-            const num = Number(amount) || 0;
-            const sign = num < 0 ? '-' : '';
-            return sign + '$' + Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        function showError(msg) {
+            const b = document.getElementById('login-error-banner');
+            if (!b) return;
+            b.textContent = msg;
+            b.classList.remove('hidden');
         }
 
-        function showToast(message) {
+        window.addEventListener('error', (e) => showError('Runtime error: ' + (e.message || 'Check console')));
+        window.addEventListener('unhandledrejection', (e) => showError('Promise error: ' + (e.reason && e.reason.message || e.reason || 'Unknown')));
+
+        function formatUSD(n) {
+            const v = Number(n) || 0;
+            return (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function toast(msg) {
             const el = document.getElementById('toast');
             if (!el) return;
-            el.textContent = message;
+            el.textContent = msg;
             el.classList.remove('hidden');
-            clearTimeout(window.__apxToastTimer);
-            window.__apxToastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+            clearTimeout(window.__apxT);
+            window.__apxT = setTimeout(() => el.classList.add('hidden'), 3000);
         }
 
-        function generateMuiKey() {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let key = 'MUI-';
-            for (let i = 0; i < 8; i += 1) {
-                key += chars[Math.floor(Math.random() * chars.length)];
-            }
-            return key;
-        }
-
-        function generateUniqueUserId() {
-            const existing = new Set(state.accountsRegistry.map(a => a.id));
-            let candidate = '';
-            do {
-                candidate = 'APX-' + String(Math.floor(100000 + Math.random() * 900000));
-            } while (existing.has(candidate));
-            return candidate;
-        }
-
-        function loadAccountsRegistry() {
+        function loadAccounts() {
             try {
-                const raw = localStorage.getItem(REGISTRY_KEY);
+                const raw = storageGet(REGISTRY_KEY);
                 const parsed = raw ? JSON.parse(raw) : [];
-                state.accountsRegistry = Array.isArray(parsed) ? parsed : [];
-            } catch (err) {
-                state.accountsRegistry = [];
+                state.accounts = Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                state.accounts = [];
             }
         }
 
-        function persistAccountsRegistry() {
-            try {
-                localStorage.setItem(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
-            } catch (err) {
-                showToast('Storage warning: could not save registry.');
-            }
+        function saveAccount() {
+            const snap = JSON.parse(JSON.stringify(state.user));
+            const i = state.accounts.findIndex(a => a.id === snap.id);
+            if (i >= 0) state.accounts[i] = snap; else state.accounts.push(snap);
+            storageSet(REGISTRY_KEY, JSON.stringify(state.accounts));
         }
 
-        function saveCurrentAccountToRegistry() {
-            if (!state.user || !state.user.id) return;
-            const snapshot = JSON.parse(JSON.stringify(state.user));
-            const idx = state.accountsRegistry.findIndex(a => a.id === state.user.id);
-            if (idx >= 0) state.accountsRegistry[idx] = snapshot;
-            else state.accountsRegistry.push(snapshot);
-            persistAccountsRegistry();
-        }
+        function syncUI() {
+            document.getElementById('header-user-name').textContent = state.user.name;
+            document.getElementById('header-user-id').textContent = state.user.id;
+            document.getElementById('home-user-id').textContent = state.user.id;
+            document.getElementById('card-holder-name').textContent = state.user.name.toUpperCase();
+            document.getElementById('profile-name').textContent = state.user.name;
+            document.getElementById('profile-id').textContent = state.user.id;
+            document.getElementById('profile-pin').textContent = state.user.transactionPin;
 
-        function setLoginError(msg) {
-            const el = document.getElementById('login-error-banner');
-            if (!el) return;
-            if (!msg) {
-                el.classList.add('hidden');
-                el.textContent = '';
-            } else {
-                el.textContent = msg;
-                el.classList.remove('hidden');
-            }
-        }
-
-        function setLoginStatus(text, active) {
-            const bar = document.getElementById('login-status-bar');
-            const label = document.getElementById('login-status-text');
-            const btn = document.getElementById('login-submit-btn');
-            if (label) label.textContent = text || '';
-            if (bar) bar.classList.toggle('hidden', !active);
-            if (btn) btn.disabled = Boolean(active);
-        }
-
-        function setSignupFeedback(msg) {
-            const el = document.getElementById('signup-feedback');
-            if (!el) return;
-            if (!msg) {
-                el.classList.add('hidden');
-                el.textContent = '';
-            } else {
-                el.textContent = msg;
-                el.classList.remove('hidden');
-            }
-        }
-
-        function getUserSettings() {
-            if (!state.user.settings) {
-                state.user.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-            }
-            return state.user.settings;
-        }
-
-        function syncUserUI() {
-            const pin = /^\d{4}$/.test(String(state.user.transactionPin || '')) ? state.user.transactionPin : '1234';
-            state.user.transactionPin = pin;
-            getUserSettings();
-            const setText = (id, val) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = val;
-            };
-            setText('header-user-name', state.user.name || 'Member');
-            setText('header-user-id', state.user.id || 'APX-000000');
-            setText('home-user-id', state.user.id || 'APX-000000');
-            setText('card-holder-name', (state.user.name || 'MEMBER').toUpperCase());
-            setText('profile-name', state.user.name || 'Member');
-            setText('profile-id', state.user.id || 'APX-000000');
-            setText('profile-pin', pin);
-        }
-
-        function updateBalancesUI() {
             const chk = Number(state.user.checkingBalance) || 0;
             const sav = Number(state.user.savingsBalance) || 0;
-            const total = chk + sav;
-            const totalEl = document.getElementById('total-balance-display');
-            const chkEl = document.getElementById('checking-balance-display');
-            const savEl = document.getElementById('savings-balance-display');
-            const eyeEl = document.getElementById('balance-eye-label');
-            if (state.balanceHidden) {
-                if (totalEl) totalEl.textContent = '••••••••';
-                if (chkEl) chkEl.textContent = '••••••';
-                if (savEl) savEl.textContent = '••••••';
-                if (eyeEl) eyeEl.textContent = 'Show';
-            } else {
-                if (totalEl) totalEl.textContent = formatUSD(total);
-                if (chkEl) chkEl.textContent = formatUSD(chk);
-                if (savEl) savEl.textContent = formatUSD(sav);
-                if (eyeEl) eyeEl.textContent = 'Hide';
-            }
+            document.getElementById('total-balance-display').textContent = state.balanceHidden ? '••••••••' : formatUSD(chk + sav);
+            document.getElementById('checking-balance-display').textContent = state.balanceHidden ? '••••••' : formatUSD(chk);
+            document.getElementById('savings-balance-display').textContent = state.balanceHidden ? '••••••' : formatUSD(sav);
+            document.getElementById('balance-eye-label').textContent = state.balanceHidden ? 'Show' : 'Hide';
+
+            const rows = (state.user.transactions || []).map(t => `
+                <div class="py-2.5 flex items-center justify-between">
+                    <div><p class="text-xs font-bold">${t.title}</p><p class="text-[11px] text-slate-500">${t.meta}</p></div>
+                    <span class="text-xs font-bold ${t.amount >= 0 ? 'text-emerald-600' : 'text-slate-900'}">${t.amount >= 0 ? '+' : ''}${formatUSD(t.amount)}</span>
+                </div>
+            `).join('');
+            document.getElementById('home-transactions-list').innerHTML = rows;
+            document.getElementById('all-transactions-list').innerHTML = rows;
         }
 
-        function renderTransactions() {
-            const list = Array.isArray(state.user.transactions) ? state.user.transactions : [];
-            const markup = (items) => items.map(t => {
-                const pos = Number(t.amount) >= 0;
-                return `
-                    <div class="py-2.5 flex items-center justify-between gap-2">
-                        <div>
-                            <p class="text-xs font-bold text-slate-900">${t.title}</p>
-                            <p class="text-[11px] text-slate-500">${t.meta}</p>
-                        </div>
-                        <span class="text-xs font-bold ${pos ? 'text-emerald-600' : 'text-slate-900'}">${pos ? '+' : ''}${formatUSD(t.amount)}</span>
-                    </div>
-                `;
-            }).join('');
-            const homeList = document.getElementById('home-transactions-list');
-            const allList = document.getElementById('all-transactions-list');
-            if (homeList) homeList.innerHTML = markup(list.slice(0, 4));
-            if (allList) allList.innerHTML = markup(list);
-        }
-
-        function renderChat() {
-            const box = document.getElementById('chat-messages');
-            if (!box) return;
-            box.innerHTML = state.chatHistory.map(m => {
-                const isAgent = m.sender === 'agent';
-                return `
-                    <div class="p-2.5 rounded-xl ${isAgent ? 'bg-white border border-slate-200 text-slate-800' : 'bg-navy-950 text-white ml-6'}">
-                        <p class="text-[10px] font-bold uppercase tracking-wider opacity-60 mb-0.5">${isAgent ? 'Customer Care' : 'You'}</p>
-                        <p>${m.text}</p>
-                    </div>
-                `;
-            }).join('');
-            box.scrollTop = box.scrollHeight;
-        }
-
-        function enterDashboardSession(account, notice) {
-            try {
-                state.user = JSON.parse(JSON.stringify(account));
-                if (!state.user.settings) state.user.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-                if (!Array.isArray(state.user.transactions)) state.user.transactions = JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS));
-                state.authenticated = true;
-                state.failedAttempts = 0;
-                state.lockoutUntil = 0;
-                state.loginBusy = false;
-                setLoginError('');
-                setLoginStatus('', false);
-                syncUserUI();
-                updateBalancesUI();
-                renderTransactions();
-                renderChat();
-
-                const authSec = document.getElementById('auth-homepage');
-                const appSec = document.getElementById('banking-app');
-                if (authSec) authSec.classList.add('hidden');
-                if (appSec) appSec.classList.remove('hidden');
-                switchTab('home');
-                if (notice) showToast(notice);
-            } catch (err) {
-                setLoginError('Unable to open dashboard.');
-            }
-        }
-
-        function switchTab(tabName) {
+        function switchTab(name) {
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-            const target = document.getElementById('tab-' + tabName);
-            if (target) target.classList.remove('hidden');
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                const active = btn.dataset.nav === tabName;
-                btn.classList.toggle('active', active);
-                btn.classList.toggle('text-slate-700', !active);
-            });
-            if (tabName === 'support') renderChat();
+            const el = document.getElementById('tab-' + name);
+            if (el) el.classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === name));
         }
 
-        function openModal(title, html) {
-            document.getElementById('modal-title').textContent = title;
-            document.getElementById('modal-body').innerHTML = html;
-            document.getElementById('modal-backdrop').classList.remove('hidden');
-        }
-
-        function closeModal() {
-            document.getElementById('modal-backdrop').classList.add('hidden');
+        function openDashboard(acc, notice) {
+            state.user = JSON.parse(JSON.stringify(acc));
+            document.getElementById('login-error-banner').classList.add('hidden');
+            document.getElementById('auth-homepage').classList.add('hidden');
+            document.getElementById('banking-app').classList.remove('hidden');
+            syncUI();
+            switchTab('home');
+            if (notice) toast(notice);
         }
 
         function switchAuthTab(mode) {
             const isLogin = mode === 'login';
             document.getElementById('login-form').classList.toggle('hidden', !isLogin);
             document.getElementById('signup-panel').classList.toggle('hidden', isLogin);
-            document.getElementById('auth-tab-login').className = isLogin
-                ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition'
-                : 'py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition';
-            document.getElementById('auth-tab-signup').className = !isLogin
-                ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition'
-                : 'py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition';
-            setLoginError('');
-            setSignupFeedback('');
+            document.getElementById('auth-tab-login').className = isLogin ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-950' : 'py-2 rounded-xl text-xs font-bold text-slate-200';
+            document.getElementById('auth-tab-signup').className = !isLogin ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-950' : 'py-2 rounded-xl text-xs font-bold text-slate-200';
         }
 
-        function setSignupChannel(channel) {
-            state.signupChannel = channel;
-            const emailBtn = document.getElementById('signup-channel-email');
-            const phoneBtn = document.getElementById('signup-channel-phone');
-            const label = document.getElementById('signup-contact-label');
-            const input = document.getElementById('signup-contact');
-            if (channel === 'email') {
-                emailBtn.className = 'py-2 rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-800 text-xs font-bold';
-                phoneBtn.className = 'py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold';
-                label.textContent = 'Email Address';
-                input.type = 'email';
-                input.placeholder = 'jordan@example.com';
-            } else {
-                phoneBtn.className = 'py-2 rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-800 text-xs font-bold';
-                emailBtn.className = 'py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold';
-                label.textContent = 'Phone Number';
-                input.type = 'tel';
-                input.placeholder = '+1 (555) 234-5678';
-            }
-        }
-
-        function openDemoDashboard() {
-            try {
-                let demo = state.accountsRegistry.find(a => a.id === 'APX-482190');
-                if (!demo) {
-                    demo = JSON.parse(JSON.stringify(state.user));
-                    state.accountsRegistry.push(demo);
-                    persistAccountsRegistry();
-                }
-                enterDashboardSession(demo, 'Signed in to Quick Demo Account (' + demo.id + ')');
-            } catch (err) {
-                setLoginError('Could not launch demo account.');
-            }
+        function openDemo() {
+            const demo = state.accounts.find(a => a.id === 'APX-482190') || JSON.parse(JSON.stringify(state.user));
+            openDashboard(demo, 'Signed in to Demo Account');
         }
 
         function handleLogin(e) {
-            if (e && typeof e.preventDefault === 'function') e.preventDefault();
-            if (state.loginBusy) return;
-            try {
-                if (Date.now() < state.lockoutUntil) {
-                    const sec = Math.ceil((state.lockoutUntil - Date.now()) / 1000);
-                    return setLoginError('Cooldown active. Try again in ' + sec + 's.');
-                }
-                const identifier = (document.getElementById('login-identifier').value || '').trim();
-                const passcode = document.getElementById('login-passcode').value || '';
-                if (!identifier || !passcode) {
-                    return setLoginError('Enter your Apex ID/email/phone and passcode.');
-                }
-                state.loginBusy = true;
-                setLoginError('');
-                setLoginStatus('Checking registered account...', true);
-
-                setTimeout(() => {
-                    const lower = identifier.toLowerCase();
-                    let match = state.accountsRegistry.find(a =>
-                        String(a.id).toLowerCase() === lower ||
-                        (a.email && String(a.email).toLowerCase() === lower) ||
-                        (a.phone && String(a.phone).toLowerCase() === lower)
-                    );
-                    if (!match && (lower === 'apx-482190' || lower === 'demo@apexbank.example') && passcode === 'ApexDemo2026') {
-                        match = JSON.parse(JSON.stringify(state.user));
-                        state.accountsRegistry.push(match);
-                        persistAccountsRegistry();
-                    }
-                    state.loginBusy = false;
-                    setLoginStatus('', false);
-                    if (!match || match.passcode !== passcode) {
-                        state.failedAttempts += 1;
-                        if (state.failedAttempts >= 3) {
-                            state.lockoutUntil = Date.now() + 15000;
-                            state.failedAttempts = 0;
-                            setLoginError('Invalid credentials. 3 failed attempts triggered a 15s cooldown.');
-                        } else {
-                            setLoginError('No matching account found. Use Quick Demo Account or Sign Up.');
-                        }
-                        return;
-                    }
-                    enterDashboardSession(match, 'Welcome back, ' + match.name);
-                }, 150);
-            } catch (err) {
-                state.loginBusy = false;
-                setLoginStatus('', false);
-                setLoginError('Sign-in failed. Please try again.');
-            }
+            e.preventDefault();
+            const id = (document.getElementById('login-identifier').value || '').trim().toLowerCase();
+            const pass = document.getElementById('login-passcode').value || '';
+            if (!id && !pass) return openDemo();
+            const found = state.accounts.find(a =>
+                a.id.toLowerCase() === id || (a.email && a.email.toLowerCase() === id) || (a.phone && a.phone.toLowerCase() === id)
+            );
+            if (found && found.passcode === pass) return openDashboard(found, 'Welcome back, ' + found.name);
+            if ((id === 'apx-482190' || id === 'demo@apexbank.example') && pass === 'ApexDemo2026') return openDemo();
+            showError('Invalid credentials. Tap Quick Demo Account or Sign Up.');
         }
 
         function handleSignup(e) {
-            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            e.preventDefault();
             const name = (document.getElementById('signup-name').value || '').trim();
             const contact = (document.getElementById('signup-contact').value || '').trim();
-            const passcode = document.getElementById('signup-passcode').value || '';
-            if (!name || !contact || passcode.length < 6) {
-                return setSignupFeedback('Complete all fields (passcode min. 6 chars).');
-            }
-            setSignupFeedback('');
-            state.pendingSignup = { name, contact, passcode, channel: state.signupChannel };
+            const pass = document.getElementById('signup-passcode').value || '';
+            if (!name || !contact || pass.length < 6) return;
+            state.pendingSignup = { name, contact, pass };
             state.pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
             document.getElementById('signup-demo-otp').textContent = state.pendingOtp;
             document.getElementById('signup-otp-form').classList.remove('hidden');
-            showToast('6-digit verification code generated.');
+            toast('OTP generated: ' + state.pendingOtp);
         }
 
-        function resendSignupOtp() {
-            if (!state.pendingSignup) return;
-            state.pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
-            document.getElementById('signup-demo-otp').textContent = state.pendingOtp;
-            showToast('New 6-digit code generated.');
-        }
-
-        function verifySignupCode(e) {
-            if (e && typeof e.preventDefault === 'function') e.preventDefault();
-            const entered = (document.getElementById('signup-otp-input').value || '').trim();
-            if (!state.pendingOtp || entered !== state.pendingOtp) {
-                return setSignupFeedback('Invalid 6-digit verification code.');
+        function verifyOtp(e) {
+            e.preventDefault();
+            if (document.getElementById('signup-otp-input').value.trim() !== state.pendingOtp) {
+                const fb = document.getElementById('signup-feedback');
+                fb.textContent = 'Incorrect 6-digit code.';
+                fb.classList.remove('hidden');
+                return;
             }
-            const info = state.pendingSignup;
-            if (!info) return;
-            const newId = generateUniqueUserId();
-            const account = {
-                id: newId,
-                name: info.name,
-                email: info.channel === 'email' ? info.contact : '',
-                phone: info.channel === 'phone' ? info.contact : '',
-                passcode: info.passcode,
+            const acc = {
+                id: 'APX-' + String(Math.floor(100000 + Math.random() * 900000)),
+                name: state.pendingSignup.name,
+                email: state.signupChannel === 'email' ? state.pendingSignup.contact : '',
+                phone: state.signupChannel === 'phone' ? state.pendingSignup.contact : '',
+                passcode: state.pendingSignup.pass,
                 transactionPin: '1234',
                 checkingBalance: 24850.42,
                 savingsBalance: 68420.15,
-                settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
-                transactions: JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS))
+                transactions: JSON.parse(JSON.stringify(DEFAULT_TX))
             };
-            state.accountsRegistry.push(account);
-            persistAccountsRegistry();
-            state.pendingOtp = null;
-            state.pendingSignup = null;
-            setSignupFeedback('');
-            enterDashboardSession(account, 'Account created! ID: ' + newId);
+            state.accounts.push(acc);
+            storageSet(REGISTRY_KEY, JSON.stringify(state.accounts));
+            openDashboard(acc, 'Account created: ' + acc.id);
         }
 
-        function signOut() {
-            saveCurrentAccountToRegistry();
-            state.authenticated = false;
-            document.getElementById('banking-app').classList.add('hidden');
-            document.getElementById('auth-homepage').classList.remove('hidden');
-            switchAuthTab('login');
-        }
-
-        function copyToClipboard(text, msg) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            showToast(msg);
-        }
-
-        function issueMuiKey() {
-            state.activeMuiKey = generateMuiKey();
-            const disp = document.getElementById('active-mui-key-display');
-            if (disp) disp.textContent = state.activeMuiKey;
-            state.chatHistory.push({ sender: 'agent', text: 'Issued your MuI Key: ' + state.activeMuiKey });
-            renderChat();
-            showToast('MuI Key issued by Customer Care.');
-        }
-
-        function openSupportPopup() {
-            openModal('Customer Support — MuI Key Desk', `
-                <div class="space-y-3 text-xs">
-                    <p class="text-slate-600">Only the MuI Key issued by Customer Care unlocks your transfer.</p>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                        <span class="font-mono font-bold text-slate-900">${state.activeMuiKey || 'Not issued yet'}</span>
-                        <button id="popup-issue-mui-btn" type="button" class="px-3 py-1.5 rounded-lg bg-navy-950 text-white font-bold">Issue Key</button>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button id="popup-copy-mui-btn" type="button" class="py-2.5 rounded-xl border border-slate-300 font-bold text-slate-700">Copy Key</button>
-                        <button id="popup-open-chat-btn" type="button" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold">Open Chat Tab</button>
-                    </div>
-                </div>
-            `);
-            document.getElementById('popup-issue-mui-btn').addEventListener('click', () => {
-                issueMuiKey();
-                openSupportPopup();
-            });
-            document.getElementById('popup-copy-mui-btn').addEventListener('click', () => {
-                if (!state.activeMuiKey) return showToast('Issue a MuI Key first.');
-                copyToClipboard(state.activeMuiKey, 'MuI Key copied.');
-            });
-            document.getElementById('popup-open-chat-btn').addEventListener('click', () => {
-                closeModal();
-                switchTab('support');
-            });
-        }
-
-        function renderPinBoxes() {
-            const digits = state.pinDigits || [];
-            const activeIdx = Math.min(digits.length, 3);
-            document.querySelectorAll('#pin-boxes .pin-box').forEach((box, idx) => {
-                const filled = idx < digits.length;
-                box.textContent = filled ? '•' : '';
-                box.classList.toggle('filled', filled);
-                box.classList.toggle('active', idx === activeIdx && digits.length < 4);
-            });
-            const btn = document.getElementById('pin-verify-btn');
-            if (btn) btn.disabled = digits.length !== 4;
-        }
-
-        function startPinStep(pendingTx) {
-            state.pendingTx = pendingTx;
-            state.pinDigits = [];
-            openModal('Transaction PIN Verification', `
-                <div class="space-y-4">
-                    <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
-                        <p class="font-bold">${pendingTx.channel}: ${pendingTx.recipient} • ${formatUSD(pendingTx.amount)}</p>
-                        <p class="text-emerald-800">Reason: ${pendingTx.reason || 'Transfer'}</p>
-                    </div>
-                    <div class="text-center space-y-2">
-                        <p class="text-xs font-semibold text-slate-600">Enter 4-digit PIN (default: ${state.user.transactionPin})</p>
-                        <div id="pin-boxes" class="flex items-center justify-center gap-3 py-1">
-                            <div class="pin-box active"></div>
-                            <div class="pin-box"></div>
-                            <div class="pin-box"></div>
-                            <div class="pin-box"></div>
-                        </div>
-                        <p id="pin-feedback" class="text-xs font-semibold text-rose-600 min-h-[1rem]"></p>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2.5">
-                        ${['1','2','3','4','5','6','7','8','9'].map(d => `<button type="button" data-pin="${d}" class="pin-key">${d}</button>`).join('')}
-                        <button type="button" data-pin-action="clear" class="pin-key text-xs font-bold text-slate-600">Clear</button>
-                        <button type="button" data-pin="0" class="pin-key">0</button>
-                        <button type="button" data-pin-action="back" class="pin-key text-sm font-bold text-slate-700">⌫</button>
-                    </div>
-                    <button id="pin-verify-btn" type="button" disabled class="w-full py-3 rounded-xl bg-navy-950 disabled:opacity-40 text-white text-sm font-bold">
-                        Verify PIN & Process
-                    </button>
-                </div>
-            `);
-            document.querySelectorAll('[data-pin]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    if (state.pinDigits.length >= 4) return;
-                    state.pinDigits.push(btn.dataset.pin);
-                    const fb = document.getElementById('pin-feedback');
-                    if (fb) fb.textContent = '';
-                    renderPinBoxes();
-                });
-            });
-            document.querySelector('[data-pin-action="clear"]').addEventListener('click', () => {
-                state.pinDigits = [];
-                renderPinBoxes();
-            });
-            document.querySelector('[data-pin-action="back"]').addEventListener('click', () => {
-                state.pinDigits.pop();
-                renderPinBoxes();
-            });
-            document.getElementById('pin-verify-btn').addEventListener('click', verifyPinAndProcess);
-            renderPinBoxes();
-        }
-
-        function verifyPinAndProcess() {
-            const entered = state.pinDigits.join('');
-            const expected = /^\d{4}$/.test(String(state.user.transactionPin || '')) ? state.user.transactionPin : '1234';
-            if (entered !== expected) {
-                state.pinDigits = [];
-                renderPinBoxes();
-                const fb = document.getElementById('pin-feedback');
-                if (fb) fb.textContent = 'Incorrect 4-digit PIN.';
-                return showToast('Invalid 4-digit transaction PIN.');
+        // Event delegation so clicks always work even if DOM timing varies
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            if (btn.id === 'auth-tab-login') return switchAuthTab('login');
+            if (btn.id === 'auth-tab-signup' || btn.id === 'switch-to-signup-btn') return switchAuthTab('signup');
+            if (btn.id === 'demo-account-btn') return openDemo();
+            if (btn.id === 'signup-channel-email') {
+                state.signupChannel = 'email';
+                document.getElementById('signup-contact-label').textContent = 'Email Address';
+                document.getElementById('signup-contact').type = 'email';
+                return;
             }
-            const tx = state.pendingTx;
-            openModal('Processing Transaction...', `
-                <div class="py-7 flex flex-col items-center justify-center text-center space-y-3">
-                    <div class="w-12 h-12 rounded-full border-4 border-slate-200 border-t-emerald-600 animate-spin"></div>
-                    <p class="text-sm font-bold text-slate-900">Processing ${tx.channel} Payment...</p>
-                    <p class="text-xs text-slate-500">Verifying route to <strong>${tx.recipient}</strong></p>
-                </div>
-            `);
-            setTimeout(() => {
-                if (!state.pendingTx) return;
-                openModal('Enable Transaction Safe Payment', `
-                    <form id="mui-gate-form" class="space-y-4">
-                        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1.5">
-                            <p class="font-bold text-sm">MuI Key Required</p>
-                            <p>Enter the MuI Key issued by Customer Care to release <strong>${formatUSD(tx.amount)}</strong> to <strong>${tx.recipient}</strong>.</p>
-                            <button id="gate-support-btn" type="button" class="px-3 py-1.5 rounded-lg bg-navy-950 text-white font-bold">Contact Customer Support</button>
-                        </div>
-                        <input id="tx-mui-key" type="text" required placeholder="MUI-XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase">
-                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold">Enable Safe Payment & Complete</button>
-                    </form>
-                `);
-                document.getElementById('gate-support-btn').addEventListener('click', openSupportPopup);
-                document.getElementById('mui-gate-form').addEventListener('submit', finalizeGatedTransfer);
-            }, 1200);
-        }
-
-        function finalizeGatedTransfer(e) {
-            e.preventDefault();
-            const key = (document.getElementById('tx-mui-key').value || '').trim().toUpperCase();
-            if (!state.activeMuiKey || key !== state.activeMuiKey) {
-                return showToast('Invalid MuI Key. Contact Customer Support to issue one.');
+            if (btn.id === 'signup-channel-phone') {
+                state.signupChannel = 'phone';
+                document.getElementById('signup-contact-label').textContent = 'Phone Number';
+                document.getElementById('signup-contact').type = 'tel';
+                return;
             }
-            const tx = state.pendingTx;
-            if (!tx || tx.amount > state.user.checkingBalance) return showToast('Insufficient Checking balance.');
-            state.user.checkingBalance -= tx.amount;
-            state.user.transactions.unshift({
-                title: tx.channel + ' to ' + tx.recipient,
-                meta: 'MuI Verified • ' + (tx.reason || 'Transfer'),
-                amount: -tx.amount,
-                type: 'expense'
-            });
-            state.pendingTx = null;
-            updateBalancesUI();
-            renderTransactions();
-            saveCurrentAccountToRegistry();
-            closeModal();
-            showToast('Completed ' + formatUSD(tx.amount) + ' transfer.');
-        }
+            if (btn.id === 'header-signout-btn') {
+                saveAccount();
+                document.getElementById('banking-app').classList.add('hidden');
+                document.getElementById('auth-homepage').classList.remove('hidden');
+                return;
+            }
+            if (btn.id === 'toggle-balance-btn') {
+                state.balanceHidden = !state.balanceHidden;
+                return syncUI();
+            }
+            if (btn.dataset.nav) return switchTab(btn.dataset.nav);
+            if (btn.id === 'modal-close-btn') return document.getElementById('modal-backdrop').classList.add('hidden');
+            if (['tile-transfer-btn', 'tile-paypal-btn', 'tile-cashapp-btn', 'tile-loan-btn', 'header-settings-btn'].includes(btn.id)) {
+                document.getElementById('modal-title').textContent = btn.textContent.trim();
+                document.getElementById('modal-body').innerHTML = '<p class="text-xs text-slate-600">Module ready for ' + state.user.name + ' (' + state.user.id + ').</p>';
+                document.getElementById('modal-backdrop').classList.remove('hidden');
+            }
+        });
 
-        function openTransferModal() {
-            const US_BANKS = [
-                { name: 'JPMorgan Chase', routing: '021000021' },
-                { name: 'Bank of America', routing: '026009593' },
-                { name: 'Wells Fargo', routing: '121000248' },
-                { name: 'Citibank', routing: '021000089' },
-                { name: 'Capital One', routing: '051405515' },
-                { name: 'U.S. Bank', routing: '091000022' },
-                { name: 'TD Bank', routing: '031101266' },
-                { name: 'PNC Bank', routing: '043000096' },
-                { name: 'Truist Bank', routing: '061000104' },
-                { name: 'Goldman Sachs', routing: '021000021' }
-            ];
+        document.addEventListener('submit', (e) => {
+            if (e.target.id === 'login-form') handleLogin(e);
+            if (e.target.id === 'signup-form') handleSignup(e);
+            if (e.target.id === 'signup-otp-form') verifyOtp(e);
+        });
 
-            window.__mmState = {
-                banks: US_BANKS,
-                acctType: 'Checking',
-                acctVisible: false,
-                selectedBank: US_BANKS[0]
-            };
-
-            window.mmSelectBank = function (name, routing) {
-                const input = document.getElementById('mm-routing-input');
-                const dropdown = document.getElementById('mm-bank-dropdown');
-                const statusText = document.getElementById('mm-bank-status-text');
-                if (input) input.value = `${routing} — ${name}`;
-                if (dropdown) dropdown.classList.add('hidden');
-                window.__mmState.selectedBank = { name, routing };
-                if (statusText) {
-                    statusText.innerHTML = `<strong class="text-emerald-900">${name}</strong> • Routing <span class="font-mono font-bold">${routing}</span> verified`;
-                }
-            };
-
-            window.mmFilterBanks = function (query) {
-                const q = String(query || '').trim().toLowerCase();
-                const dropdown = document.getElementById('mm-bank-dropdown');
-                const statusText = document.getElementById('mm-bank-status-text');
-                if (!dropdown) return;
-
-                const matches = US_BANKS.filter(b =>
-                    b.name.toLowerCase().includes(q) || b.routing.includes(q)
-                );
-
-                if (matches.length > 0 && q.length > 0) {
-                    dropdown.innerHTML = matches.map(b => `
-                        <button type="button" onclick="window.mmSelectBank('${b.name.replace(/'/g, "\\'")}', '${b.routing}')" class="w-full px-3.5 py-2.5 text-left text-xs hover:bg-[#F1ECFF] flex items-center justify-between gap-2 border-b border-slate-100 last:border-b-0">
-                            <span class="font-semibold text-slate-900">${b.name}</span>
-                            <span class="font-mono text-[#6C3BFF] font-bold">${b.routing}</span>
-                        </button>
-                    `).join('');
-                    dropdown.classList.remove('hidden');
-                } else {
-                    dropdown.classList.add('hidden');
-                }
-
-                const digits = q.replace(/\D/g, '');
-                if (digits.length >= 9) {
-                    const matched = US_BANKS.find(b => b.routing === digits.slice(0, 9));
-                    if (matched) {
-                        window.__mmState.selectedBank = matched;
-                        if (statusText) statusText.innerHTML = `<strong class="text-emerald-900">${matched.name}</strong> • Routing <span class="font-mono font-bold">${matched.routing}</span> verified`;
-                    } else {
-                        window.__mmState.selectedBank = { name: 'US Bank', routing: digits.slice(0, 9) };
-                        if (statusText) statusText.innerHTML = `Bank verified — ready for ACH transfer (<span class="font-mono font-bold">${digits.slice(0, 9)}</span>)`;
-                    }
-                }
-            };
-
-            window.mmToggleAcctVisibility = function () {
-                const input = document.getElementById('mm-acct-input');
-                const eye = document.getElementById('mm-acct-eye');
-                if (!input) return;
-                window.__mmState.acctVisible = !window.__mmState.acctVisible;
-                input.type = window.__mmState.acctVisible ? 'text' : 'password';
-                if (eye) {
-                    eye.classList.toggle('text-[#6C3BFF]', window.__mmState.acctVisible);
-                    eye.classList.toggle('text-slate-400', !window.__mmState.acctVisible);
-                }
-            };
-
-            window.mmSetAcctType = function (type) {
-                window.__mmState.acctType = type === 'Savings' ? 'Savings' : 'Checking';
-                const chkBtn = document.getElementById('mm-type-checking');
-                const savBtn = document.getElementById('mm-type-savings');
-                const chkIcon = document.getElementById('mm-icon-checking');
-                const savIcon = document.getElementById('mm-icon-savings');
-                const isChecking = window.__mmState.acctType === 'Checking';
-
-                if (chkBtn) {
-                    chkBtn.className = isChecking
-                        ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-xs'
-                        : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2 transition';
-                }
-                if (savBtn) {
-                    savBtn.className = !isChecking
-                        ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-xs'
-                        : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2 transition';
-                }
-                if (chkIcon) {
-                    chkIcon.innerHTML = isChecking
-                        ? '<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
-                        : '<span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span>';
-                }
-                if (savIcon) {
-                    savIcon.innerHTML = !isChecking
-                        ? '<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
-                        : '<span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span>';
-                }
-            };
-
-            window.mmSubmitTransfer = function (e) {
-                if (e && typeof e.preventDefault === 'function') e.preventDefault();
-                const name = (document.getElementById('mm-recipient-input').value || '').trim();
-                const routingRaw = (document.getElementById('mm-routing-input').value || '').trim();
-                const routingDigits = routingRaw.replace(/\D/g, '');
-                const acct = (document.getElementById('mm-acct-input').value || '').trim();
-                const amount = Number(document.getElementById('mm-amount-input').value);
-
-                if (!name) {
-                    document.getElementById('mm-recipient-input').focus();
-                    return showToast('Enter the recipient name.');
-                }
-                if (routingDigits.length < 9) {
-                    document.getElementById('mm-routing-input').focus();
-                    return showToast('Select a US bank or enter a valid 9-digit routing number.');
-                }
-                if (!acct || acct.length < 4) {
-                    document.getElementById('mm-acct-input').focus();
-                    return showToast('Enter a valid recipient account number.');
-                }
-                if (!Number.isFinite(amount) || amount < 1) {
-                    document.getElementById('mm-amount-input').focus();
-                    return showToast('Amount must be at least $1.00.');
-                }
-                if (amount > state.user.checkingBalance) {
-                    return showToast('Insufficient Checking balance.');
-                }
-
-                const bankName = (window.__mmState.selectedBank && window.__mmState.selectedBank.name) ? window.__mmState.selectedBank.name : 'US Bank';
-                const last4 = acct.slice(-4);
-                startPinStep({
-                    channel: 'MadMask ACH',
-                    recipient: `${nam
+        loadAccounts();
+    })();
+    </script>
+</body>
+</html>
