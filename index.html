@@ -1063,5 +1063,10 @@
                 }, 400);
             }
         });
+
+        document.getElementById('modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') closeModal(); });
+        loadAccountsRegistry();
+    })();
+    </script>
 </body>
 </html>
