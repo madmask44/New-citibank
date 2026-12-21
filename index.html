@@ -1,4 +1,28 @@
-script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex National Bank — Digital Banking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                    colors: {
+                        navy: { 950: '#050d1c', 900: '#0b1933', 800: '#13284f' },
+                        emerald: { 500: '#10b981', 600: '#059669' },
+                        gold: { 400: '#fbbf24', 500: '#f59e0b' },
+                        cashapp: '#00d632'
+                    }
+                }
+            }
+        };
+    </script>
     <style>
         body { font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
         .hero-surface {
@@ -222,30 +246,6 @@ script>
                 </div>
             </section>
 
-            <section id="tab-support" class="tab-panel hidden space-y-3">
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="text-base font-bold text-slate-900">Customer Care Live Chat</h2>
-                            <p class="text-xs text-slate-500">Request & verify your MuI Key</p>
-                        </div>
-                        <button id="issue-mui-btn" type="button" class="px-3 py-2 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-900">Issue MuI Key</button>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
-                        <div>
-                            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Active MuI Key</p>
-                            <p id="active-mui-key-display" class="text-xs font-mono font-bold text-slate-900">Not issued yet</p>
-                        </div>
-                        <button id="copy-mui-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700">Copy</button>
-                    </div>
-                    <div id="chat-messages" class="h-56 overflow-y-auto p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs"></div>
-                    <form id="chat-form" class="flex gap-2">
-                        <input id="chat-input" type="text" required placeholder="Ask for a MuI Key..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold">Send</button>
-                    </form>
-                </div>
-            </section>
-
             <section id="tab-profile" class="tab-panel hidden space-y-3">
                 <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
                     <h2 class="text-base font-bold text-slate-900">Account Profile</h2>
@@ -263,11 +263,10 @@ script>
         </div>
 
         <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-40">
-            <div class="max-w-md mx-auto grid grid-cols-5 gap-1 p-2">
+            <div class="max-w-md mx-auto grid grid-cols-4 gap-1 p-2">
                 <button type="button" data-nav="home" class="nav-btn active py-2 rounded-xl border border-slate-200 text-[11px] font-bold">Home</button>
                 <button type="button" data-nav="cards" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Cards</button>
                 <button type="button" data-nav="activity" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Activity</button>
-                <button type="button" data-nav="support" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Support</button>
                 <button type="button" data-nav="profile" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Profile</button>
             </div>
         </nav>
@@ -332,7 +331,6 @@ script>
             signupChannel: 'email', pendingSignup: null, pendingOtp: null,
             balanceHidden: false, activeMuiKey: '', pendingTx: null, pinDigits: [],
             accountsRegistry: [], loans: [],
-            chatHistory: [{ sender: 'agent', text: 'Welcome to Apex Customer Care. Tap "Issue MuI Key" to generate a MuI Key for transfers.' }],
             user: {
                 id: 'APX-482190', name: 'Jordan Taylor', email: 'demo@apexbank.example',
                 phone: '+1 (555) 019-4821', passcode: 'ApexDemo2026', transactionPin: '1234',
@@ -368,11 +366,17 @@ script>
             setLoginError('Runtime error: ' + (e.message || 'Check console'));
         });
 
-        function generateMuiKey() {
-            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-            let key = 'MUI-';
-            for (let i = 0; i < 8; i += 1) key += chars[Math.floor(Math.random() * chars.length)];
-            return key;
+        function openTawkChat() {
+            const api = window.Tawk_API;
+            if (api && typeof api.maximize === 'function') {
+                api.maximize();
+            } else if (api && typeof api.toggle === 'function') {
+                api.toggle();
+            } else if (api && typeof api.popup === 'function') {
+                api.popup();
+            } else {
+                showToast('Tawk.to live chat is still loading—use the floating chat bubble.');
+            }
         }
 
         function loadAccountsRegistry() {
@@ -428,24 +432,11 @@ script>
             document.getElementById('all-transactions-list').innerHTML = markup(list);
         }
 
-        function renderChat() {
-            const box = document.getElementById('chat-messages');
-            if (!box) return;
-            box.innerHTML = state.chatHistory.map(m => `
-                <div class="p-2.5 rounded-xl ${m.sender === 'agent' ? 'bg-white border border-slate-200 text-slate-800' : 'bg-navy-950 text-white ml-6'}">
-                    <p class="text-[10px] font-bold uppercase tracking-wider opacity-60 mb-0.5">${m.sender === 'agent' ? 'Customer Care' : 'You'}</p>
-                    <p>${m.text}</p>
-                </div>
-            `).join('');
-            box.scrollTop = box.scrollHeight;
-        }
-
         function switchTab(name) {
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
             const el = document.getElementById('tab-' + name);
             if (el) el.classList.remove('hidden');
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === name));
-            if (name === 'support') renderChat();
         }
 
         function openModal(title, html) {
@@ -462,7 +453,7 @@ script>
             if (!state.user.settings) state.user.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
             if (!Array.isArray(state.user.transactions)) state.user.transactions = JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS));
             setLoginError('');
-            syncUserUI(); updateBalancesUI(); renderTransactions(); renderChat();
+            syncUserUI(); updateBalancesUI(); renderTransactions();
             document.getElementById('auth-homepage').classList.add('hidden');
             document.getElementById('banking-app').classList.remove('hidden');
             switchTab('home');
@@ -570,8 +561,7 @@ script>
                     `);
                     document.getElementById('gate-support-btn').addEventListener('click', () => {
                         closeModal();
-                        switchTab('support');
-                        showToast('Request your MuI Key in Customer Care.');
+                        openTawkChat();
                     });
                     document.getElementById('mui-gate-form').addEventListener('submit', (ev) => {
                         ev.preventDefault();
@@ -1005,8 +995,6 @@ script>
             if (btn.id === 'tile-cashapp-btn') return openCashAppModal();
             if (btn.id === 'tile-loan-btn' || btn.id === 'cards-loan-btn') return openLoanModal();
             if (btn.id === 'header-settings-btn' || btn.id === 'cards-settings-btn' || btn.id === 'profile-settings-btn') return openSettingsModal();
-            if (btn.id === 'issue-mui-btn') { state.activeMuiKey = generateMuiKey(); document.getElementById('active-mui-key-display').textContent = state.activeMuiKey; state.chatHistory.push({ sender: 'agent', text: 'Issued your MuI Key: ' + state.activeMuiKey }); renderChat(); return showToast('MuI Key issued.'); }
-            if (btn.id === 'copy-mui-btn') return showToast(state.activeMuiKey ? 'Copied ' + state.activeMuiKey : 'Issue a MuI Key first.');
         });
 
         document.addEventListener('submit', (e) => {
@@ -1039,22 +1027,6 @@ script>
                 state.accountsRegistry.push(acc);
                 storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
                 return enterDashboardSession(acc, 'Account created: ' + acc.id);
-            }
-            if (e.target.id === 'chat-form') {
-                e.preventDefault();
-                const inp = document.getElementById('chat-input');
-                const txt = inp.value.trim();
-                if (!txt) return;
-                state.chatHistory.push({ sender: 'user', text: txt });
-                inp.value = '';
-                renderChat();
-                setTimeout(() => {
-                    const k = state.activeMuiKey || generateMuiKey();
-                    state.activeMuiKey = k;
-                    document.getElementById('active-mui-key-display').textContent = k;
-                    state.chatHistory.push({ sender: 'agent', text: 'Verified. Your MuI Key is ' + k });
-                    renderChat();
-                }, 400);
             }
         });
 
