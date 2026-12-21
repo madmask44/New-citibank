@@ -3,90 +3,258 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Banking Dashboard Preview</title>
+  <title>MetroBank Demo — Mobile Banking UI</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --accent: #38bdf8;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --navy: #003b70;
+      --blue: #005eb8;
+      --accent: #d9261c;
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
     }
+
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 20px;
+      padding-bottom: 72px;
     }
-    .app {
-      max-width: 480px;
-      margin: 0 auto;
-      display: grid;
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .label { color: var(--muted); font-size: 0.85rem; }
-    .balance { font-size: 2rem; font-weight: 700; margin: 6px 0 14px; }
-    .row { display: flex; gap: 10px; }
-    button {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 600;
-      cursor: pointer;
-      background: var(--accent);
-      color: #0f172a;
-    }
-    button.secondary {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text);
-    }
-    ul { list-style: none; padding: 0; margin: 12px 0 0; }
-    li {
+
+    /* Top Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 20px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--accent);
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .brand span {
+      color: #60a5fa;
+      font-weight: 400;
+    }
+    .demo-pill {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .greeting {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 4px 0 0;
+    }
+    .subtext {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 2px 0 6px;
+    }
+
+    /* Account Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .card-title {
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .balance {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 2px 0 4px;
+    }
+    .acct-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Quick Actions */
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .action-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue);
+      cursor: pointer;
+    }
+    .action-btn:active {
+      background: #eff6ff;
+    }
+
+    /* Transactions */
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .tx-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       padding: 10px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.92rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .tx-item:first-child { border-top: none; }
+    .tx-name { font-weight: 500; }
+    .tx-date { font-size: 0.78rem; color: var(--muted); }
+    .tx-pos { color: #15803d; font-weight: 600; }
+    .tx-neg { color: var(--text); font-weight: 600; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0 14px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .bottom-nav div.active {
+      color: var(--blue);
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="card">
-      <div class="label">Available Balance (Demo)</div>
-      <div class="balance" id="balance">$4,250.00</div>
-      <div class="row">
-        <button onclick="adjustBalance(150)">+ Deposit $150</button>
-        <button class="secondary" onclick="adjustBalance(-75)">- Send $75</button>
-      </div>
+
+  <header class="topbar">
+    <div class="brand">Metro<span>Bank</span></div>
+    <div class="demo-pill">UI Demo</div>
+  </header>
+
+  <main class="container">
+    <div>
+      <div class="greeting">Good morning, User</div>
+      <div class="subtext">Demo account summary • No real funds</div>
     </div>
 
-    <div class="card">
-      <div class="label">Recent Activity</div>
-      <ul id="tx-list">
-        <li><span>Opening Balance</span><strong>+$4,250.00</strong></li>
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Checking Account</span>
+        <span>••4821</span>
+      </div>
+      <div class="balance" id="checking-balance">$4,250.00</div>
+      <div class="acct-meta">Available balance</div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">High-Yield Savings</span>
+        <span>••9104</span>
+      </div>
+      <div class="balance">$12,840.50</div>
+      <div class="acct-meta">APYs &amp; balances are simulated</div>
+    </section>
+
+    <section class="actions">
+      <button class="action-btn" onclick="addTx('Deposit', 150)">+ Deposit</button>
+      <button class="action-btn" onclick="addTx('Transfer', -75)">⇄ Transfer</button>
+      <button class="action-btn" onclick="addTx('Bill Pay', -45)">Pay Bills</button>
+    </section>
+
+    <section class="card">
+      <div class="section-title">Recent Activity</div>
+      <ul class="tx-list" id="tx-list">
+        <li class="tx-item">
+          <div>
+            <div class="tx-name">Direct Deposit</div>
+            <div class="tx-date">Today</div>
+          </div>
+          <div class="tx-pos">+$1,200.00</div>
+        </li>
+        <li class="tx-item">
+          <div>
+            <div class="tx-name">Grocery Store</div>
+            <div class="tx-date">Yesterday</div>
+          </div>
+          <div class="tx-neg">-$64.20</div>
+        </li>
       </ul>
-    </div>
-  </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="active">Accounts</div>
+    <div>Payments</div>
+    <div>Cards</div>
+    <div>Explore</div>
+  </nav>
 
   <script>
-    let balance = 4250;
-    function adjustBalance(amount) {
-      balance += amount;
-      document.getElementById("balance").textContent =
-        balance.toLocaleString("en-US", { style: "currency", currency: "USD" });
+    let checking = 4250;
+    function addTx(label, amount) {
+      checking += amount;
+      document.getElementById("checking-balance").textContent =
+        checking.toLocaleString("en-US", { style: "currency", currency: "USD" });
 
       const li = document.createElement("li");
+      li.className = "tx-item";
+      const cls = amount >= 0 ? "tx-pos" : "tx-neg";
       const sign = amount >= 0 ? "+" : "-";
-      li.innerHTML = `<span>${amount >= 0 ? "Deposit" : "Transfer"}</span><strong>${sign}$${Math.abs(amount).toFixed(2)}</strong>`;
+      li.innerHTML = `
+        <div>
+          <div class="tx-name">${label}</div>
+          <div class="tx-date">Just now</div>
+        </div>
+        <div class="${cls}">${sign}$${Math.abs(amount).toFixed(2)}</div>
+      `;
       document.getElementById("tx-list").prepend(li);
     }
   </script>
