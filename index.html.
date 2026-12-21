@@ -383,7 +383,7 @@
                                             <path d="M21.2 9.2c-.3 2.5-2.1 4.5-5 4.5h-1.8l-.8 5.2-.1.6h-3.1l.2-1.1 1.2-7.5c.1-.6.6-1 1.2-1h4.1c1.6 0 2.9.3 3.5 1 .4-.4.5-1 .6-1.7z" fill="#0079C1"/>
                                         </svg>
                                     </div>
-                                    <div>
+                                   <div>
                                         <p class="text-sm font-bold text-paypalDark">PayPal <span class="ml-1 px-2 py-0.5 text-[10px] rounded-full bg-emerald-100 text-emerald-700 font-bold">Connected</span></p>
                                         <p class="text-xs text-slate-500">jordan.miller@email.com</p>
                                     </div>
@@ -995,7 +995,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Recipient PayPal Email or Phone</label>
-                        <input id="pp-to" type="text" required value="jordan.miller@email.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                       <input id="pp-to" type="text" required placeholder="Enter any PayPal email, @username, or phone" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (USD)</label>
