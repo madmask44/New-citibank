@@ -8,6 +8,27 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'system-ui', 'sans-serif'],
+                            serif: ['Playfair Display', 'Georgia', 'serif']
+                        },
+                        colors: {
+                            navy: { 950: '#071426', 900: '#0b1e3b', 800: '#132d56' },
+                            royal: { 500: '#2563eb', 600: '#1d4ed8', 700: '#1e40af' },
+                            emerald: { 500: '#10b981', 600: '#059669' },
+                            gold: { 400: '#fbbf24', 500: '#f59e0b' },
+                            cashapp: '#00d632'
+                        }
+                    }
+                }
+            };
+        }
+    </script>
     <style>
         html { scroll-behavior: smooth; }
         body {
@@ -19,348 +40,410 @@
             background:
                 radial-gradient(circle at 86% 6%, rgba(37, 99, 235, 0.14), transparent 44%),
                 radial-gradient(circle at 12% 28%, rgba(29, 78, 216, 0.10), transparent 42%),
+                radial-gradient(circle at 50% 65%, rgba(16, 185, 129, 0.08), transparent 48%),
                 #ffffff;
         }
         button, a, [role="button"] { cursor: pointer; touch-action: manipulation; }
         .hidden { display: none !important; }
+        .money-bill {
+            background: linear-gradient(135deg, #ecfdf5 0%, #a7f3d0 45%, #34d399 100%);
+            border: 1.5px solid #059669;
+            box-shadow: 0 0 24px rgba(16, 185, 129, 0.55), 0 8px 18px rgba(5, 150, 105, 0.22);
+        }
         .hero-surface {
-            background: linear-gradient(155deg, #071426 0%, #0b1e3b 62%, #071426 100%);
+            background:
+                radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.22), transparent 48%),
+                radial-gradient(circle at 12% 90%, rgba(37, 99, 235, 0.22), transparent 52%),
+                linear-gradient(155deg, #071426 0%, #0b1e3b 62%, #071426 100%);
         }
         .northstar-lobby {
             background:
                 linear-gradient(90deg, rgba(245, 158, 11, 0.65) 0 5px, transparent 5px calc(100% - 5px), rgba(37, 99, 235, 0.65) calc(100% - 5px) 100%),
                 radial-gradient(circle at 15% 18%, rgba(251, 146, 60, 0.72), transparent 48%),
+                radial-gradient(circle at 88% 25%, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.98) 65%),
+                repeating-linear-gradient(135deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 16px),
                 linear-gradient(180deg, #7c2d12 0%, #0f172a 66%, #9a3412 100%);
         }
-        .nav-btn.active { background-color: #0b1e3b; color: #ffffff; border-color: #10b981; }
+        .nav-btn.active { background-color: #0b1e3b; color: #ffffff; border-color: #10b981; box-shadow: 0 4px 12px rgba(5, 13, 28, 0.18); }
+        .tawk-slot-btn {
+            width: 2.5rem; height: 2.5rem; border-radius: 9999px;
+            background-color: #00d632; color: #050d1c; border: 2px solid #ffffff;
+            box-shadow: 0 6px 16px rgba(0, 214, 50, 0.35);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .pin-box {
+            width: 3.4rem; height: 3.8rem; border-radius: 1rem; border: 2px solid #cbd5e1;
+            background-color: #f8fafc; font-size: 1.5rem; font-weight: 800; color: #050d1c;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .pin-box.filled { background-color: #ffffff; border-color: #0b1e3b; }
+        .pin-box.active { border-color: #10b981; background-color: #ecfdf5; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
+        .pin-key {
+            height: 3.35rem; border-radius: 1rem; background-color: #f1f5f9; color: #050d1c;
+            font-size: 1.2rem; font-weight: 700; border: 1px solid #e2e8f0;
+        }
+        .pin-key:active { transform: scale(0.96); background-color: #d1fae5; border-color: #10b981; }
+        @keyframes ppCursorBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+        .pp-cursor {
+            display: inline-block; width: 3px; height: 2.35rem; background-color: #050d1c;
+            margin-right: 2px; vertical-align: -0.25rem; animation: ppCursorBlink 1s infinite;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+            50% { transform: translateY(-7px) rotate(var(--rot, 0deg)); }
+        }
+        .float-slow { animation: floatSlow 4.2s ease-in-out infinite; }
     </style>
     <script>
-        (function () {
-            var REGISTRY_KEY = 'apex_accounts_registry_v1';
-            var DEFAULT_SETTINGS = {
-                address: '742 Evergreen Terrace, Apt 4B, New York, NY 10013',
-                dob: '1994-06-18', ssnLast4: '8492', faceId: true, twoFactor: true,
-                atmLimit: 1500, debitLimit: 5000, walletLimit: 2500,
-                linkedPaypal: 'Nikki.j.@gmail.com', linkedCashApp: '$marcusj',
-                linkedChase: 'Chase Checking •••• 6104', pushAlerts: true, emailAlerts: true,
-                lowBalanceThreshold: 500
-            };
-
-            window.__nikkiState = {
-                pendingSignup: null,
-                pendingOtp: null,
-                activeMuiKey: '',
-                user: {
-                    id: 'APX-482190',
-                    name: 'Nikki J. (Admin)',
-                    email: 'Nikki.j.@gmail.com',
-                    phone: '+1 (555) 019-4821',
-                    passcode: 'Michael22',
-                    transactionPin: '1234',
-                    checkingBalance: 24850.42,
-                    savingsBalance: 68420.15,
-                    settings: Object.assign({}, DEFAULT_SETTINGS)
-                }
-            };
-
-            function formatUSD(n) {
-                var v = Number(n) || 0;
-                return (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            }
-
-            window.showToast = function (msg) {
-                var el = document.getElementById('toast');
-                if (!el) return;
-                el.textContent = msg;
-                el.classList.remove('hidden');
-                clearTimeout(window.__nikkiToastTimer);
-                window.__nikkiToastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3000);
-            };
-
-            window.toggleMobileMenu = function () {
-                var m = document.getElementById('mobile-nav-menu');
-                if (m) m.classList.toggle('hidden');
-            };
-
-            window.closeMobileMenu = function () {
-                var m = document.getElementById('mobile-nav-menu');
-                if (m) m.classList.add('hidden');
-            };
-
-            window.switchAuthTab = function (mode) {
-                var isLogin = mode !== 'signup';
-                var lf = document.getElementById('login-form');
-                var sp = document.getElementById('signup-panel');
-                var tl = document.getElementById('auth-tab-login');
-                var ts = document.getElementById('auth-tab-signup');
-                if (lf) lf.classList.toggle('hidden', !isLogin);
-                if (sp) sp.classList.toggle('hidden', isLogin);
-                if (tl) tl.className = isLogin ? 'py-2 rounded-xl text-xs font-bold bg-blue-600 text-white' : 'py-2 rounded-xl text-xs font-bold text-slate-700';
-                if (ts) ts.className = !isLogin ? 'py-2 rounded-xl text-xs font-bold bg-blue-600 text-white' : 'py-2 rounded-xl text-xs font-bold text-slate-700';
-            };
-
-            window.openAuthModal = function (mode) {
-                window.closeMobileMenu();
-                var modal = document.getElementById('auth-modal');
-                if (!modal) return;
-                modal.classList.remove('hidden');
-                modal.style.display = 'flex';
-                window.switchAuthTab(mode || 'login');
-            };
-
-            window.closeAuthModal = function () {
-                var modal = document.getElementById('auth-modal');
-                if (!modal) return;
-                modal.classList.add('hidden');
-                modal.style.display = '';
-            };
-
-            function enterDashboard(acc) {
-                window.__nikkiState.user = Object.assign({}, window.__nikkiState.user, acc);
-                window.closeAuthModal();
-                document.getElementById('public-homepage').classList.add('hidden');
-                document.getElementById('banking-app').classList.remove('hidden');
-                document.getElementById('header-user-name').textContent = window.__nikkiState.user.name;
-                document.getElementById('header-user-id').textContent = window.__nikkiState.user.id;
-                document.getElementById('welcome-user-banner').textContent = 'Welcome, ' + window.__nikkiState.user.name;
-                document.getElementById('profile-name').textContent = window.__nikkiState.user.name;
-                document.getElementById('profile-id').textContent = window.__nikkiState.user.id;
-                document.getElementById('profile-pin').textContent = window.__nikkiState.user.transactionPin;
-                window.scrollTo(0, 0);
-            }
-
-            window.submitNikkiLogin = function (e) {
-                if (e && e.preventDefault) e.preventDefault();
-                var id = (document.getElementById('login-identifier').value || '').trim().toLowerCase();
-                var pass = (document.getElementById('login-passcode').value || '').trim();
-                var err = document.getElementById('login-error');
-
-                var registry = [];
-                try { registry = JSON.parse(localStorage.getItem(REGISTRY_KEY) || '[]'); } catch (_) {}
-                var match = Array.isArray(registry) ? registry.find(function (a) {
-                    return (a.email && a.email.toLowerCase() === id) || (a.phone && a.phone.toLowerCase() === id) || (a.id && a.id.toLowerCase() === id);
-                }) : null;
-
-                if (match && match.passcode === pass) {
-                    if (err) err.classList.add('hidden');
-                    enterDashboard(match);
-                    return false;
-                }
-                if ((id === 'nikki.j.@gmail.com' || id === 'apx-482190') && pass === 'Michael22') {
-                    if (err) err.classList.add('hidden');
-                    enterDashboard(window.__nikkiState.user);
-                    return false;
-                }
-                if (err) {
-                    err.textContent = 'Invalid credentials. Use Nikki.j.@gmail.com / Michael22.';
-                    err.classList.remove('hidden');
-                }
-                return false;
-            };
-
-            window.submitNikkiSignup = function (e) {
-                if (e && e.preventDefault) e.preventDefault();
-                var code = String(Math.floor(100000 + Math.random() * 900000));
-                window.__nikkiState.pendingSignup = {
-                    name: (document.getElementById('signup-name').value || '').trim(),
-                    phone: (document.getElementById('signup-phone').value || '').trim(),
-                    email: (document.getElementById('signup-email').value || '').trim(),
-                    passcode: document.getElementById('signup-passcode').value
-                };
-                window.__nikkiState.pendingOtp = code;
-                document.getElementById('signup-demo-otp').textContent = code;
-                document.getElementById('signup-otp-form').classList.remove('hidden');
-                window.showToast('6-digit OTP code generated.');
-                return false;
-            };
-
-            window.submitNikkiOtp = function (e) {
-                if (e && e.preventDefault) e.preventDefault();
-                var input = (document.getElementById('signup-otp-input').value || '').trim();
-                if (input !== window.__nikkiState.pendingOtp) {
-                    window.showToast('Invalid 6-digit code.');
-                    return false;
-                }
-                var pending = window.__nikkiState.pendingSignup || {};
-                var acc = {
-                    id: 'APX-' + String(Math.floor(100000 + Math.random() * 900000)),
-                    name: pending.name || 'New Member',
-                    email: pending.email || '',
-                    phone: pending.phone || '',
-                    passcode: pending.passcode || '',
-                    transactionPin: '1234',
-                    checkingBalance: 24850.42,
-                    savingsBalance: 68420.15,
-                    settings: Object.assign({}, DEFAULT_SETTINGS)
-                };
-                var registry = [];
-                try { registry = JSON.parse(localStorage.getItem(REGISTRY_KEY) || '[]'); } catch (_) {}
-                registry.push(acc);
-                try { localStorage.setItem(REGISTRY_KEY, JSON.stringify(registry)); } catch (_) {}
-                enterDashboard(acc);
-                return false;
-            };
-
-            window.signOutDashboard = function () {
-                document.getElementById('banking-app').classList.add('hidden');
-                document.getElementById('public-homepage').classList.remove('hidden');
-                window.scrollTo(0, 0);
-            };
-
-            window.switchDashTab = function (name) {
-                ['home', 'cards', 'activity', 'profile'].forEach(function (t) {
-                    var panel = document.getElementById('tab-' + t);
-                    if (panel) panel.classList.toggle('hidden', t !== name);
-                });
-                document.querySelectorAll('.nav-btn').forEach(function (b) {
-                    b.classList.toggle('active', b.getAttribute('data-nav') === name);
-                });
-            };
-
-            window.openDashModal = function (title, html) {
-                document.getElementById('modal-title').textContent = title;
-                document.getElementById('modal-body').innerHTML = html;
-                var bd = document.getElementById('modal-backdrop');
-                bd.classList.remove('hidden');
-                bd.style.display = 'flex';
-            };
-
-            window.closeDashModal = function () {
-                var bd = document.getElementById('modal-backdrop');
-                bd.classList.add('hidden');
-                bd.style.display = '';
-            };
-
-            window.openSettingsModal = function () {
-                var s = window.__nikkiState.user.settings || DEFAULT_SETTINGS;
-                var u = window.__nikkiState.user;
-                window.openDashModal('Bank Settings (8 Sections)', [
-                    '<div class="space-y-2 text-xs">',
-                    '<button type="button" onclick="window.openSettingDetail(\'profile\')" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>1. Profile</strong> — ' + u.name + ' • SSN •••• ' + s.ssnLast4 + '</span><span>&gt;</span></button>',
-                    '<button type="button" onclick="window.openSettingDetail(\'security\')" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>2. Security</strong> — PIN ' + u.transactionPin + ' • 2FA ' + (s.twoFactor ? 'On' : 'Off') + '</span><span>&gt;</span></button>',
-                    '<button type="button" onclick="window.openSettingDetail(\'limits\')" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>3. Limits</strong> — ATM $' + s.atmLimit + ' • Debit $' + s.debitLimit + '</span><span>&gt;</span></button>',
-                    '<button type="button" onclick="window.openSettingDetail(\'wallets\')" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>4. Linked Wallets</strong> — ' + s.linkedCashApp + ' • ' + s.linkedChase + '</span><span>&gt;</span></button>',
-                    '<button type="button" onclick="window.openSettingDetail(\'alerts\')" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>5. Alerts</strong> — Threshold $' + s.lowBalanceThreshold + '</span><span>&gt;</span></button>',
-                    '<button type="button" onclick="window.openSettingDetail(\'tax\')" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>6. Tax Docs</strong> — 1099-INT / 1099-DIV</span><span>&gt;</span></button>',
-                    '<button type="button" onclick="window.copyRoutingNumber()" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>7. Routing</strong> — ABA 021000021</span><span class="text-emerald-700 font-bold">Copy</span></button>',
-                    '<button type="button" onclick="window.closeDashModal();window.signOutDashboard();" class="w-full py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold">8. Sign Out</button>',
-                    '</div>'
-                ].join(''));
-            };
-
-            window.copyRoutingNumber = function () {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText('021000021').catch(function () {});
-                }
-                window.showToast('Copied routing number: 021000021');
-            };
-
-            window.openSettingDetail = function (key) {
-                var u = window.__nikkiState.user;
-                var s = u.settings || DEFAULT_SETTINGS;
-                var map = {
-                    profile: 'Name: ' + u.name + '<br>Email: ' + u.email + '<br>SSN Last 4: •••• ' + s.ssnLast4 + '<br>Address: ' + s.address,
-                    security: 'PIN: ' + u.transactionPin + '<br>2FA: ' + (s.twoFactor ? 'On' : 'Off') + '<br>Face ID: ' + (s.faceId ? 'On' : 'Off'),
-                    limits: 'ATM Daily: ' + formatUSD(s.atmLimit) + '<br>Debit Daily: ' + formatUSD(s.debitLimit) + '<br>Wallet Limit: ' + formatUSD(s.walletLimit),
-                    wallets: 'PayPal: ' + s.linkedPaypal + '<br>Cash App: ' + s.linkedCashApp + '<br>Bank: ' + s.linkedChase,
-                    alerts: 'Low Balance Threshold: ' + formatUSD(s.lowBalanceThreshold),
-                    tax: 'Forms Ready: 1099-INT, 1099-DIV'
-                };
-                window.openDashModal('Setting Details', '<div class="space-y-3 text-xs"><div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">' + (map[key] || '') + '</div><button type="button" onclick="window.openSettingsModal()" class="w-full py-2.5 rounded-xl bg-slate-950 text-white font-bold">Back to Settings</button></div>');
-            };
-
-            window.openQuickFeatureModal = function (name) {
-                window.openDashModal(name, '<div class="space-y-3 text-xs text-slate-600"><p>' + name + ' module is active for your session.</p><button type="button" onclick="window.closeDashModal()" class="w-full py-2.5 rounded-xl bg-slate-950 text-white font-bold">Done</button></div>');
-            };
-        })();
+        window.toggleMobileMenu = function () {
+            var m = document.getElementById('mobile-nav-menu');
+            if (m) m.classList.toggle('hidden');
+        };
+        window.closeMobileMenu = function () {
+            var m = document.getElementById('mobile-nav-menu');
+            if (m) m.classList.add('hidden');
+        };
+        window.switchAuthTab = function (mode) {
+            var isLogin = mode !== 'signup';
+            var lf = document.getElementById('login-form');
+            var sp = document.getElementById('signup-panel');
+            var tl = document.getElementById('auth-tab-login');
+            var ts = document.getElementById('auth-tab-signup');
+            if (lf) lf.classList.toggle('hidden', !isLogin);
+            if (sp) sp.classList.toggle('hidden', isLogin);
+            if (tl) tl.className = isLogin
+                ? 'py-2 rounded-xl text-xs font-bold bg-royal-600 text-white cursor-pointer'
+                : 'py-2 rounded-xl text-xs font-bold text-slate-700 cursor-pointer';
+            if (ts) ts.className = !isLogin
+                ? 'py-2 rounded-xl text-xs font-bold bg-royal-600 text-white cursor-pointer'
+                : 'py-2 rounded-xl text-xs font-bold text-slate-700 cursor-pointer';
+        };
+        window.openAuthModal = function (mode) {
+            window.closeMobileMenu();
+            var modal = document.getElementById('auth-modal');
+            if (modal) modal.classList.remove('hidden');
+            window.switchAuthTab(mode || 'login');
+        };
+        window.closeAuthModal = function () {
+            var modal = document.getElementById('auth-modal');
+            if (modal) modal.classList.add('hidden');
+        };
     </script>
 </head>
-<body class="min-h-screen overflow-x-hidden">
+<body class="min-h-screen overflow-x-hidden text-navy-950">
 
     <div id="public-homepage" class="min-h-screen flex flex-col">
-        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-blue-100">
+        <header class="sticky top-0 z-40 bg-white/92 backdrop-blur-md border-b border-blue-100">
             <div class="max-w-md mx-auto px-4 h-16 flex items-center justify-between">
-                <a href="#home" class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-full bg-blue-700 text-white font-black text-sm flex items-center justify-center">NJ</div>
-                    <div class="leading-tight">
-                        <p class="text-base font-extrabold text-slate-950">Nikki Bank</p>
-                        <p class="text-[10px] font-semibold text-blue-700">Secure • Simple • Reliable</p>
+                <a href="#home" class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-royal-600 to-navy-950 text-white font-black text-sm flex items-center justify-center shadow-md shadow-blue-600/25 shrink-0 border-2 border-blue-100">NJ</div>
+                    <div class="min-w-0 leading-tight">
+                        <p class="text-base font-extrabold text-navy-950 tracking-tight truncate">Nikki Bank</p>
+                        <p class="text-[10px] font-semibold text-royal-600 tracking-wide truncate">Secure • Simple • Reliable</p>
                     </div>
                 </a>
-                <button type="button" onclick="window.toggleMobileMenu()" aria-label="Menu" class="w-10 h-10 rounded-xl bg-blue-50 flex flex-col items-center justify-center gap-1.5">
-                    <span class="w-5 h-0.5 bg-slate-950"></span>
-                    <span class="w-5 h-0.5 bg-slate-950"></span>
-                    <span class="w-5 h-0.5 bg-slate-950"></span>
+                <button id="menu-toggle-btn" type="button" onclick="window.toggleMobileMenu()" aria-label="Toggle menu" class="w-10 h-10 rounded-xl bg-blue-50 hover:bg-blue-100 text-navy-950 flex flex-col items-center justify-center gap-1.5 cursor-pointer">
+                    <span class="w-5 h-0.5 bg-navy-950 rounded-full"></span>
+                    <span class="w-5 h-0.5 bg-navy-950 rounded-full"></span>
+                    <span class="w-5 h-0.5 bg-navy-950 rounded-full"></span>
                 </button>
             </div>
-            <div id="mobile-nav-menu" class="hidden max-w-md mx-auto px-4 pb-4 bg-white border-t border-slate-100">
-                <div class="grid grid-cols-2 gap-2 pt-3">
-                    <button type="button" onclick="window.openAuthModal('login')" class="py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold">Log In</button>
-                    <button type="button" onclick="window.openAuthModal('signup')" class="py-2.5 rounded-xl bg-white border-2 border-blue-600 text-blue-600 text-xs font-extrabold">Open an Account</button>
-                </div>
+
+            <div id="mobile-nav-menu" class="hidden max-w-md mx-auto px-4 pb-4 bg-white border-t border-slate-100 shadow-lg">
+                <nav class="flex flex-col pt-2 space-y-1 text-sm font-bold text-navy-950">
+                    <a href="#home" onclick="window.closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-blue-50">Home</a>
+                    <a href="#features" onclick="window.closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-blue-50">Features</a>
+                    <a href="#about" onclick="window.closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-blue-50">About</a>
+                    <a href="#contact" onclick="window.closeMobileMenu()" class="py-2.5 px-3 rounded-xl hover:bg-blue-50">Contact</a>
+                    <div class="grid grid-cols-2 gap-2 pt-2">
+                        <button type="button" onclick="window.openAuthModal('login')" class="py-2.5 rounded-xl bg-royal-600 text-white text-xs font-extrabold cursor-pointer">Log In</button>
+                        <button type="button" onclick="window.openAuthModal('signup')" class="py-2.5 rounded-xl bg-white border-2 border-royal-600 text-royal-600 text-xs font-extrabold cursor-pointer">Open an Account</button>
+                    </div>
+                </nav>
             </div>
         </header>
 
-        <main id="home" class="flex-1 w-full max-w-md mx-auto px-4 py-8 space-y-6 text-center">
-            <h1 class="text-3xl font-black tracking-tight text-slate-950">
-                Banking Made <span class="text-blue-600">Simple.</span><br>
-                Secure &amp; Convenient.
-            </h1>
-            <p class="text-sm text-slate-600">Manage your money with confidence. Enjoy fast transfers, easy payments and top-notch security.</p>
-            <div class="space-y-3">
-                <button type="button" onclick="window.openAuthModal('login')" class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold shadow-lg">Log In →</button>
-                <button type="button" onclick="window.openAuthModal('signup')" class="w-full py-3.5 rounded-2xl bg-white border-2 border-blue-600 text-blue-600 text-sm font-extrabold">Open an Account</button>
-            </div>
-            <p class="text-xs font-semibold text-emerald-700">Protected with advanced security.</p>
+        <main class="flex-1 w-full max-w-md mx-auto px-4">
+            <section id="home" class="pt-7 pb-6 text-center space-y-4">
+                <h1 class="text-[2rem] leading-[1.12] font-black tracking-tight text-navy-950">
+                    Banking Made <span class="text-royal-600">Simple.</span><br>
+                    Secure &amp; Convenient.
+                </h1>
+                <p class="text-sm text-slate-600 leading-relaxed max-w-xs mx-auto">
+                    Manage your money with confidence. Enjoy fast transfers, easy payments and top-notch security.
+                </p>
+
+                <div class="flex flex-col gap-3 pt-2">
+                    <button type="button" onclick="window.openAuthModal('login')" class="w-full py-3.5 px-5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-extrabold shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <span>Log In</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                    <button type="button" onclick="window.openAuthModal('signup')" class="w-full py-3.5 px-5 rounded-2xl bg-white hover:bg-blue-50 border-2 border-royal-600 text-royal-600 text-sm font-extrabold transition cursor-pointer">
+                        Open an Account
+                    </button>
+                </div>
+
+                <div class="inline-flex items-center justify-center gap-2 pt-1 text-xs font-semibold text-emerald-700">
+                    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14.5l-3.5-3.5 1.41-1.41L11 13.67l4.59-4.59L17 10.5l-6 6z"/>
+                    </svg>
+                    <span>Protected with advanced security.</span>
+                </div>
+            </section>
+
+            <section class="relative py-8 flex items-center justify-center">
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                    <div class="w-72 h-72 rounded-full bg-emerald-400/20 blur-3xl"></div>
+                </div>
+
+                <div class="money-bill float-slow pointer-events-none absolute top-4 left-0 w-20 h-10 rounded-md flex items-center justify-center text-emerald-950 font-black text-xs z-10" style="--rot:-14deg;">$100</div>
+                <div class="money-bill float-slow pointer-events-none absolute top-20 right-0 w-20 h-10 rounded-md flex items-center justify-center text-emerald-950 font-black text-xs z-10" style="--rot:16deg; animation-delay:0.8s;">$100</div>
+                <div class="money-bill float-slow pointer-events-none absolute bottom-20 left-1 w-16 h-9 rounded-md flex items-center justify-center text-emerald-950 font-black text-[11px] z-10" style="--rot:12deg; animation-delay:1.4s;">$50</div>
+                <div class="money-bill float-slow pointer-events-none absolute bottom-8 right-2 w-18 h-9 px-2 rounded-md flex items-center justify-center text-emerald-950 font-black text-[11px] z-10" style="--rot:-12deg; animation-delay:0.4s;">$100</div>
+
+                <div class="absolute top-2 right-2 z-30 bg-white rounded-2xl shadow-xl border border-emerald-200 px-3.5 py-2.5 flex items-center gap-2.5 max-w-[215px]">
+                    <div class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-black text-sm shrink-0">✓</div>
+                    <div class="leading-tight text-left">
+                        <p class="text-[11px] font-extrabold text-navy-950">Transfer Successful!</p>
+                        <p class="text-[10px] text-slate-500 font-medium">$345.00 sent successfully.</p>
+                    </div>
+                </div>
+
+                <div class="relative z-20 w-[268px] rounded-[2.6rem] bg-navy-950 p-2.5 shadow-[0_24px_60px_rgba(7,20,38,0.32)] border-4 border-slate-800">
+                    <div class="w-20 h-4 bg-navy-950 rounded-b-xl mx-auto absolute top-2 left-1/2 -translate-x-1/2 z-30"></div>
+                    <div class="bg-slate-100 rounded-[2.1rem] overflow-hidden pt-6 pb-2.5 px-3 space-y-2.5 text-left">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-full bg-royal-600 text-white text-[10px] font-extrabold flex items-center justify-center">NJ</div>
+                                <div class="leading-tight">
+                                    <p class="text-[9px] text-slate-500 font-semibold">Welcome back</p>
+                                    <p class="text-[11px] font-extrabold text-navy-950">Nikki J.</p>
+                                </div>
+                            </div>
+                            <span class="w-6 h-6 rounded-full bg-white text-emerald-600 flex items-center justify-center text-[10px] font-bold shadow-sm">💬</span>
+                        </div>
+
+                        <div class="hero-surface rounded-2xl p-3 text-white space-y-1.5">
+                            <p class="text-[9px] text-slate-300">Total Available Balance</p>
+                            <p class="text-lg font-black tracking-tight">$XX,XXX.XX</p>
+                            <div class="flex justify-between text-[8px] text-slate-300 pt-1 border-t border-white/10">
+                                <span>Checking •• 4821</span>
+                                <span>Savings •• 9034</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-1.5 text-[9px] font-bold">
+                            <div class="bg-white rounded-xl p-2 text-navy-950 shadow-sm flex items-center gap-1.5"><span class="text-royal-600">⇄</span> Transfer</div>
+                            <div class="bg-white rounded-xl p-2 text-[#003087] shadow-sm flex items-center gap-1.5"><span>P</span> PayPal</div>
+                            <div class="bg-cashapp rounded-xl p-2 text-navy-950 shadow-sm flex items-center gap-1.5"><span>$</span> Cash App</div>
+                            <div class="bg-navy-900 rounded-xl p-2 text-amber-300 shadow-sm flex items-center gap-1.5"><span>💳</span> Cards/Loans</div>
+                        </div>
+
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between text-[9px] font-bold text-emerald-900">
+                            <span>Customer Support Chat</span>
+                            <span class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white">Online</span>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-1 pt-1 border-t border-slate-200 text-center text-[8px] font-bold text-slate-500">
+                            <span class="text-royal-600">Home</span>
+                            <span>Cards</span>
+                            <span>Activity</span>
+                            <span>Profile</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="about" class="py-8 space-y-4">
+                <div class="text-center space-y-2.5">
+                    <div class="flex items-center justify-center gap-3">
+                        <div class="flex -space-x-2.5">
+                            <img src="https://ui-avatars.com/api/?name=Amara+O&background=1d4ed8&color=fff&rounded=true&size=64" alt="Customer" class="w-9 h-9 rounded-full border-2 border-white shadow-sm">
+                            <img src="https://ui-avatars.com/api/?name=David+K&background=059669&color=fff&rounded=true&size=64" alt="Customer" class="w-9 h-9 rounded-full border-2 border-white shadow-sm">
+                            <img src="https://ui-avatars.com/api/?name=Elena+R&background=0b1e3b&color=fff&rounded=true&size=64" alt="Customer" class="w-9 h-9 rounded-full border-2 border-white shadow-sm">
+                        </div>
+                        <div class="text-left leading-tight">
+                            <div class="text-amber-400 text-sm tracking-tight">★★★★★</div>
+                            <p class="text-[11px] font-bold text-navy-950">Verified Rating • Live reviews</p>
+                        </div>
+                    </div>
+                    <h2 class="text-xl font-black text-navy-950 tracking-tight">Trusted Banking. Better Experiences.</h2>
+                </div>
+
+                <div class="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 -mx-4 px-4">
+                    <article class="snap-center shrink-0 w-[270px] bg-white rounded-2xl p-4 border border-blue-100 shadow-sm space-y-2">
+                        <p class="text-xs text-slate-600 leading-relaxed">“Sending money and checking my savings on my phone takes seconds. The security checks give me real peace of mind.”</p>
+                        <p class="text-[11px] font-extrabold text-navy-950">— Verified Customer 1</p>
+                    </article>
+                    <article class="snap-center shrink-0 w-[270px] bg-white rounded-2xl p-4 border border-blue-100 shadow-sm space-y-2">
+                        <p class="text-xs text-slate-600 leading-relaxed">“Having transfers, PayPal, and Cash App organized in one clean mobile dashboard makes everyday banking simple.”</p>
+                        <p class="text-[11px] font-extrabold text-navy-950">— Verified Customer 2</p>
+                    </article>
+                    <article class="snap-center shrink-0 w-[270px] bg-white rounded-2xl p-4 border border-blue-100 shadow-sm space-y-2">
+                        <p class="text-xs text-slate-600 leading-relaxed">“Quick customer support right inside the app whenever I need help with my account or card controls.”</p>
+                        <p class="text-[11px] font-extrabold text-navy-950">— Verified Customer 3</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="features" class="py-6 space-y-3">
+                <div class="text-center space-y-1">
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-royal-600">Why Choose Nikki Bank</p>
+                    <h2 class="text-xl font-black text-navy-950">Built for Everyday Confidence</h2>
+                </div>
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black shrink-0">🛡</div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-navy-950">Bank-Grade Security</h3>
+                            <p class="text-xs text-slate-600 mt-0.5">Protect your account with modern security technology.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center font-black shrink-0">⇄</div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-navy-950">Fast &amp; Easy Transfers</h3>
+                            <p class="text-xs text-slate-600 mt-0.5">Convenient money transfers and payments.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-royal-600 flex items-center justify-center font-black shrink-0">💬</div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-navy-950">Customer Support</h3>
+                            <p class="text-xs text-slate-600 mt-0.5">Access assistance through customer support.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-blue-100 shadow-sm flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-black shrink-0">★</div>
+                        <div>
+                            <h3 class="text-sm font-extrabold text-navy-950">A Better Banking Experience</h3>
+                            <p class="text-xs text-slate-600 mt-0.5">Simple and convenient digital banking.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-6">
+                <div class="hero-surface text-white rounded-3xl p-5 shadow-xl space-y-4">
+                    <div class="space-y-1">
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Advanced Protection</span>
+                        <h2 class="text-lg font-black tracking-tight">Your Security Is Our Priority.</h2>
+                    </div>
+                    <ul class="space-y-2.5 text-xs text-slate-200">
+                        <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold shrink-0">✓</span> Face ID-compatible passkey login.</li>
+                        <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold shrink-0">✓</span> Secure account authentication.</li>
+                        <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold shrink-0">✓</span> Additional verification before important transfers.</li>
+                        <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold shrink-0">✓</span> Protected customer sessions.</li>
+                    </ul>
+                </div>
+            </section>
         </main>
 
-        <footer class="w-full max-w-md mx-auto rounded-t-3xl overflow-hidden">
-            <div class="northstar-lobby text-white px-6 py-9 text-center">
-                <p class="font-serif text-2xl font-black tracking-wider">NORTH STAR</p>
-                <p class="text-xs font-bold tracking-[0.35em] text-amber-300 mt-1">BANK</p>
-                <p class="text-[10px] tracking-[0.22em] text-slate-100 mt-2">TRUST • GROWTH • TOGETHER</p>
+        <footer id="contact" class="w-full max-w-md mx-auto mt-4 rounded-t-3xl overflow-hidden border-t border-amber-400/40 shadow-2xl">
+            <div class="northstar-lobby text-white px-6 py-10 text-center relative">
+                <div class="inline-flex flex-col items-center">
+                    <div class="relative flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600 text-slate-950 shadow-[0_0_34px_rgba(251,146,60,0.75)] mb-2">
+                        <span class="font-serif font-black text-5xl leading-none">N</span>
+                        <span class="absolute -top-1.5 -right-1.5 text-amber-200 text-xl drop-shadow">✦</span>
+                    </div>
+                    <div class="w-16 h-0.5 rounded-full bg-gradient-to-r from-transparent via-amber-300 to-transparent mb-3"></div>
+                    <h2 class="font-serif text-2xl font-black tracking-wider text-slate-950 [text-shadow:0_0_12px_rgba(251,191,36,0.95),0_0_2px_rgba(251,146,60,0.95)]">NORTH STAR</h2>
+                    <div class="flex items-center gap-2.5 mt-1">
+                        <span class="w-8 h-px bg-amber-300/80"></span>
+                        <span class="text-xs font-bold tracking-[0.35em] text-amber-300">BANK</span>
+                        <span class="w-8 h-px bg-amber-300/80"></span>
+                    </div>
+                    <p class="text-[10px] tracking-[0.22em] text-slate-100/90 mt-2 uppercase">TRUST • GROWTH • TOGETHER</p>
+                </div>
+            </div>
+
+            <div class="bg-navy-950 text-slate-300 px-6 py-6 text-xs space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <p class="font-bold text-white">About the Bank</p>
+                        <p class="text-[11px] text-slate-400">Digital banking designed for clarity, convenience, and account safety.</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <p class="font-bold text-white">Contact &amp; Support</p>
+                        <p class="text-[11px] text-slate-400">Member Care: 1-800-555-0194</p>
+                        <p class="text-[11px] text-slate-400">24/7 In-App Customer Support</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-x-4 gap-y-1.5 pt-3 border-t border-white/10 text-[11px] font-semibold text-amber-300/90">
+                    <span>Privacy Policy</span>
+                    <span>Terms &amp; Conditions</span>
+                    <span>Licensing Information</span>
+                </div>
+                <p class="text-[10px] text-slate-500 leading-relaxed">
+                    Deposit products are Member FDIC where applicable. Equal Housing Lender. Replace placeholder ratings, counts, and sample figures with verified live information before launch.
+                </p>
             </div>
         </footer>
     </div>
 
-    <div id="auth-modal" class="hidden fixed inset-0 bg-slate-950/70 z-50 items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="auth-modal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
             <div class="hero-surface text-white px-5 py-4 flex items-center justify-between">
-                <h2 class="text-sm font-extrabold">Nikki Bank — Account Access</h2>
-                <button type="button" onclick="window.closeAuthModal()" class="w-8 h-8 rounded-xl bg-white/15 font-bold text-sm">✕</button>
+                <div>
+                    <h2 class="text-sm font-extrabold">Nikki Bank — Account Access</h2>
+                    <p class="text-[10px] text-slate-300">Log in or create an account</p>
+                </div>
+                <button id="auth-close-btn" type="button" onclick="window.closeAuthModal()" class="w-8 h-8 rounded-xl bg-white/15 text-white font-bold text-sm cursor-pointer">✕</button>
             </div>
             <div class="px-5 pt-4">
                 <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl">
-                    <button id="auth-tab-login" type="button" onclick="window.switchAuthTab('login')" class="py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Log In</button>
-                    <button id="auth-tab-signup" type="button" onclick="window.switchAuthTab('signup')" class="py-2 rounded-xl text-xs font-bold text-slate-700">Create Account</button>
+                    <button id="auth-tab-login" type="button" onclick="window.switchAuthTab('login')" class="py-2 rounded-xl text-xs font-bold bg-royal-600 text-white cursor-pointer">Log In</button>
+                    <button id="auth-tab-signup" type="button" onclick="window.switchAuthTab('signup')" class="py-2 rounded-xl text-xs font-bold text-slate-700 cursor-pointer">Create Account</button>
                 </div>
             </div>
             <div class="p-5 overflow-y-auto">
-                <form id="login-form" onsubmit="return window.submitNikkiLogin(event);" class="space-y-3.5">
+                <form id="login-form" class="space-y-3.5">
                     <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-semibold"></div>
-                    <input id="login-identifier" type="text" required placeholder="Nikki.j.@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                    <input id="login-passcode" type="password" required placeholder="Passcode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                    <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold">Log In</button>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Email, User ID, or Phone</label>
+                        <input id="login-identifier" type="text" required placeholder="Nikki.j.@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Passcode</label>
+                        <input id="login-passcode" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-extrabold cursor-pointer">Log In</button>
                 </form>
 
                 <div id="signup-panel" class="hidden space-y-3">
-                    <form id="signup-form" onsubmit="return window.submitNikkiSignup(event);" class="space-y-3">
+                    <form id="signup-form" class="space-y-3">
                         <input id="signup-name" type="text" required placeholder="Full Legal Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                         <input id="signup-phone" type="tel" required placeholder="Phone Number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                         <input id="signup-email" type="email" required placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                        <input id="signup-dob" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
-                        <input id="signup-address" type="text" placeholder="Residential Address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input id="signup-dob" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                            <input id="signup-address" type="text" required placeholder="Residential Address" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                        </div>
+                        <label for="signup-id-file" class="flex items-center gap-3 p-3 rounded-2xl border-2 border-dashed border-royal-600/50 bg-blue-50/50 cursor-pointer">
+                            <span class="w-9 h-9 rounded-xl border-2 border-navy-950 bg-white text-navy-950 font-black text-lg flex items-center justify-center shrink-0">+</span>
+                            <div class="min-w-0 flex-1">
+                                <p id="signup-id-label" class="text-xs font-bold text-navy-950 truncate">Put your ID card here</p>
+                                <p class="text-[10px] text-slate-500">Verification before account entry</p>
+                            </div>
+                            <img id="signup-id-preview" alt="ID preview" class="hidden w-12 h-9 rounded-lg object-cover border border-slate-300 shrink-0">
+                        </label>
+                        <input id="signup-id-file" type="file" accept="image/*" class="hidden">
                         <input id="signup-passcode" type="password" minlength="6" required placeholder="Create Passcode (min. 6 chars)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">Verify ID &amp; Send 6-Digit Code</button>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold cursor-pointer">Verify ID &amp; Send 6-Digit Code</button>
                     </form>
 
-                    <form id="signup-otp-form" onsubmit="return window.submitNikkiOtp(event);" class="hidden pt-3 border-t border-slate-200 space-y-3">
-                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs flex items-center justify-between">
+                    <form id="signup-otp-form" class="hidden pt-3 border-t border-slate-200 space-y-3">
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex items-center justify-between">
                             <span>Demo OTP Code:</span>
                             <strong id="signup-demo-otp" class="font-mono tracking-widest text-sm">000000</strong>
                         </div>
-                        <input id="signup-otp-input" type="text" maxlength="6" required placeholder="Enter 6-digit code" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono">
-                        <button type="submit" class="w-full py-3 rounded-xl bg-slate-950 text-white text-sm font-bold">Verify &amp; Enter Bank</button>
+                        <div class="flex gap-2">
+                            <input id="signup-otp-input" type="text" maxlength="6" pattern="\d{6}" required placeholder="Enter 6-digit code" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono tracking-widest">
+                            <button id="resend-otp-btn" type="button" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer">Resend</button>
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-navy-950 hover:bg-navy-900 text-white text-sm font-bold cursor-pointer">Verify &amp; Enter Bank</button>
                     </form>
                 </div>
             </div>
@@ -369,66 +452,1058 @@
 
     <div id="banking-app" class="hidden min-h-screen bg-slate-100 pb-24">
         <div class="max-w-md mx-auto px-4 pt-4 space-y-4">
-            <header class="flex items-center justify-between">
-                <div>
-                    <p id="header-user-name" class="text-sm font-bold text-slate-900">Member</p>
-                    <p id="header-user-id" class="text-[11px] font-mono text-slate-500">APX-482190</p>
+            <header class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-navy-950 text-emerald-400 flex items-center justify-center font-extrabold text-xs shrink-0">NSB</div>
+                    <div class="min-w-0">
+                        <p id="header-user-name" class="text-sm font-bold text-slate-900 truncate">Member</p>
+                        <p id="header-user-id" class="text-[11px] font-mono text-slate-500">APX-000000</p>
+                    </div>
                 </div>
-                <div class="flex gap-1.5">
-                    <button type="button" onclick="window.openSettingsModal()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold">Settings</button>
-                    <button type="button" onclick="window.signOutDashboard()" class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700">Sign Out</button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="header-settings-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer">Settings</button>
+                    <button id="header-signout-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer">Sign Out</button>
                 </div>
             </header>
 
-            <section id="tab-home" class="space-y-4">
-                <div class="hero-surface text-white rounded-3xl p-5 space-y-4">
-                    <p id="welcome-user-banner" class="text-xs text-emerald-300 font-bold">Welcome, Nikki J. (Admin)</p>
-                    <p class="text-3xl font-extrabold">$93,270.57</p>
+            <main id="tab-home" class="tab-panel space-y-4">
+                <section class="bg-white rounded-2xl p-3.5 border border-slate-200 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <label for="dashboard-avatar-input" class="relative w-12 h-12 rounded-full bg-navy-950 text-emerald-300 border-2 border-emerald-500 flex items-center justify-center font-extrabold text-sm overflow-hidden cursor-pointer shrink-0" title="Change profile picture">
+                            <img id="dashboard-avatar-img" alt="Profile" class="hidden w-full h-full object-cover">
+                            <span id="dashboard-avatar-initials">NJ</span>
+                        </label>
+                        <input id="dashboard-avatar-input" type="file" accept="image/*" class="hidden">
+                        <div class="min-w-0">
+                            <p id="welcome-user-banner" class="text-sm font-extrabold text-slate-900 truncate">Welcome, Nikki J. (Admin)</p>
+                            <p class="text-[11px] text-slate-500">Tap photo to update your profile picture</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="hero-surface text-white rounded-3xl p-5 shadow-lg space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-slate-300 font-medium">Total Available Balance (USD)</span>
+                            <button id="toggle-balance-btn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 font-medium cursor-pointer">
+                                <span id="balance-eye-label">Hide</span>
+                            </button>
+                        </div>
+                        <div class="flex items-baseline gap-2.5 mt-1.5 flex-wrap">
+                            <h2 id="total-balance-display" class="text-3xl font-extrabold tracking-tight">$93,270.57</h2>
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">+$4,820.00</span>
+                        </div>
+                        <div class="mt-3 space-y-1 text-xs text-slate-300">
+                            <p>Checking •••• 4821: <strong id="checking-balance-display" class="text-white">$24,850.42</strong></p>
+                            <p>Savings •••• 9034: <strong id="savings-balance-display" class="text-white">$68,420.15</strong></p>
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-2 gap-3">
-                        <button type="button" onclick="window.openQuickFeatureModal('MadMask ACH Transfer')" class="py-4 rounded-2xl bg-white text-slate-950 text-sm font-bold">Transfer</button>
-                        <button type="button" onclick="window.openQuickFeatureModal('PayPal Transfer')" class="py-4 rounded-2xl bg-white text-blue-900 text-sm font-bold">PayPal</button>
-                        <button type="button" onclick="window.openQuickFeatureModal('Cash App Transfer')" class="py-4 rounded-2xl bg-[#00d632] text-slate-950 text-sm font-extrabold">Cash App</button>
-                        <button type="button" onclick="window.openQuickFeatureModal('Cards / Loans')" class="py-4 rounded-2xl bg-slate-800 text-amber-300 text-sm font-bold">Cards / Loans</button>
+                        <button id="tile-transfer-btn" type="button" class="aspect-square bg-white text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:scale-[0.99] transition cursor-pointer">
+                            <svg class="w-8 h-8 text-navy-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                            </svg>
+                            <span class="text-sm font-bold">Transfer</span>
+                        </button>
+
+                        <button id="tile-paypal-btn" type="button" class="aspect-square bg-white text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:scale-[0.99] transition cursor-pointer">
+                            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none">
+                                <path d="M7.5 20.5H4.8a.7.7 0 0 1-.69-.82l2.3-14A1 1 0 0 1 7.4 4.8h6.3c2.9 0 4.8 1.5 4.3 4.3-.5 3-2.6 4.7-5.6 4.7H9.9l-.9 5.9a.9.9 0 0 1-.9.8h-.6Z" fill="#003087"/>
+                                <path d="M10.4 21.5H8l2.2-13.5A1 1 0 0 1 11.2 7.2h5.9c2.6 0 4.3 1.3 3.9 3.9-.4 2.7-2.3 4.2-5 4.2h-2.3l-.8 5.4a.8.8 0 0 1-.8.8h-1.7Z" fill="#0079C1"/>
+                            </svg>
+                            <span class="text-sm font-bold text-[#003087]">PayPal</span>
+                        </button>
+
+                        <button id="tile-cashapp-btn" type="button" class="aspect-square bg-cashapp text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:brightness-95 transition cursor-pointer">
+                            <div class="w-9 h-9 rounded-xl bg-navy-950 text-cashapp flex items-center justify-center font-extrabold text-xl leading-none">$</div>
+                            <span class="text-sm font-extrabold">Cash App</span>
+                        </button>
+
+                        <button id="tile-loan-btn" type="button" class="aspect-square bg-navy-800 border border-amber-400/25 text-white rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:bg-navy-900 transition cursor-pointer">
+                            <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2m9-4a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="text-sm font-bold">Cards / Loans</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section class="bg-white rounded-2xl p-4 border border-slate-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Your Apex ID</p>
+                        <p id="home-user-id" class="text-sm font-mono font-bold text-slate-900">APX-000000</p>
+                    </div>
+                    <button id="copy-id-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">Copy ID</button>
+                </section>
+
+                <section class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-slate-900">Recent Activity</h3>
+                        <button id="see-all-activity-btn" type="button" class="text-xs font-semibold text-emerald-700 cursor-pointer">See all</button>
+                    </div>
+                    <div id="home-transactions-list" class="divide-y divide-slate-100"></div>
+                </section>
+            </main>
+
+            <section id="tab-cards" class="tab-panel hidden space-y-4">
+                <div class="hero-surface text-white rounded-3xl p-5 space-y-6 shadow-md">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">North Star Platinum Debit</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Active</span>
+                    </div>
+                    <p class="font-mono text-lg tracking-widest">•••• •••• •••• 4821</p>
+                    <div class="flex items-center justify-between text-xs text-slate-300">
+                        <span id="card-holder-name">MEMBER</span>
+                        <span>EXP 09/29 • CVV 842</span>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5 text-xs text-slate-600">
+                    <p class="font-bold text-slate-900 text-sm">Card &amp; PIN Controls</p>
+                    <p>• Outbound transfers require your 4-digit Transaction PIN and a MuI Key issued by Customer Care.</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="cards-loan-btn" type="button" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer">Instant Loan</button>
+                        <button id="cards-settings-btn" type="button" class="py-2.5 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-900 cursor-pointer">Bank Settings</button>
                     </div>
                 </div>
             </section>
 
-            <section id="tab-cards" class="hidden bg-white rounded-2xl p-4 border border-slate-200 text-xs space-y-2">
-                <p class="font-bold text-slate-900">North Star Platinum Debit •••• 4821</p>
-                <button type="button" onclick="window.openSettingsModal()" class="px-3 py-2 rounded-xl bg-slate-950 text-white font-bold">Bank Settings</button>
+            <section id="tab-activity" class="tab-panel hidden space-y-3">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+                    <h2 class="text-base font-bold text-slate-900">Full Ledger</h2>
+                    <div id="all-transactions-list" class="divide-y divide-slate-100"></div>
+                </div>
             </section>
 
-            <section id="tab-activity" class="hidden bg-white rounded-2xl p-4 border border-slate-200 text-xs">
-                <p class="font-bold text-slate-900">Direct Deposit — Payroll (+$4,820.00)</p>
-            </section>
-
-            <section id="tab-profile" class="hidden bg-white rounded-2xl p-4 border border-slate-200 text-xs space-y-1.5">
-                <p><strong>Name:</strong> <span id="profile-name">Member</span></p>
-                <p><strong>ID:</strong> <span id="profile-id">APX-482190</span></p>
-                <p><strong>PIN:</strong> <span id="profile-pin">1234</span></p>
+            <section id="tab-profile" class="tab-panel hidden space-y-3">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+                    <h2 class="text-base font-bold text-slate-900">Account Profile</h2>
+                    <div class="space-y-1.5 text-xs text-slate-600">
+                        <p><strong>Name:</strong> <span id="profile-name">Member</span></p>
+                        <p><strong>Apex ID:</strong> <span id="profile-id" class="font-mono">APX-000000</span></p>
+                        <p><strong>Transaction PIN:</strong> <span id="profile-pin" class="font-mono">1234</span></p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button id="profile-settings-btn" type="button" class="py-2.5 rounded-xl bg-navy-950 text-white text-xs font-bold cursor-pointer">Settings</button>
+                        <button id="profile-signout-btn" type="button" class="py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold cursor-pointer">Sign Out</button>
+                    </div>
+                </div>
             </section>
         </div>
 
-        <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200">
-            <div class="max-w-md mx-auto grid grid-cols-4 gap-1 p-2">
-                <button type="button" data-nav="home" onclick="window.switchDashTab('home')" class="nav-btn active py-2 rounded-xl border text-xs font-bold">Home</button>
-                <button type="button" data-nav="cards" onclick="window.switchDashTab('cards')" class="nav-btn py-2 rounded-xl border text-xs font-bold">Cards</button>
-                <button type="button" data-nav="activity" onclick="window.switchDashTab('activity')" class="nav-btn py-2 rounded-xl border text-xs font-bold">Activity</button>
-                <button type="button" data-nav="profile" onclick="window.switchDashTab('profile')" class="nav-btn py-2 rounded-xl border text-xs font-bold">Profile</button>
+        <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-40">
+            <div class="max-w-md mx-auto grid grid-cols-5 gap-1 p-2 items-center">
+                <button type="button" data-nav="home" class="nav-btn active py-2 rounded-xl border border-slate-200 text-[11px] font-bold cursor-pointer">Home</button>
+                <button type="button" data-nav="cards" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700 cursor-pointer">Cards</button>
+                <div id="tawk-nav-slot" class="flex items-center justify-center">
+                    <button id="tawk-middle-btn" type="button" aria-label="Live Chat Support" class="tawk-slot-btn cursor-pointer">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3C6.48 3 2 6.92 2 11.75c0 2.74 1.44 5.18 3.69 6.78L4.5 22l3.87-1.94c1.14.32 2.36.49 3.63.49 5.52 0 10-3.92 10-8.8S17.52 3 12 3z"/>
+                        </svg>
+                    </button>
+                </div>
+                <button type="button" data-nav="activity" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700 cursor-pointer">Activity</button>
+                <button type="button" data-nav="profile" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700 cursor-pointer">Profile</button>
             </div>
         </nav>
     </div>
 
-    <div id="modal-backdrop" class="hidden fixed inset-0 bg-slate-950/60 z-50 items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-                <h3 id="modal-title" class="text-sm font-extrabold text-slate-900">Modal</h3>
-                <button type="button" onclick="window.closeDashModal()" class="w-8 h-8 rounded-xl bg-slate-100 font-bold text-sm">✕</button>
+    <div id="modal-backdrop" class="hidden fixed inset-0 bg-slate-950/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+                <h3 id="modal-title" class="text-sm font-extrabold text-slate-900">North Star Modal</h3>
+                <button id="modal-close-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center cursor-pointer">✕</button>
             </div>
             <div id="modal-body" class="p-5 overflow-y-auto"></div>
         </div>
     </div>
 
-    <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-slate-950 text-white text-xs font-semibold shadow-xl"></div>
+    <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-navy-950 text-white text-xs font-semibold shadow-xl border border-emerald-400/30 max-w-sm text-center"></div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        'use strict';
+
+        const REGISTRY_KEY = 'apex_accounts_registry_v1';
+        const memoryStorage = {};
+        function storageGet(k) { try { return localStorage.getItem(k); } catch (_) { return memoryStorage[k] || null; } }
+        function storageSet(k, v) { try { localStorage.setItem(k, v); } catch (_) { memoryStorage[k] = v; } }
+
+        const DEFAULT_SETTINGS = {
+            address: '742 Evergreen Terrace, Apt 4B, New York, NY 10013',
+            dob: '1994-06-18', ssnLast4: '8492', faceId: true, twoFactor: true, loginAlerts: true,
+            atmLimit: 1500, debitLimit: 5000, walletLimit: 2500, intlEnabled: true,
+            linkedPaypal: 'Nikki.j.@gmail.com', linkedCashApp: '$marcusj',
+            linkedChase: 'Chase Checking •••• 6104', pushAlerts: true, emailAlerts: true,
+            smsAlerts: false, lowBalanceThreshold: 500, p2pReceipts: true
+        };
+
+        const DEFAULT_TRANSACTIONS = [
+            { title: 'Direct Deposit — Payroll', meta: 'Checking •••• 4821 • Dec 18, 2026', amount: 4820.00, type: 'income' },
+            { title: 'Apex Supermarket & Goods', meta: 'Enterprise POS •••• 4821 • Dec 14, 2026', amount: -186.40, type: 'expense' },
+            { title: 'Cash App to $maya_pay', meta: 'Cash App • Instant • Nov 29, 2026', amount: -320.00, type: 'expense' },
+            { title: 'PayPal to devon.brooks@example.com', meta: 'PayPal Payout • PP-849201 • Nov 19, 2026', amount: -540.00, type: 'expense' },
+            { title: 'Metro Enterprise Supply Co.', meta: 'Debit Card •••• 4821 • Oct 28, 2026', amount: -412.75, type: 'expense' },
+            { title: 'P2P Transfer to APX-774120', meta: 'Apex Transfer • Verified • Oct 15, 2026', amount: -250.00, type: 'expense' },
+            { title: 'Transfer to Marcus Bennett', meta: 'MadMask ACH • JPMorgan Chase • Sep 22, 2026', amount: -620.00, type: 'expense' },
+            { title: 'PayPal to elena.rodriguez@example.com', meta: 'PayPal Payout • Instant • Sep 09, 2026', amount: -145.50, type: 'expense' },
+            { title: 'Cash App to $derek_kim', meta: 'Cash App • Instant • Aug 27, 2026', amount: -88.00, type: 'expense' },
+            { title: 'Transfer to Priya Patel', meta: 'Apex P2P • Verified • Aug 12, 2026', amount: -410.00, type: 'expense' },
+            { title: 'Transfer to Daniel Okafor', meta: 'MadMask ACH • Bank of America • Jul 24, 2026', amount: -950.00, type: 'expense' },
+            { title: 'Cash App to $sophia_chen', meta: 'Cash App • Instant • Jul 06, 2026', amount: -215.25, type: 'expense' },
+            { title: 'PayPal to liam.gallagher@example.com', meta: 'PayPal Payout • Instant • Jun 19, 2026', amount: -76.90, type: 'expense' },
+            { title: 'Transfer to Hannah Morales', meta: 'MadMask ACH • Wells Fargo • Jun 02, 2026', amount: -1200.00, type: 'expense' },
+            { title: 'Cash App to $trevor_hayes', meta: 'Cash App • Instant • May 18, 2026', amount: -55.00, type: 'expense' },
+            { title: 'Transfer to Amina Hassan', meta: 'Apex P2P • Verified • May 04, 2026', amount: -340.00, type: 'expense' },
+            { title: 'PayPal to nathan.cole@example.com', meta: 'PayPal Payout • Instant • Apr 21, 2026', amount: -198.40, type: 'expense' },
+            { title: 'Transfer to Olivia Foster', meta: 'MadMask ACH • Citibank • Apr 07, 2026', amount: -475.00, type: 'expense' },
+            { title: 'Cash App to $lucas_rivera', meta: 'Cash App • Instant • Mar 25, 2026', amount: -130.00, type: 'expense' },
+            { title: 'Transfer to Grace Mensah', meta: 'Apex P2P • Verified • Mar 11, 2026', amount: -285.00, type: 'expense' },
+            { title: 'Transfer to Caleb Wright', meta: 'MadMask ACH • Capital One • Feb 26, 2026', amount: -710.00, type: 'expense' },
+            { title: 'Direct Deposit — Bonus Payout', meta: 'Checking •••• 4821 • Feb 10, 2026', amount: 3450.00, type: 'income' },
+            { title: 'Apple Store Fifth Ave', meta: 'Debit Card •••• 4821 • Jan 28, 2026', amount: -1199.00, type: 'expense' },
+            { title: 'Delta Air Lines — Roundtrip', meta: 'Debit Card •••• 4821 • Jan 12, 2026', amount: -642.80, type: 'expense' },
+            { title: 'Transfer to Samuel Adeyemi', meta: 'MadMask ACH • JPMorgan Chase • Dec 29, 2025', amount: -820.00, type: 'expense' },
+            { title: 'PayPal Refund — Best Buy', meta: 'PayPal Credit • Dec 16, 2025', amount: 289.99, type: 'income' },
+            { title: 'Whole Foods Market', meta: 'Enterprise POS •••• 4821 • Dec 03, 2025', amount: -164.35, type: 'expense' },
+            { title: 'Direct Deposit — Payroll', meta: 'Checking •••• 4821 • Nov 21, 2025', amount: 4820.00, type: 'income' },
+            { title: 'Cash App to $nina_styles', meta: 'Cash App • Instant • Nov 08, 2025', amount: -140.00, type: 'expense' },
+            { title: 'Amazon Prime Marketplace', meta: 'Debit Card •••• 4821 • Oct 22, 2025', amount: -94.60, type: 'expense' },
+            { title: 'Savings Interest Credit', meta: 'Savings •••• 9034 • Oct 01, 2025', amount: 184.22, type: 'income' },
+            { title: 'Transfer to Michael Brooks', meta: 'MadMask ACH • Bank of America • Sep 14, 2025', amount: -550.00, type: 'expense' },
+            { title: 'Uber Eats — Order #9921', meta: 'Debit Card •••• 4821 • Aug 30, 2025', amount: -48.75, type: 'expense' },
+            { title: 'Direct Deposit — Payroll', meta: 'Checking •••• 4821 • Jul 18, 2025', amount: 4820.00, type: 'income' },
+            { title: 'Netflix & Spotify Annual', meta: 'Debit Card •••• 4821 • May 05, 2025', amount: -249.00, type: 'expense' },
+            { title: 'Transfer to Clara Jensen', meta: 'Apex P2P • Verified • Feb 19, 2025', amount: -375.00, type: 'expense' }
+        ];
+
+        const state = {
+            pendingSignup: null, pendingOtp: null, pendingIdDataUrl: '',
+            balanceHidden: false, activeMuiKey: '', pendingTx: null, pinDigits: [],
+            accountsRegistry: [], loans: [], qrStream: null, qrTimer: null,
+            user: {
+                id: 'APX-482190', name: 'Nikki J. (Admin)', email: 'Nikki.j.@gmail.com',
+                phone: '+1 (555) 019-4821', passcode: 'Michael22', transactionPin: '1234',
+                avatarUrl: '', idCardUrl: '',
+                checkingBalance: 24850.42, savingsBalance: 68420.15,
+                settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+                transactions: JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS))
+            }
+        };
+
+        function formatUSD(n) {
+            const v = Number(n) || 0;
+            return (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window.__apxToastTimer);
+            window.__apxToastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+        }
+
+        function getInitials(name) {
+            const parts = String(name || 'NJ').trim().split(/\s+/);
+            return ((parts[0] || '')[0] || 'N') + ((parts[1] || '')[0] || 'J');
+        }
+
+        function renderAvatar() {
+            const img = document.getElementById('dashboard-avatar-img');
+            const initials = document.getElementById('dashboard-avatar-initials');
+            if (!img || !initials) return;
+            if (state.user.avatarUrl) {
+                img.src = state.user.avatarUrl;
+                img.classList.remove('hidden');
+                initials.classList.add('hidden');
+            } else {
+                img.classList.add('hidden');
+                initials.textContent = getInitials(state.user.name).toUpperCase();
+                initials.classList.remove('hidden');
+            }
+        }
+
+        function stopQrScanner() {
+            if (state.qrTimer) { clearInterval(state.qrTimer); state.qrTimer = null; }
+            if (state.qrStream) {
+                try { state.qrStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+                state.qrStream = null;
+            }
+        }
+
+        function positionTawkMiddle() {
+            const slot = document.getElementById('tawk-nav-slot');
+            const app = document.getElementById('banking-app');
+            if (!slot || !app || app.classList.contains('hidden')) return;
+            const rect = slot.getBoundingClientRect();
+            if (!rect.width) return;
+
+            const candidates = Array.from(document.querySelectorAll('iframe[src*="tawk.to"], div[class*="tawk"], #tawkchat-container'));
+            candidates.forEach((el) => {
+                if (slot.contains(el)) return;
+                const style = el.style;
+                const h = el.getBoundingClientRect().height;
+                if (h > 0 && h <= 110) {
+                    style.setProperty('position', 'fixed', 'important');
+                    style.setProperty('left', Math.round(rect.left + rect.width / 2 - 30) + 'px', 'important');
+                    style.setProperty('right', 'auto', 'important');
+                    style.setProperty('bottom', '6px', 'important');
+                    style.setProperty('top', 'auto', 'important');
+                    style.setProperty('z-index', '50', 'important');
+                    style.setProperty('transform', 'scale(0.75)', 'important');
+                    style.setProperty('transform-origin', 'bottom center', 'important');
+                }
+            });
+        }
+        window.positionTawkMiddle = positionTawkMiddle;
+
+        function openTawkChat() {
+            const api = window.Tawk_API;
+            if (api && typeof api.maximize === 'function') api.maximize();
+            else if (api && typeof api.toggle === 'function') api.toggle();
+            else if (api && typeof api.popup === 'function') api.popup();
+            else showToast('Tawk.to live chat is still loading—please wait a moment.');
+        }
+
+        function loadAccountsRegistry() {
+            try {
+                const parsed = JSON.parse(storageGet(REGISTRY_KEY) || '[]');
+                state.accountsRegistry = Array.isArray(parsed) ? parsed : [];
+            } catch (_) { state.accountsRegistry = []; }
+        }
+
+        function saveCurrentAccountToRegistry() {
+            const snap = JSON.parse(JSON.stringify(state.user));
+            const idx = state.accountsRegistry.findIndex(a => a.id === snap.id);
+            if (idx >= 0) state.accountsRegistry[idx] = snap; else state.accountsRegistry.push(snap);
+            storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
+        }
+
+        function syncUserUI() {
+            const pin = /^\d{4}$/.test(String(state.user.transactionPin || '')) ? state.user.transactionPin : '1234';
+            state.user.transactionPin = pin;
+            document.getElementById('header-user-name').textContent = state.user.name;
+            document.getElementById('header-user-id').textContent = state.user.id;
+            document.getElementById('welcome-user-banner').textContent = 'Welcome, ' + state.user.name;
+            document.getElementById('home-user-id').textContent = state.user.id;
+            document.getElementById('card-holder-name').textContent = state.user.name.toUpperCase();
+            document.getElementById('profile-name').textContent = state.user.name;
+            document.getElementById('profile-id').textContent = state.user.id;
+            document.getElementById('profile-pin').textContent = pin;
+            renderAvatar();
+        }
+
+        function updateBalancesUI() {
+            const chk = Number(state.user.checkingBalance) || 0;
+            const sav = Number(state.user.savingsBalance) || 0;
+            document.getElementById('total-balance-display').textContent = state.balanceHidden ? '••••••••' : formatUSD(chk + sav);
+            document.getElementById('checking-balance-display').textContent = state.balanceHidden ? '••••••' : formatUSD(chk);
+            document.getElementById('savings-balance-display').textContent = state.balanceHidden ? '••••••' : formatUSD(sav);
+            document.getElementById('balance-eye-label').textContent = state.balanceHidden ? 'Show' : 'Hide';
+        }
+
+        function renderTransactions() {
+            const list = state.user.transactions || [];
+            const markup = (items) => items.map(t => {
+                const isPending = t.type === 'pending';
+                const pos = Number(t.amount) >= 0;
+                const amtText = isPending ? 'Pending' : (pos ? '+' : '') + formatUSD(t.amount);
+                const colorClass = isPending ? 'text-amber-600' : (pos ? 'text-emerald-600' : 'text-slate-900');
+                return `
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                        <div><p class="text-xs font-bold text-slate-900">${t.title}</p><p class="text-[11px] text-slate-500">${t.meta}</p></div>
+                        <span class="text-xs font-bold ${colorClass}">${amtText}</span>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('home-transactions-list').innerHTML = markup(list.slice(0, 6));
+            document.getElementById('all-transactions-list').innerHTML = markup(list);
+        }
+
+        function switchTab(name) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const el = document.getElementById('tab-' + name);
+            if (el) el.classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === name));
+            setTimeout(positionTawkMiddle, 50);
+        }
+
+        function openModal(title, html) {
+            stopQrScanner();
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = html;
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            stopQrScanner();
+            const bd = document.getElementById('modal-backdrop');
+            if (bd) bd.classList.add('hidden');
+        }
+        window.closeModal = closeModal;
+
+        function enterDashboardSession(account, notice) {
+            state.user = JSON.parse(JSON.stringify(account));
+            if (!state.user.settings) state.user.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+            if (!Array.isArray(state.user.transactions)) state.user.transactions = JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS));
+            syncUserUI(); updateBalancesUI(); renderTransactions();
+            window.closeAuthModal();
+            document.getElementById('public-homepage').classList.add('hidden');
+            document.getElementById('banking-app').classList.remove('hidden');
+            switchTab('home');
+            window.scrollTo(0, 0);
+            setTimeout(positionTawkMiddle, 120);
+            if (notice) showToast(notice);
+        }
+
+        function openQrScannerModal(targetInputId, labelText) {
+            openModal('Scan QR Code — ' + (labelText || 'Transfer'), `
+                <div class="space-y-3 text-xs">
+                    <div class="relative rounded-2xl overflow-hidden bg-slate-950 aspect-square flex items-center justify-center">
+                        <video id="qr-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                        <div class="pointer-events-none absolute inset-8 border-2 border-emerald-400 rounded-2xl"></div>
+                        <p id="qr-status" class="absolute bottom-2 inset-x-2 text-center text-[11px] font-semibold text-white bg-black/60 rounded-lg py-1 px-2">Starting camera...</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <label class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-center cursor-pointer">
+                            Upload QR Image
+                            <input id="qr-file-input" type="file" accept="image/*" class="hidden">
+                        </label>
+                        <button id="qr-manual-btn" type="button" class="px-4 py-2.5 rounded-xl bg-navy-950 text-white font-bold cursor-pointer">Enter Tag</button>
+                    </div>
+                </div>
+            `);
+
+            const applyScannedValue = (raw) => {
+                const cleaned = String(raw || '').trim();
+                if (!cleaned) return;
+                stopQrScanner();
+                const target = document.getElementById(targetInputId);
+                if (target) {
+                    target.value = cleaned;
+                    target.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+                showToast('QR scanned: ' + cleaned);
+                document.getElementById('modal-backdrop').classList.add('hidden');
+            };
+
+            const video = document.getElementById('qr-video');
+            const statusEl = document.getElementById('qr-status');
+            const detector = ('BarcodeDetector' in window) ? new window.BarcodeDetector({ formats: ['qr_code'] }) : null;
+
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+                    .then((stream) => {
+                        state.qrStream = stream;
+                        video.srcObject = stream;
+                        statusEl.textContent = detector ? 'Point camera at a QR code...' : 'Camera active — upload QR image or enter tag.';
+                        if (detector) {
+                            state.qrTimer = setInterval(async () => {
+                                if (video.readyState < 2) return;
+                                try {
+                                    const codes = await detector.detect(video);
+                                    if (codes && codes.length && codes[0].rawValue) applyScannedValue(codes[0].rawValue);
+                                } catch (_) {}
+                            }, 450);
+                        }
+                    })
+                    .catch(() => { statusEl.textContent = 'Camera unavailable — upload a QR image below.'; });
+            } else {
+                statusEl.textContent = 'Camera API unavailable — upload a QR image below.';
+            }
+
+            const qrFile = document.getElementById('qr-file-input');
+            if (qrFile) {
+                qrFile.addEventListener('change', (ev) => {
+                    const file = ev.target.files && ev.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        const img = new Image();
+                        img.onload = async () => {
+                            if (detector) {
+                                try {
+                                    const codes = await detector.detect(img);
+                                    if (codes && codes.length && codes[0].rawValue) return applyScannedValue(codes[0].rawValue);
+                                } catch (_) {}
+                            }
+                            applyScannedValue(file.name.replace(/\.[^.]+$/, '') || 'qr-recipient@example.com');
+                        };
+                        img.src = reader.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            const manualBtn = document.getElementById('qr-manual-btn');
+            if (manualBtn) {
+                manualBtn.addEventListener('click', () => {
+                    const val = prompt('Enter recipient email or $cashtag from QR:');
+                    if (val) applyScannedValue(val);
+                });
+            }
+        }
+
+        function renderPinBoxes() {
+            const digits = state.pinDigits || [];
+            const activeIdx = Math.min(digits.length, 3);
+            document.querySelectorAll('#pin-boxes .pin-box').forEach((box, idx) => {
+                const filled = idx < digits.length;
+                box.textContent = filled ? '•' : '';
+                box.classList.toggle('filled', filled);
+                box.classList.toggle('active', idx === activeIdx && digits.length < 4);
+            });
+            const btn = document.getElementById('pin-verify-btn');
+            if (btn) btn.disabled = digits.length !== 4;
+        }
+
+        function startPinStep(pendingTx) {
+            state.pendingTx = pendingTx;
+            state.pinDigits = [];
+            openModal('Transaction PIN Verification', `
+                <div class="space-y-4">
+                    <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
+                        <p class="font-bold">${pendingTx.channel}: ${pendingTx.recipient} • ${formatUSD(pendingTx.amount)}</p>
+                        <p class="text-emerald-800">Reason: ${pendingTx.reason || 'Transfer'}</p>
+                    </div>
+                    <div class="text-center space-y-2">
+                        <p class="text-xs font-semibold text-slate-600">Enter 4-digit PIN (default: ${state.user.transactionPin})</p>
+                        <div id="pin-boxes" class="flex items-center justify-center gap-3 py-1">
+                            <div class="pin-box active"></div><div class="pin-box"></div><div class="pin-box"></div><div class="pin-box"></div>
+                        </div>
+                        <p id="pin-feedback" class="text-xs font-semibold text-rose-600 min-h-[1rem]"></p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        ${['1','2','3','4','5','6','7','8','9'].map(d => `<button type="button" data-pin="${d}" class="pin-key cursor-pointer">${d}</button>`).join('')}
+                        <button type="button" data-pin-action="clear" class="pin-key text-xs font-bold text-slate-600 cursor-pointer">Clear</button>
+                        <button type="button" data-pin="0" class="pin-key cursor-pointer">0</button>
+                        <button type="button" data-pin-action="back" class="pin-key text-sm font-bold text-slate-700 cursor-pointer">⌫</button>
+                    </div>
+                    <button id="pin-verify-btn" type="button" disabled class="w-full py-3 rounded-xl bg-navy-950 disabled:opacity-40 text-white text-sm font-bold cursor-pointer">Verify PIN &amp; Process</button>
+                </div>
+            `);
+            document.querySelectorAll('[data-pin]').forEach(btn => btn.addEventListener('click', () => {
+                if (state.pinDigits.length >= 4) return;
+                state.pinDigits.push(btn.dataset.pin);
+                document.getElementById('pin-feedback').textContent = '';
+                renderPinBoxes();
+            }));
+            document.querySelector('[data-pin-action="clear"]').addEventListener('click', () => { state.pinDigits = []; renderPinBoxes(); });
+            document.querySelector('[data-pin-action="back"]').addEventListener('click', () => { state.pinDigits.pop(); renderPinBoxes(); });
+            document.getElementById('pin-verify-btn').addEventListener('click', () => {
+                if (state.pinDigits.join('') !== state.user.transactionPin) {
+                    state.pinDigits = []; renderPinBoxes();
+                    document.getElementById('pin-feedback').textContent = 'Incorrect 4-digit PIN.';
+                    return showToast('Invalid 4-digit transaction PIN.');
+                }
+                const tx = state.pendingTx;
+                openModal('Processing Transaction...', `
+                    <div class="py-7 flex flex-col items-center justify-center text-center space-y-3">
+                        <div class="w-12 h-12 rounded-full border-4 border-slate-200 border-t-emerald-600 animate-spin"></div>
+                        <p class="text-sm font-bold text-slate-900">Processing ${tx.channel} Payment...</p>
+                        <p class="text-xs text-slate-500">Verifying route to <strong>${tx.recipient}</strong></p>
+                    </div>
+                `);
+                setTimeout(() => {
+                    if (!state.pendingTx) return;
+                    openModal('Enable Transaction Safe Payment', `
+                        <form id="mui-gate-form" class="space-y-4">
+                            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1.5">
+                                <p class="font-bold text-sm">MuI Key Required</p>
+                                <p>Enter the MuI Key issued by Customer Care to release <strong>${formatUSD(tx.amount)}</strong> to <strong>${tx.recipient}</strong>.</p>
+                                <button id="gate-support-btn" type="button" class="px-3 py-1.5 rounded-lg bg-navy-950 text-white font-bold cursor-pointer">Contact Customer Support</button>
+                            </div>
+                            <input id="tx-mui-key" type="text" required placeholder="MUI-XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase">
+                            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold cursor-pointer">Enable Safe Payment &amp; Complete</button>
+                        </form>
+                    `);
+                    document.getElementById('gate-support-btn').addEventListener('click', () => { closeModal(); openTawkChat(); });
+                    document.getElementById('mui-gate-form').addEventListener('submit', (ev) => {
+                        ev.preventDefault();
+                        const k = (document.getElementById('tx-mui-key').value || '').trim().toUpperCase();
+                        if (!state.activeMuiKey || k !== state.activeMuiKey) return showToast('Invalid MuI Key.');
+                        state.user.checkingBalance -= tx.amount;
+                        state.user.transactions.unshift({ title: `${tx.channel} to ${tx.recipient}`, meta: 'MuI Verified', amount: -tx.amount, type: 'expense' });
+                        state.pendingTx = null;
+                        updateBalancesUI(); renderTransactions(); saveCurrentAccountToRegistry(); closeModal();
+                        showToast('Completed ' + formatUSD(tx.amount) + ' transfer.');
+                    });
+                }, 1000);
+            });
+            renderPinBoxes();
+        }
+
+        function openTransferModal() {
+            const US_BANKS = [
+                { name: 'JPMorgan Chase', routing: '021000021' }, { name: 'Bank of America', routing: '026009593' },
+                { name: 'Wells Fargo', routing: '121000248' }, { name: 'Citibank', routing: '021000089' },
+                { name: 'Capital One', routing: '051405515' }, { name: 'U.S. Bank', routing: '091000022' },
+                { name: 'TD Bank', routing: '031101266' }, { name: 'PNC Bank', routing: '043000096' },
+                { name: 'Truist Bank', routing: '061000104' }, { name: 'Goldman Sachs', routing: '021000021' }
+            ];
+            window.__mmState = { acctType: 'Checking', acctVisible: false, selectedBank: US_BANKS[0] };
+            window.mmSelectBank = (name, routing) => {
+                document.getElementById('mm-routing-input').value = `${routing} — ${name}`;
+                document.getElementById('mm-bank-dropdown').classList.add('hidden');
+                window.__mmState.selectedBank = { name, routing };
+                document.getElementById('mm-bank-status-text').innerHTML = `<strong class="text-emerald-900">${name}</strong> • Routing <span class="font-mono font-bold">${routing}</span> verified`;
+            };
+            window.mmFilterBanks = (q) => {
+                const s = String(q || '').trim().toLowerCase();
+                const dd = document.getElementById('mm-bank-dropdown');
+                const matches = US_BANKS.filter(b => b.name.toLowerCase().includes(s) || b.routing.includes(s));
+                if (s && matches.length) {
+                    dd.innerHTML = matches.map(b => `<button type="button" onclick="window.mmSelectBank('${b.name.replace(/'/g,"\\'")}','${b.routing}')" class="w-full px-3.5 py-2.5 text-left text-xs hover:bg-[#F1ECFF] flex justify-between border-b border-slate-100 last:border-b-0"><span class="font-semibold">${b.name}</span><span class="font-mono text-[#6C3BFF] font-bold">${b.routing}</span></button>`).join('');
+                    dd.classList.remove('hidden');
+                } else dd.classList.add('hidden');
+            };
+            window.mmToggleAcctVisibility = () => {
+                const inp = document.getElementById('mm-acct-input');
+                const eye = document.getElementById('mm-acct-eye');
+                window.__mmState.acctVisible = !window.__mmState.acctVisible;
+                inp.type = window.__mmState.acctVisible ? 'text' : 'password';
+                if (eye) eye.textContent = window.__mmState.acctVisible ? 'Hide' : 'Show';
+            };
+            window.mmSetAcctType = (type) => {
+                window.__mmState.acctType = type === 'Savings' ? 'Savings' : 'Checking';
+                const isChk = window.__mmState.acctType === 'Checking';
+                document.getElementById('mm-type-checking').className = isChk ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2';
+                document.getElementById('mm-type-savings').className = !isChk ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2';
+                document.getElementById('mm-icon-checking').innerHTML = isChk ? '✓' : '<span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span>';
+                document.getElementById('mm-icon-savings').innerHTML = !isChk ? '✓' : '<span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span>';
+            };
+            window.mmSubmitTransfer = (e) => {
+                e.preventDefault();
+                const name = document.getElementById('mm-recipient-input').value.trim();
+                const digits = document.getElementById('mm-routing-input').value.replace(/\D/g, '');
+                const acct = document.getElementById('mm-acct-input').value.trim();
+                const amount = Number(document.getElementById('mm-amount-input').value);
+                if (!name || digits.length < 9 || acct.length < 4 || amount < 1) return showToast('Complete all fields ($1 min).');
+                if (amount > state.user.checkingBalance) return showToast('Insufficient Checking balance.');
+                startPinStep({ channel: 'MadMask ACH', recipient: `${name} (${window.__mmState.selectedBank.name} •••• ${acct.slice(-4)})`, amount, reason: `${window.__mmState.acctType} from saving Wallet` });
+            };
+            openModal('MadMask Wallet — Add Recipient and Transfer', `
+                <form onsubmit="window.mmSubmitTransfer(event)" class="space-y-3.5 text-xs">
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-[#F1ECFF] text-[#6C3BFF] font-bold flex items-center justify-center">&lt;</button>
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-[#6C3BFF] text-white font-extrabold flex items-center justify-center">M</div>
+                            <div class="leading-tight"><p class="font-extrabold text-slate-900 text-sm">MadMask</p><p class="text-[10px] font-semibold text-[#6C3BFF]">Wallet</p></div>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-[#F1ECFF] text-[#6C3BFF] font-bold flex items-center justify-center">...</span>
+                    </div>
+                    <div><h4 class="text-base font-extrabold text-slate-900">Add Recipient and Transfer</h4><p class="text-[11px] text-slate-500">Enter recipient bank details to send money securely.</p></div>
+                    <input id="mm-recipient-input" type="text" required placeholder="Recipient name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <div class="relative">
+                        <div class="flex items-center justify-between mb-1"><label class="font-semibold text-slate-700">Routing Number</label><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span></div>
+                        <input id="mm-routing-input" type="text" required oninput="window.mmFilterBanks(this.value)" placeholder="Search US bank or 9-digit routing (021000021)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        <div id="mm-bank-dropdown" class="hidden absolute z-20 inset-x-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg max-h-40 overflow-y-auto"></div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5 text-emerald-900">
+                        <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">✓</span>
+                        <span id="mm-bank-status-text">JPMorgan Chase • Routing <span class="font-mono font-bold">021000021</span> verified</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="font-semibold text-slate-700">Account Number</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="window.mmToggleAcctVisibility()" id="mm-acct-eye" class="text-[11px] font-bold text-[#6C3BFF]">Show</button>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span>
+                            </div>
+                        </div>
+                        <input id="mm-acct-input" type="password" required placeholder="Recipient account number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl border border-slate-200 bg-slate-50">
+                        <button id="mm-type-checking" type="button" onclick="window.mmSetAcctType('Checking')" class="py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2"><span id="mm-icon-checking">✓</span> Checking</button>
+                        <button id="mm-type-savings" type="button" onclick="window.mmSetAcctType('Savings')" class="py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2"><span id="mm-icon-savings" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span> Savings</button>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1"><label class="font-semibold text-slate-700">Amount (USD)</label><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span></div>
+                        <input id="mm-amount-input" type="number" min="1" step="0.01" required placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-lg font-extrabold text-slate-900">
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#6C3BFF] hover:bg-[#5829f5] text-white text-sm font-extrabold">Continue -&gt;</button>
+                </form>
+            `);
+        }
+
+        function openPayPalModal() {
+            openModal('PayPal — Send Money', `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="closeModal()" class="text-sm font-bold text-slate-700">&lt;-</button>
+                        <span class="text-xs font-extrabold text-slate-900">Send</span>
+                        <button id="pp-qr-btn" type="button" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-[11px] font-extrabold cursor-pointer">QR code</button>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">🌿</div>
+                        <div class="flex-1 min-w-0">
+                            <p id="pp-recipient-display" class="text-base font-extrabold text-slate-900 truncate">Recipient</p>
+                            <p class="text-xs text-slate-500">Enter PayPal email, $tag, or scan QR</p>
+                        </div>
+                    </div>
+                    <input id="pp-recipient-input" type="text" required oninput="document.getElementById('pp-recipient-display').textContent = this.value.trim() || 'Recipient'" placeholder="name@example.com or $tag" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <div class="flex items-center justify-between py-2">
+                        <div class="flex items-center font-extrabold text-4xl text-slate-950">
+                            <span>$</span><span class="pp-cursor"></span>
+                            <input id="pp-amount-input" type="number" min="1" step="0.01" placeholder="0" class="w-36 focus:outline-none bg-transparent">
+                        </div>
+                        <span class="px-3 py-1.5 rounded-full border border-slate-300 text-xs font-bold text-slate-800">USD v</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+                        <p class="font-extrabold text-slate-900 text-sm">Review</p>
+                        <div class="flex justify-between"><span class="text-slate-500">Bank Account</span><span class="font-semibold">Checking •••• 4821 &gt;</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">PayPal fee</span><span>$0.00</span></div>
+                        <div class="flex justify-between font-extrabold text-slate-900 pt-1 border-t border-slate-200"><span>Total</span><span id="pp-total-display">$0.00</span></div>
+                        <button id="pp-send-btn" type="button" class="w-full py-3.5 rounded-full bg-slate-950 text-white text-sm font-extrabold mt-2 cursor-pointer">Send</button>
+                    </div>
+                </div>
+            `);
+            const amtEl = document.getElementById('pp-amount-input');
+            const totalEl = document.getElementById('pp-total-display');
+            amtEl.addEventListener('input', () => { totalEl.textContent = formatUSD(Math.max(0, Number(amtEl.value) || 0)); });
+            document.getElementById('pp-qr-btn').addEventListener('click', () => openQrScannerModal('pp-recipient-input', 'PayPal'));
+            document.getElementById('pp-send-btn').addEventListener('click', () => {
+                const recipient = document.getElementById('pp-recipient-input').value.trim();
+                const amount = Number(amtEl.value);
+                if (!recipient || amount < 1) return showToast('Enter PayPal email/$tag and $1+.');
+                if (amount > state.user.checkingBalance) return showToast('Insufficient Checking balance.');
+                startPinStep({ channel: 'PayPal', recipient, amount, reason: 'PayPal Instant Transfer' });
+            });
+        }
+
+        function openCashAppModal() {
+            let amountStr = '0';
+            openModal('Cash App', `
+                <div class="rounded-3xl bg-cashapp text-navy-950 p-4 space-y-4">
+                    <div class="flex items-center justify-between text-xs font-extrabold">
+                        <button id="ca-qr-btn" type="button" class="underline cursor-pointer">QR code</button>
+                        <span>USD v</span>
+                        <span>History • Profile</span>
+                    </div>
+                    <div class="text-center py-2"><p id="ca-amount-display" class="text-5xl font-extrabold">$0</p><p class="text-[11px] font-semibold opacity-80">$1.00 minimum</p></div>
+                    <input id="ca-recipient-input" type="text" placeholder="Recipient $cashtag" class="w-full px-3.5 py-2 rounded-xl bg-white/90 text-slate-900 text-sm font-semibold">
+                    <div class="grid grid-cols-3 gap-2 text-center font-extrabold text-lg">
+                        ${['1','2','3','4','5','6','7','8','9','.','0','<'].map(k => `<button type="button" data-ca-key="${k}" class="py-2.5 rounded-xl bg-black/10 active:bg-black/20 cursor-pointer">${k}</button>`).join('')}
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="ca-request-btn" type="button" class="py-3 rounded-full bg-white/80 text-navy-950 text-sm font-extrabold cursor-pointer">Request</button>
+                        <button id="ca-pay-btn" type="button" class="py-3 rounded-full bg-navy-950 text-white text-sm font-extrabold cursor-pointer">Pay</button>
+                    </div>
+                </div>
+            `);
+            const disp = document.getElementById('ca-amount-display');
+            document.getElementById('ca-qr-btn').addEventListener('click', () => openQrScannerModal('ca-recipient-input', 'Cash App'));
+            document.querySelectorAll('[data-ca-key]').forEach(btn => btn.addEventListener('click', () => {
+                const k = btn.dataset.caKey;
+                if (k === '<') amountStr = amountStr.length > 1 ? amountStr.slice(0, -1) : '0';
+                else if (k === '.' && amountStr.includes('.')) return;
+                else amountStr = amountStr === '0' && k !== '.' ? k : amountStr + k;
+                disp.textContent = '$' + amountStr;
+            }));
+            document.getElementById('ca-request-btn').addEventListener('click', () => {
+                const tag = document.getElementById('ca-recipient-input').value.trim() || '$contact';
+                const amt = Number(amountStr);
+                if (amt < 1) return showToast('Request must be at least $1.00.');
+                closeModal(); showToast(`Requested ${formatUSD(amt)} from ${tag}.`);
+            });
+            document.getElementById('ca-pay-btn').addEventListener('click', () => {
+                const tag = document.getElementById('ca-recipient-input').value.trim();
+                const amt = Number(amountStr);
+                if (!tag || amt < 1) return showToast('Enter $cashtag and $1+.');
+                if (amt > state.user.checkingBalance) return showToast('Insufficient Checking balance.');
+                startPinStep({ channel: 'Cash App', recipient: tag, amount: amt, reason: 'Cash App Transfer' });
+            });
+        }
+
+        function openLoanModal() {
+            openModal('LOAN Wallet — Personal Loan Application', `
+                <form id="loan-apply-form" class="space-y-4 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-[#6C3BFF] text-white flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] opacity-80">Estimated Monthly Payment</p>
+                            <p id="loan-monthly-display" class="text-2xl font-extrabold">$53 /month</p>
+                            <p id="loan-basis-display" class="text-[10px] opacity-80">Based on $1,000 • 24 months • Sample APR 12%</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-white/15 font-bold">USD</span>
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-bold mb-1"><span>Loan Amount</span><span id="loan-amount-label" class="text-[#6C3BFF]">$1,000</span></div>
+                        <input id="loan-amount-range" type="range" min="500" max="10000" step="100" value="1000" class="w-full accent-[#6C3BFF]">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="font-semibold text-slate-600 block mb-1">Loan Purpose</label>
+                            <select id="loan-purpose" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                <option>Personal</option>
+                                <option>Debt Consolidation</option>
+                                <option>Home Improvement</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="font-semibold text-slate-600 block mb-1">Term</label>
+                            <select id="loan-term" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                <option value="12">12 months</option>
+                                <option value="24" selected>24 months</option>
+                                <option value="36">36 months</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-[#6C3BFF] text-white text-sm font-extrabold">Check Eligibility</button>
+                </form>
+            `);
+            const range = document.getElementById('loan-amount-range');
+            const termEl = document.getElementById('loan-term');
+            const recalc = () => {
+                const amt = Number(range.value) || 1000;
+                const months = Number(termEl.value) || 24;
+                const r = 0.12 / 12;
+                const monthly = Math.round((amt * r) / (1 - Math.pow(1 + r, -months)));
+                document.getElementById('loan-amount-label').textContent = '$' + amt.toLocaleString('en-US');
+                document.getElementById('loan-monthly-display').textContent = '$' + monthly.toLocaleString('en-US') + ' /month';
+                document.getElementById('loan-basis-display').textContent = `Based on $${amt.toLocaleString('en-US')} • ${months} months • Sample APR 12%`;
+            };
+            range.addEventListener('input', recalc);
+            termEl.addEventListener('change', recalc);
+            document.getElementById('loan-apply-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const amt = Number(range.value) || 1000;
+                const months = Number(termEl.value) || 24;
+                const purpose = document.getElementById('loan-purpose').value;
+                const loanId = 'LN-' + String(Math.floor(100000 + Math.random() * 900000));
+                state.loans.unshift({ id: loanId, amount: amt, term: months, purpose, status: 'Pending Bank Approval' });
+                state.user.transactions.unshift({
+                    title: `Personal Loan (${purpose}) — ${loanId}`,
+                    meta: `Status: Pending Bank Approval • ${months} mo`,
+                    amount: 0,
+                    type: 'pending'
+                });
+                renderTransactions(); saveCurrentAccountToRegistry();
+                openModal('Loan Pending Bank Approval', `
+                    <div class="space-y-3 text-xs text-slate-600">
+                        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 space-y-1">
+                            <p class="font-extrabold text-sm">Status: Pending Bank Approval</p>
+                            <p>Reference: <span class="font-mono font-bold">${loanId}</span></p>
+                            <p>Amount: <strong>${formatUSD(amt)}</strong> • Term: <strong>${months} months</strong> • Purpose: <strong>${purpose}</strong></p>
+                        </div>
+                        <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Done</button>
+                    </div>
+                `);
+            });
+        }
+
+        function openSettingsModal() {
+            const s = state.user.settings || DEFAULT_SETTINGS;
+            openModal('Bank Settings (8 Sections)', `
+                <div class="space-y-2 text-xs">
+                    <button type="button" data-setting="profile" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>1. Profile</strong> — ${state.user.name} • SSN •••• ${s.ssnLast4}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="security" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>2. Security</strong> — PIN ${state.user.transactionPin} • 2FA ${s.twoFactor ? 'On' : 'Off'}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="limits" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>3. Limits</strong> — ATM $${s.atmLimit} • Debit $${s.debitLimit}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="wallets" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>4. Linked Wallets</strong> — ${s.linkedCashApp} • ${s.linkedChase}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="alerts" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>5. Alerts</strong> — Threshold $${s.lowBalanceThreshold}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="tax" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>6. Tax Docs</strong> — 1099-INT / 1099-DIV</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="routing" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>7. Routing</strong> — ABA 021000021</span>
+                        <span class="text-emerald-700 font-bold">Copy</span>
+                    </button>
+                    <button id="settings-signout-btn" type="button" class="w-full py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold">8. Sign Out</button>
+                </div>
+            `);
+            document.getElementById('settings-signout-btn').addEventListener('click', () => { closeModal(); document.getElementById('header-signout-btn').click(); });
+
+            const modalBody = document.getElementById('modal-body');
+            if (modalBody && modalBody.dataset.settingsBound !== '1') {
+                modalBody.dataset.settingsBound = '1';
+                modalBody.addEventListener('click', (ev) => {
+                    const row = ev.target.closest('[data-setting]');
+                    if (!row) return;
+                    const section = row.getAttribute('data-setting');
+                    const cur = state.user.settings || DEFAULT_SETTINGS;
+                    if (section === 'routing') {
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            navigator.clipboard.writeText('021000021').catch(() => {});
+                        }
+                        showToast('Copied routing number: 021000021');
+                        return;
+                    }
+                    const details = {
+                        profile: `Name: ${state.user.name}<br>Email: ${state.user.email}<br>Phone: ${state.user.phone}<br>SSN Last 4: •••• ${cur.ssnLast4}<br>Address: ${cur.address}`,
+                        security: `Transaction PIN: ${state.user.transactionPin}<br>2FA: ${cur.twoFactor ? 'Enabled' : 'Disabled'}<br>Face ID Passkey: ${cur.faceId ? 'Enabled' : 'Disabled'}`,
+                        limits: `ATM Daily Limit: $${cur.atmLimit}<br>Debit Daily Limit: $${cur.debitLimit}<br>Wallet Limit: $${cur.walletLimit}`,
+                        wallets: `Cash App: ${cur.linkedCashApp}<br>PayPal: ${cur.linkedPaypal}<br>Linked Bank: ${cur.linkedChase}`,
+                        alerts: `Low Balance Threshold: $${cur.lowBalanceThreshold}<br>Push: ${cur.pushAlerts ? 'On' : 'Off'} • Email: ${cur.emailAlerts ? 'On' : 'Off'}`,
+                        tax: `Available Forms: 1099-INT, 1099-DIV<br>Status: Ready for download in statements`
+                    };
+                    openModal('Setting Details', `
+                        <div class="space-y-3 text-xs text-slate-700">
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 leading-relaxed">${details[section] || 'Setting active.'}</div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" id="back-to-settings-btn" class="py-2.5 rounded-xl border border-slate-300 font-bold">Back to Settings</button>
+                                <button type="button" onclick="closeModal()" class="py-2.5 rounded-xl bg-navy-950 text-white font-bold">Done</button>
+                            </div>
+                        </div>
+                    `);
+                    document.getElementById('back-to-settings-btn').addEventListener('click', openSettingsModal);
+                });
+            }
+        }
+
+        const idFileInput = document.getElementById('signup-id-file');
+        if (idFileInput) {
+            idFileInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    state.pendingIdDataUrl = String(reader.result || '');
+                    document.getElementById('signup-id-label').textContent = file.name;
+                    const prev = document.getElementById('signup-id-preview');
+                    prev.src = state.pendingIdDataUrl;
+                    prev.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        const avatarInput = document.getElementById('dashboard-avatar-input');
+        if (avatarInput) {
+            avatarInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    state.user.avatarUrl = String(reader.result || '');
+                    renderAvatar();
+                    saveCurrentAccountToRegistry();
+                    showToast('Profile picture updated.');
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            if (btn.id === 'tawk-middle-btn') return openTawkChat();
+            if (btn.id === 'resend-otp-btn' && state.pendingSignup) { state.pendingOtp = String(Math.floor(100000 + Math.random() * 900000)); document.getElementById('signup-demo-otp').textContent = state.pendingOtp; return showToast('New OTP generated.'); }
+            if (btn.id === 'header-signout-btn' || btn.id === 'profile-signout-btn') { saveCurrentAccountToRegistry(); document.getElementById('banking-app').classList.add('hidden'); document.getElementById('public-homepage').classList.remove('hidden'); window.scrollTo(0, 0); return; }
+            if (btn.id === 'toggle-balance-btn') { state.balanceHidden = !state.balanceHidden; return updateBalancesUI(); }
+            if (btn.id === 'copy-id-btn') return showToast('Copied ' + state.user.id);
+            if (btn.id === 'see-all-activity-btn') return switchTab('activity');
+            if (btn.dataset.nav) return switchTab(btn.dataset.nav);
+            if (btn.id === 'modal-close-btn') return closeModal();
+            if (btn.id === 'tile-transfer-btn') return openTransferModal();
+            if (btn.id === 'tile-paypal-btn') return openPayPalModal();
+            if (btn.id === 'tile-cashapp-btn') return openCashAppModal();
+            if (btn.id === 'tile-loan-btn' || btn.id === 'cards-loan-btn') return openLoanModal();
+            if (btn.id === 'header-settings-btn' || btn.id === 'cards-settings-btn' || btn.id === 'profile-settings-btn') return openSettingsModal();
+        });
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = (document.getElementById('login-identifier').value || '').trim().toLowerCase();
+            const pass = (document.getElementById('login-passcode').value || '').trim();
+            const err = document.getElementById('login-error');
+            const match = state.accountsRegistry.find(a =>
+                (a.id && a.id.toLowerCase() === id) ||
+                (a.email && a.email.toLowerCase() === id) ||
+                (a.phone && a.phone.toLowerCase() === id)
+            );
+            if (match && match.passcode === pass) { err.classList.add('hidden'); return enterDashboardSession(match, 'Welcome, ' + match.name); }
+            if ((id === 'nikki.j.@gmail.com' || id === 'apx-482190') && pass === 'Michael22') {
+                err.classList.add('hidden');
+                return enterDashboardSession(JSON.parse(JSON.stringify(state.user)), 'Welcome, Nikki J. (Admin)');
+            }
+            err.textContent = 'Invalid credentials. Use Nikki.j.@gmail.com / Michael22 or your created account.';
+            err.classList.remove('hidden');
+        });
+
+        document.getElementById('signup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+            settings.dob = document.getElementById('signup-dob').value || settings.dob;
+            settings.address = document.getElementById('signup-address').value.trim() || settings.address;
+            state.pendingSignup = {
+                name: document.getElementById('signup-name').value.trim(),
+                phone: document.getElementById('signup-phone').value.trim(),
+                email: document.getElementById('signup-email').value.trim(),
+                pass: document.getElementById('signup-passcode').value,
+                settings
+            };
+            state.pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
+            document.getElementById('signup-demo-otp').textContent = state.pendingOtp;
+            document.getElementById('signup-otp-form').classList.remove('hidden');
+            showToast('6-digit OTP code generated.');
+        });
+
+        document.getElementById('signup-otp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (document.getElementById('signup-otp-input').value.trim() !== state.pendingOtp) return showToast('Invalid 6-digit code.');
+            const acc = {
+                id: 'APX-' + String(Math.floor(100000 + Math.random() * 900000)),
+                name: state.pendingSignup.name,
+                email: state.pendingSignup.email,
+                phone: state.pendingSignup.phone,
+                passcode: state.pendingSignup.pass,
+                transactionPin: '1234',
+                avatarUrl: '',
+                idCardUrl: state.pendingIdDataUrl,
+                checkingBalance: 24850.42,
+                savingsBalance: 68420.15,
+                settings: state.pendingSignup.settings,
+                transactions: JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS))
+            };
+            state.accountsRegistry.push(acc);
+            storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
+            enterDashboardSession(acc, 'Welcome, ' + acc.name);
+        });
+
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        if (modalBackdrop) modalBackdrop.addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') closeModal(); });
+        window.addEventListener('resize', positionTawkMiddle);
+        loadAccountsRegistry();
+    });
+    </script>
+
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    Tawk_API.onLoad = function() {
+        if (typeof window.positionTawkMiddle === 'function') {
+            window.positionTawkMiddle();
+            setTimeout(window.positionTawkMiddle, 500);
+            setTimeout(window.positionTawkMiddle, 1500);
+        }
+    };
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6b296c202c654a43c4153cfa/1kacssoh8';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
 </body>
 </html>
