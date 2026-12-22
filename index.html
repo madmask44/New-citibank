@@ -3,17 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apex National Bank — Digital Banking</title>
+    <title>North Star Bank — Digital Banking</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
     <script>
         if (window.tailwind) {
             tailwind.config = {
                 theme: {
                     extend: {
-                        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+                        fontFamily: {
+                            sans: ['Inter', 'system-ui', 'sans-serif'],
+                            serif: ['Playfair Display', 'Georgia', 'serif']
+                        },
                         colors: {
                             navy: { 950: '#050d1c', 900: '#0b1933', 800: '#13284f' },
                             emerald: { 500: '#10b981', 600: '#059669' },
@@ -33,6 +36,14 @@
                 radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.22), transparent 48%),
                 radial-gradient(circle at 12% 90%, rgba(245, 158, 11, 0.14), transparent 52%),
                 linear-gradient(155deg, #050d1c 0%, #0b1933 62%, #050d1c 100%);
+        }
+        .northstar-lobby {
+            background:
+                linear-gradient(90deg, rgba(245, 158, 11, 0.45) 0 4px, transparent 4px calc(100% - 4px), rgba(37, 99, 235, 0.45) calc(100% - 4px) 100%),
+                radial-gradient(circle at 18% 15%, rgba(251, 146, 60, 0.55), transparent 46%),
+                radial-gradient(circle at 82% 28%, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.98) 65%),
+                repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 14px),
+                linear-gradient(180deg, #451a03 0%, #0f172a 68%, #7c2d12 100%);
         }
         .nav-btn.active { background-color: #0b1933; color: #ffffff; border-color: #10b981; box-shadow: 0 4px 12px rgba(5, 13, 28, 0.18); }
         .tawk-slot-btn {
@@ -62,23 +73,23 @@
 </head>
 <body class="bg-slate-950 text-slate-900 min-h-screen">
 
-    <!-- AUTH GATE -->
-    <section id="auth-homepage" class="min-h-screen flex items-center justify-center p-4 bg-slate-950">
-        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-800/40 overflow-hidden">
+    <!-- AUTH GATE + NORTH STAR BANK LOBBY -->
+    <section id="auth-homepage" class="min-h-screen py-6 px-4 bg-slate-950 space-y-6">
+        <div class="w-full max-w-md mx-auto bg-white rounded-3xl shadow-2xl border border-slate-800/40 overflow-hidden">
             <div class="hero-surface text-white p-6">
                 <div class="flex items-center justify-between mb-5">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center font-extrabold text-sm text-emerald-300">APX</div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/50 flex items-center justify-center font-serif font-black text-lg text-amber-300">N</div>
                         <div>
-                            <h1 class="text-base font-bold tracking-tight">Apex National Bank</h1>
+                            <h1 class="text-base font-bold tracking-tight">North Star Bank</h1>
                             <p class="text-[11px] text-slate-300">Member FDIC • Private Banking</p>
                         </div>
                     </div>
                     <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">Secure</span>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5 bg-white/10 p-1 rounded-2xl">
-                    <button id="auth-tab-login" type="button" class="py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition">Log In</button>
-                    <button id="auth-tab-signup" type="button" class="py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition">Sign Up</button>
+                    <button id="auth-tab-login" type="button" class="py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition cursor-pointer">Log In</button>
+                    <button id="auth-tab-signup" type="button" class="py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer">Sign Up</button>
                 </div>
             </div>
 
@@ -90,15 +101,15 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">User ID (APX-XXXXXX), Email, or Phone</label>
-                    <input id="login-identifier" type="text" placeholder="APX-482190 or you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <input id="login-identifier" type="text" placeholder="Nikki.j.@gmail.com or APX-482190" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">Passcode</label>
                     <input id="login-passcode" type="password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
-                <button id="login-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-navy-950 hover:bg-navy-900 text-white text-sm font-bold transition shadow-sm">Sign In to Dashboard</button>
+                <button id="login-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-navy-950 hover:bg-navy-900 text-white text-sm font-bold transition shadow-sm cursor-pointer">Sign In to Dashboard</button>
                 <div class="pt-1">
-                    <button id="switch-to-signup-btn" type="button" class="w-full py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 transition">Create Account</button>
+                    <button id="switch-to-signup-btn" type="button" class="w-full py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 transition cursor-pointer">Create Account</button>
                 </div>
             </form>
 
@@ -110,21 +121,43 @@
                         <input id="signup-name" type="text" required placeholder="Jordan Taylor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Verification Channel</label>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button id="signup-channel-email" type="button" class="py-2 rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-800 text-xs font-bold">Email</button>
-                            <button id="signup-channel-phone" type="button" class="py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold">Phone</button>
-                        </div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Phone Number</label>
+                        <input id="signup-phone" type="tel" required placeholder="+1 (555) 234-5678" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
                     <div>
-                        <label id="signup-contact-label" class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
-                        <input id="signup-contact" type="email" required placeholder="jordan@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
+                        <input id="signup-email" type="email" required placeholder="jordan@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Date of Birth</label>
+                            <input id="signup-dob" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Residential Address</label>
+                            <input id="signup-address" type="text" required placeholder="Street, City" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                    </div>
+
+                    <!-- ID Card Verification Box with + -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ID Card Verification (Required Before Entry)</label>
+                        <label for="signup-id-file" class="flex items-center gap-3 p-3 rounded-2xl border-2 border-dashed border-amber-400/70 bg-amber-50/50 hover:bg-amber-50 cursor-pointer transition">
+                            <span class="w-10 h-10 rounded-xl border-2 border-navy-950 bg-white text-navy-950 font-extrabold text-xl flex items-center justify-center shrink-0">+</span>
+                            <div class="min-w-0 flex-1">
+                                <p id="signup-id-label" class="text-xs font-bold text-slate-900 truncate">Put your ID card here to verify</p>
+                                <p class="text-[10px] text-slate-500">Government ID, Passport, or Driver's License</p>
+                            </div>
+                            <img id="signup-id-preview" alt="ID preview" class="hidden w-12 h-9 rounded-lg object-cover border border-slate-300 shrink-0">
+                        </label>
+                        <input id="signup-id-file" type="file" accept="image/*" required class="hidden">
+                    </div>
+
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Create Passcode (min. 6 chars)</label>
                         <input id="signup-passcode" type="password" minlength="6" required placeholder="Create passcode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
-                    <button id="signup-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">Send 6-Digit Verification Code</button>
+                    <button id="signup-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition cursor-pointer">Verify ID & Send 6-Digit Code</button>
                 </form>
 
                 <form id="signup-otp-form" class="hidden pt-3 border-t border-slate-200 space-y-3">
@@ -134,10 +167,81 @@
                     </div>
                     <div class="flex gap-2">
                         <input id="signup-otp-input" type="text" maxlength="6" pattern="\d{6}" required placeholder="Enter 6-digit code" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono tracking-widest">
-                        <button id="resend-otp-btn" type="button" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">Resend</button>
+                        <button id="resend-otp-btn" type="button" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer">Resend</button>
                     </div>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-navy-950 hover:bg-navy-900 text-white text-sm font-bold transition">Verify & Create APX Account</button>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-navy-950 hover:bg-navy-900 text-white text-sm font-bold transition cursor-pointer">Verify & Enter Bank</button>
                 </form>
+            </div>
+        </div>
+
+        <!-- NORTH STAR BANK LOBBY & EDITORIAL SECTIONS (AFTER LOGIN / SIGNUP) -->
+        <div class="w-full max-w-md mx-auto rounded-3xl overflow-hidden border border-amber-400/30 shadow-2xl bg-white">
+            <!-- Marble Lobby Sign -->
+            <div class="northstar-lobby text-white px-6 py-9 text-center relative">
+                <div class="inline-flex flex-col items-center">
+                    <div class="relative flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600 text-slate-950 shadow-[0_0_32px_rgba(251,146,60,0.65)] mb-2">
+                        <span class="font-serif font-black text-5xl leading-none">N</span>
+                        <span class="absolute -top-1.5 -right-1.5 text-amber-200 text-xl drop-shadow">✦</span>
+                    </div>
+                    <div class="w-16 h-0.5 rounded-full bg-gradient-to-r from-transparent via-amber-300 to-transparent mb-3"></div>
+                    <h2 class="font-serif text-2xl font-black tracking-wider text-slate-950 [text-shadow:0_0_12px_rgba(251,191,36,0.9),0_0_2px_rgba(251,146,60,0.9)]">NORTH STAR</h2>
+                    <div class="flex items-center gap-2.5 mt-1">
+                        <span class="w-8 h-px bg-amber-300/80"></span>
+                        <span class="text-xs font-bold tracking-[0.35em] text-amber-300">BANK</span>
+                        <span class="w-8 h-px bg-amber-300/80"></span>
+                    </div>
+                    <p class="text-[10px] tracking-[0.22em] text-slate-200/90 mt-2 uppercase">TRUST • GROWTH • TOGETHER</p>
+                </div>
+            </div>
+
+            <!-- 1. Main Hero Section -->
+            <div class="p-6 space-y-5 text-slate-900">
+                <section class="space-y-2">
+                    <h3 class="text-xl font-extrabold tracking-tight text-navy-950">Banking smarter is easier than ever</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Open a checking account to unlock member benefits, manage cards, and track every dollar in one app. Apply in minutes with just $25.</p>
+                </section>
+
+                <!-- 2. Features Section -->
+                <section class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <h4 class="text-sm font-extrabold text-navy-950">Set goals, stay on track, achieve more all in one place</h4>
+                    <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+                        <li>Monitoring bills and recurring subscriptions</li>
+                        <li>Automated savings tools and goal buckets</li>
+                        <li>Managing rewards and cash-back offers</li>
+                        <li>Sending and transferring money seamlessly</li>
+                    </ul>
+                </section>
+
+                <!-- 3. Borrowing / Help Section -->
+                <section class="p-4 rounded-2xl bg-navy-950 text-white space-y-1.5">
+                    <h4 class="text-sm font-extrabold text-amber-300">Connect with us</h4>
+                    <p class="text-xs text-slate-200 leading-relaxed">Feel confident when you borrow money. Our experts are here to guide you.</p>
+                </section>
+
+                <!-- 4. News / Articles Section -->
+                <section class="space-y-2.5">
+                    <h4 class="text-sm font-extrabold text-navy-950">Happening now</h4>
+                    <div class="grid grid-cols-1 gap-2.5 text-xs">
+                        <article class="p-3.5 rounded-2xl border border-slate-200 bg-white">
+                            <p class="font-bold text-navy-950">Year-end planning</p>
+                            <p class="text-slate-500 mt-0.5">Review tax-advantaged savings, budgets, and recurring transfers before January.</p>
+                        </article>
+                        <article class="p-3.5 rounded-2xl border border-slate-200 bg-white">
+                            <p class="font-bold text-navy-950">Make the switch</p>
+                            <p class="text-slate-500 mt-0.5">Move direct deposits and linked wallets over with guided checklists.</p>
+                        </article>
+                        <article class="p-3.5 rounded-2xl border border-slate-200 bg-white">
+                            <p class="font-bold text-navy-950">Protect your money / know the signs of holiday scams</p>
+                            <p class="text-slate-500 mt-0.5">Spot spoofed links, verify PIN prompts, and enable real-time alerts.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 5. Footer Disclosures -->
+                <footer class="pt-4 border-t border-slate-200 text-[10px] text-slate-500 leading-relaxed space-y-2">
+                    <p>Investment and insurance products are <strong>not FDIC insured</strong>, are not deposits or other obligations of North Star Bank, and are not guaranteed by the bank; they are subject to investment risks, including possible loss of principal invested.</p>
+                    <p>Deposit products are <strong>Member FDIC</strong>. Equal Housing Lender. For assistance, contact Member Care at <strong>1-800-555-0194</strong>.</p>
+                </footer>
             </div>
         </div>
     </section>
@@ -147,24 +251,39 @@
         <div class="max-w-md mx-auto px-4 pt-4 space-y-4">
             <header class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-navy-950 text-emerald-400 flex items-center justify-center font-extrabold text-xs shrink-0">APX</div>
+                    <div class="w-9 h-9 rounded-xl bg-navy-950 text-emerald-400 flex items-center justify-center font-extrabold text-xs shrink-0">NSB</div>
                     <div class="min-w-0">
                         <p id="header-user-name" class="text-sm font-bold text-slate-900 truncate">Member</p>
                         <p id="header-user-id" class="text-[11px] font-mono text-slate-500">APX-000000</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <button id="header-settings-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800 hover:bg-slate-50">Settings</button>
-                    <button id="header-signout-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-100">Sign Out</button>
+                    <button id="header-settings-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer">Settings</button>
+                    <button id="header-signout-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer">Sign Out</button>
                 </div>
             </header>
 
             <main id="tab-home" class="tab-panel space-y-4">
+                <!-- Profile Photo & Welcome Banner above Balance -->
+                <section class="bg-white rounded-2xl p-3.5 border border-slate-200 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <label for="dashboard-avatar-input" class="relative w-12 h-12 rounded-full bg-navy-950 text-emerald-300 border-2 border-emerald-500 flex items-center justify-center font-extrabold text-sm overflow-hidden cursor-pointer shrink-0" title="Change profile picture">
+                            <img id="dashboard-avatar-img" alt="Profile" class="hidden w-full h-full object-cover">
+                            <span id="dashboard-avatar-initials">NJ</span>
+                        </label>
+                        <input id="dashboard-avatar-input" type="file" accept="image/*" class="hidden">
+                        <div class="min-w-0">
+                            <p id="welcome-user-banner" class="text-sm font-extrabold text-slate-900 truncate">Welcome, Nikki J. (Admin)</p>
+                            <p class="text-[11px] text-slate-500">Tap photo to update your profile picture</p>
+                        </div>
+                    </div>
+                </section>
+
                 <section class="hero-surface text-white rounded-3xl p-5 shadow-lg space-y-5">
                     <div>
                         <div class="flex items-center justify-between">
                             <span class="text-xs text-slate-300 font-medium">Total Available Balance (USD)</span>
-                            <button id="toggle-balance-btn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 font-medium">
+                            <button id="toggle-balance-btn" type="button" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 font-medium cursor-pointer">
                                 <span id="balance-eye-label">Hide</span>
                             </button>
                         </div>
@@ -179,14 +298,14 @@
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
-                        <button id="tile-transfer-btn" type="button" class="aspect-square bg-white text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:scale-[0.99] transition">
+                        <button id="tile-transfer-btn" type="button" class="aspect-square bg-white text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:scale-[0.99] transition cursor-pointer">
                             <svg class="w-8 h-8 text-navy-900" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
                             </svg>
                             <span class="text-sm font-bold">Transfer</span>
                         </button>
 
-                        <button id="tile-paypal-btn" type="button" class="aspect-square bg-white text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:scale-[0.99] transition">
+                        <button id="tile-paypal-btn" type="button" class="aspect-square bg-white text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:scale-[0.99] transition cursor-pointer">
                             <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none">
                                 <path d="M7.5 20.5H4.8a.7.7 0 0 1-.69-.82l2.3-14A1 1 0 0 1 7.4 4.8h6.3c2.9 0 4.8 1.5 4.3 4.3-.5 3-2.6 4.7-5.6 4.7H9.9l-.9 5.9a.9.9 0 0 1-.9.8h-.6Z" fill="#003087"/>
                                 <path d="M10.4 21.5H8l2.2-13.5A1 1 0 0 1 11.2 7.2h5.9c2.6 0 4.3 1.3 3.9 3.9-.4 2.7-2.3 4.2-5 4.2h-2.3l-.8 5.4a.8.8 0 0 1-.8.8h-1.7Z" fill="#0079C1"/>
@@ -194,12 +313,12 @@
                             <span class="text-sm font-bold text-[#003087]">PayPal</span>
                         </button>
 
-                        <button id="tile-cashapp-btn" type="button" class="aspect-square bg-cashapp text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:brightness-95 transition">
+                        <button id="tile-cashapp-btn" type="button" class="aspect-square bg-cashapp text-navy-950 rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:brightness-95 transition cursor-pointer">
                             <div class="w-9 h-9 rounded-xl bg-navy-950 text-cashapp flex items-center justify-center font-extrabold text-xl leading-none">$</div>
                             <span class="text-sm font-extrabold">Cash App</span>
                         </button>
 
-                        <button id="tile-loan-btn" type="button" class="aspect-square bg-navy-800 border border-amber-400/25 text-white rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:bg-navy-900 transition">
+                        <button id="tile-loan-btn" type="button" class="aspect-square bg-navy-800 border border-amber-400/25 text-white rounded-2xl p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:bg-navy-900 transition cursor-pointer">
                             <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V6m0 12v-2m9-4a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
@@ -213,13 +332,13 @@
                         <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Your Apex ID</p>
                         <p id="home-user-id" class="text-sm font-mono font-bold text-slate-900">APX-000000</p>
                     </div>
-                    <button id="copy-id-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Copy ID</button>
+                    <button id="copy-id-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">Copy ID</button>
                 </section>
 
                 <section class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-bold text-slate-900">Recent Activity</h3>
-                        <button id="see-all-activity-btn" type="button" class="text-xs font-semibold text-emerald-700">See all</button>
+                        <button id="see-all-activity-btn" type="button" class="text-xs font-semibold text-emerald-700 cursor-pointer">See all</button>
                     </div>
                     <div id="home-transactions-list" class="divide-y divide-slate-100"></div>
                 </section>
@@ -228,7 +347,7 @@
             <section id="tab-cards" class="tab-panel hidden space-y-4">
                 <div class="hero-surface text-white rounded-3xl p-5 space-y-6 shadow-md">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Apex Platinum Debit</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">North Star Platinum Debit</span>
                         <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Active</span>
                     </div>
                     <p class="font-mono text-lg tracking-widest">•••• •••• •••• 4821</p>
@@ -241,8 +360,8 @@
                     <p class="font-bold text-slate-900 text-sm">Card & PIN Controls</p>
                     <p>• Outbound transfers require your 4-digit Transaction PIN and a MuI Key issued by Customer Care.</p>
                     <div class="grid grid-cols-2 gap-2">
-                        <button id="cards-loan-btn" type="button" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">Instant Loan</button>
-                        <button id="cards-settings-btn" type="button" class="py-2.5 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-900">Bank Settings</button>
+                        <button id="cards-loan-btn" type="button" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer">Instant Loan</button>
+                        <button id="cards-settings-btn" type="button" class="py-2.5 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-900 cursor-pointer">Bank Settings</button>
                     </div>
                 </div>
             </section>
@@ -263,8 +382,8 @@
                         <p><strong>Transaction PIN:</strong> <span id="profile-pin" class="font-mono">1234</span></p>
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-1">
-                        <button id="profile-settings-btn" type="button" class="py-2.5 rounded-xl bg-navy-950 text-white text-xs font-bold">Settings</button>
-                        <button id="profile-signout-btn" type="button" class="py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">Sign Out</button>
+                        <button id="profile-settings-btn" type="button" class="py-2.5 rounded-xl bg-navy-950 text-white text-xs font-bold cursor-pointer">Settings</button>
+                        <button id="profile-signout-btn" type="button" class="py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold cursor-pointer">Sign Out</button>
                     </div>
                 </div>
             </section>
@@ -272,17 +391,17 @@
 
         <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-40">
             <div class="max-w-md mx-auto grid grid-cols-5 gap-1 p-2 items-center">
-                <button type="button" data-nav="home" class="nav-btn active py-2 rounded-xl border border-slate-200 text-[11px] font-bold">Home</button>
-                <button type="button" data-nav="cards" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Cards</button>
+                <button type="button" data-nav="home" class="nav-btn active py-2 rounded-xl border border-slate-200 text-[11px] font-bold cursor-pointer">Home</button>
+                <button type="button" data-nav="cards" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700 cursor-pointer">Cards</button>
                 <div id="tawk-nav-slot" class="flex items-center justify-center">
-                    <button id="tawk-middle-btn" type="button" aria-label="Live Chat Support" class="tawk-slot-btn">
+                    <button id="tawk-middle-btn" type="button" aria-label="Live Chat Support" class="tawk-slot-btn cursor-pointer">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M12 3C6.48 3 2 6.92 2 11.75c0 2.74 1.44 5.18 3.69 6.78L4.5 22l3.87-1.94c1.14.32 2.36.49 3.63.49 5.52 0 10-3.92 10-8.8S17.52 3 12 3z"/>
                         </svg>
                     </button>
                 </div>
-                <button type="button" data-nav="activity" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Activity</button>
-                <button type="button" data-nav="profile" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700">Profile</button>
+                <button type="button" data-nav="activity" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700 cursor-pointer">Activity</button>
+                <button type="button" data-nav="profile" class="nav-btn py-2 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-700 cursor-pointer">Profile</button>
             </div>
         </nav>
     </div>
@@ -291,8 +410,8 @@
     <div id="modal-backdrop" class="hidden fixed inset-0 bg-slate-950/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-                <h3 id="modal-title" class="text-sm font-extrabold text-slate-900">Apex Modal</h3>
-                <button id="modal-close-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center">✕</button>
+                <h3 id="modal-title" class="text-sm font-extrabold text-slate-900">North Star Modal</h3>
+                <button id="modal-close-btn" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center cursor-pointer">✕</button>
             </div>
             <div id="modal-body" class="p-5 overflow-y-auto"></div>
         </div>
@@ -340,7 +459,6 @@
             { title: 'Cash App to $lucas_rivera', meta: 'Cash App • Instant • Mar 25, 2026', amount: -130.00, type: 'expense' },
             { title: 'Transfer to Grace Mensah', meta: 'Apex P2P • Verified • Mar 11, 2026', amount: -285.00, type: 'expense' },
             { title: 'Transfer to Caleb Wright', meta: 'MadMask ACH • Capital One • Feb 26, 2026', amount: -710.00, type: 'expense' },
-            // 15 additional transactions (2025–2026)
             { title: 'Direct Deposit — Bonus Payout', meta: 'Checking •••• 4821 • Feb 10, 2026', amount: 3450.00, type: 'income' },
             { title: 'Apple Store Fifth Ave', meta: 'Debit Card •••• 4821 • Jan 28, 2026', amount: -1199.00, type: 'expense' },
             { title: 'Delta Air Lines — Roundtrip', meta: 'Debit Card •••• 4821 • Jan 12, 2026', amount: -642.80, type: 'expense' },
@@ -359,12 +477,13 @@
         ];
 
         const state = {
-            signupChannel: 'email', pendingSignup: null, pendingOtp: null,
+            pendingSignup: null, pendingOtp: null, pendingIdDataUrl: '',
             balanceHidden: false, activeMuiKey: '', pendingTx: null, pinDigits: [],
-            accountsRegistry: [], loans: [],
+            accountsRegistry: [], loans: [], qrStream: null, qrTimer: null,
             user: {
                 id: 'APX-482190', name: 'Nikki J. (Admin)', email: 'Nikki.j.@gmail.com',
                 phone: '+1 (555) 019-4821', passcode: 'Michael22', transactionPin: '1234',
+                avatarUrl: '', idCardUrl: '',
                 checkingBalance: 24850.42, savingsBalance: 68420.15,
                 settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
                 transactions: JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS))
@@ -392,10 +511,33 @@
             else { el.textContent = msg; el.classList.remove('hidden'); }
         }
 
-        window.addEventListener('error', (e) => {
-            if (e && e.message && e.message.toLowerCase().includes('script error')) return;
-            setLoginError('Runtime error: ' + (e.message || 'Check console'));
-        });
+        function getInitials(name) {
+            const parts = String(name || 'NJ').trim().split(/\s+/);
+            return ((parts[0] || '')[0] || 'N') + ((parts[1] || '')[0] || 'J');
+        }
+
+        function renderAvatar() {
+            const img = document.getElementById('dashboard-avatar-img');
+            const initials = document.getElementById('dashboard-avatar-initials');
+            if (!img || !initials) return;
+            if (state.user.avatarUrl) {
+                img.src = state.user.avatarUrl;
+                img.classList.remove('hidden');
+                initials.classList.add('hidden');
+            } else {
+                img.classList.add('hidden');
+                initials.textContent = getInitials(state.user.name).toUpperCase();
+                initials.classList.remove('hidden');
+            }
+        }
+
+        function stopQrScanner() {
+            if (state.qrTimer) { clearInterval(state.qrTimer); state.qrTimer = null; }
+            if (state.qrStream) {
+                state.qrStream.getTracks().forEach(t => t.stop());
+                state.qrStream = null;
+            }
+        }
 
         function positionTawkMiddle() {
             const slot = document.getElementById('tawk-nav-slot');
@@ -425,15 +567,10 @@
 
         function openTawkChat() {
             const api = window.Tawk_API;
-            if (api && typeof api.maximize === 'function') {
-                api.maximize();
-            } else if (api && typeof api.toggle === 'function') {
-                api.toggle();
-            } else if (api && typeof api.popup === 'function') {
-                api.popup();
-            } else {
-                showToast('Tawk.to live chat is still loading—please wait a moment.');
-            }
+            if (api && typeof api.maximize === 'function') api.maximize();
+            else if (api && typeof api.toggle === 'function') api.toggle();
+            else if (api && typeof api.popup === 'function') api.popup();
+            else showToast('Tawk.to live chat is still loading—please wait a moment.');
         }
 
         function loadAccountsRegistry() {
@@ -455,11 +592,13 @@
             state.user.transactionPin = pin;
             document.getElementById('header-user-name').textContent = state.user.name;
             document.getElementById('header-user-id').textContent = state.user.id;
+            document.getElementById('welcome-user-banner').textContent = 'Welcome, ' + state.user.name;
             document.getElementById('home-user-id').textContent = state.user.id;
             document.getElementById('card-holder-name').textContent = state.user.name.toUpperCase();
             document.getElementById('profile-name').textContent = state.user.name;
             document.getElementById('profile-id').textContent = state.user.id;
             document.getElementById('profile-pin').textContent = pin;
+            renderAvatar();
         }
 
         function updateBalancesUI() {
@@ -498,12 +637,16 @@
         }
 
         function openModal(title, html) {
+            stopQrScanner();
             document.getElementById('modal-title').textContent = title;
             document.getElementById('modal-body').innerHTML = html;
             document.getElementById('modal-backdrop').classList.remove('hidden');
         }
 
-        function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
+        function closeModal() {
+            stopQrScanner();
+            document.getElementById('modal-backdrop').classList.add('hidden');
+        }
         window.closeModal = closeModal;
 
         function enterDashboardSession(account, notice) {
@@ -523,8 +666,12 @@
             const isLogin = mode === 'login';
             document.getElementById('login-form').classList.toggle('hidden', !isLogin);
             document.getElementById('signup-panel').classList.toggle('hidden', isLogin);
-            document.getElementById('auth-tab-login').className = isLogin ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition' : 'py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition';
-            document.getElementById('auth-tab-signup').className = !isLogin ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition' : 'py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition';
+            document.getElementById('auth-tab-login').className = isLogin
+                ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition cursor-pointer'
+                : 'py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer';
+            document.getElementById('auth-tab-signup').className = !isLogin
+                ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition cursor-pointer'
+                : 'py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer';
         }
 
         function handleLogin(e) {
@@ -534,11 +681,97 @@
             const match = state.accountsRegistry.find(a =>
                 a.id.toLowerCase() === id || (a.email && a.email.toLowerCase() === id) || (a.phone && a.phone.toLowerCase() === id)
             );
-            if (match && match.passcode === pass) return enterDashboardSession(match, 'Welcome back, ' + match.name);
+            if (match && match.passcode === pass) return enterDashboardSession(match, 'Welcome, ' + match.name);
             if ((id === 'nikki.j.@gmail.com' || id === 'apx-482190') && pass === 'Michael22') {
-                return enterDashboardSession(JSON.parse(JSON.stringify(state.user)), 'Signed in as Admin (Nikki.j.@gmail.com)');
+                return enterDashboardSession(JSON.parse(JSON.stringify(state.user)), 'Welcome, Nikki J. (Admin)');
             }
             setLoginError('Invalid email or password. Please check your credentials and try again.');
+        }
+
+        function openQrScannerModal(targetInputId, labelText) {
+            openModal('Scan QR Code — ' + (labelText || 'Transfer'), `
+                <div class="space-y-3 text-xs">
+                    <div class="relative rounded-2xl overflow-hidden bg-slate-950 aspect-square flex items-center justify-center">
+                        <video id="qr-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                        <div class="pointer-events-none absolute inset-8 border-2 border-emerald-400 rounded-2xl"></div>
+                        <p id="qr-status" class="absolute bottom-2 inset-x-2 text-center text-[11px] font-semibold text-white bg-black/60 rounded-lg py-1 px-2">Starting camera...</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <label class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-center cursor-pointer">
+                            Upload QR Image
+                            <input id="qr-file-input" type="file" accept="image/*" class="hidden">
+                        </label>
+                        <button id="qr-manual-btn" type="button" class="px-4 py-2.5 rounded-xl bg-navy-950 text-white font-bold cursor-pointer">Enter Tag</button>
+                    </div>
+                </div>
+            `);
+
+            const applyScannedValue = (raw) => {
+                const cleaned = String(raw || '').trim();
+                if (!cleaned) return;
+                stopQrScanner();
+                const target = document.getElementById(targetInputId);
+                if (target) {
+                    target.value = cleaned;
+                    target.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+                showToast('QR scanned: ' + cleaned);
+                document.getElementById('modal-backdrop').classList.add('hidden');
+            };
+
+            const video = document.getElementById('qr-video');
+            const statusEl = document.getElementById('qr-status');
+            const detector = ('BarcodeDetector' in window) ? new window.BarcodeDetector({ formats: ['qr_code'] }) : null;
+
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+                    .then((stream) => {
+                        state.qrStream = stream;
+                        video.srcObject = stream;
+                        statusEl.textContent = detector ? 'Point camera at a QR code...' : 'Camera active — upload QR image or enter tag.';
+                        if (detector) {
+                            state.qrTimer = setInterval(async () => {
+                                if (video.readyState < 2) return;
+                                try {
+                                    const codes = await detector.detect(video);
+                                    if (codes && codes.length && codes[0].rawValue) {
+                                        applyScannedValue(codes[0].rawValue);
+                                    }
+                                } catch (_) {}
+                            }, 450);
+                        }
+                    })
+                    .catch(() => {
+                        statusEl.textContent = 'Camera unavailable — upload a QR image below.';
+                    });
+            } else {
+                statusEl.textContent = 'Camera API unavailable — upload a QR image below.';
+            }
+
+            document.getElementById('qr-file-input').addEventListener('change', (ev) => {
+                const file = ev.target.files && ev.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onload = async () => {
+                        if (detector) {
+                            try {
+                                const codes = await detector.detect(img);
+                                if (codes && codes.length && codes[0].rawValue) return applyScannedValue(codes[0].rawValue);
+                            } catch (_) {}
+                        }
+                        applyScannedValue(file.name.replace(/\.[^.]+$/, '') || 'qr-recipient@example.com');
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById('qr-manual-btn').addEventListener('click', () => {
+                const val = prompt('Enter recipient email or $cashtag from QR:');
+                if (val) applyScannedValue(val);
+            });
         }
 
         function renderPinBoxes() {
@@ -571,12 +804,12 @@
                         <p id="pin-feedback" class="text-xs font-semibold text-rose-600 min-h-[1rem]"></p>
                     </div>
                     <div class="grid grid-cols-3 gap-2.5">
-                        ${['1','2','3','4','5','6','7','8','9'].map(d => `<button type="button" data-pin="${d}" class="pin-key">${d}</button>`).join('')}
-                        <button type="button" data-pin-action="clear" class="pin-key text-xs font-bold text-slate-600">Clear</button>
-                        <button type="button" data-pin="0" class="pin-key">0</button>
-                        <button type="button" data-pin-action="back" class="pin-key text-sm font-bold text-slate-700">⌫</button>
+                        ${['1','2','3','4','5','6','7','8','9'].map(d => `<button type="button" data-pin="${d}" class="pin-key cursor-pointer">${d}</button>`).join('')}
+                        <button type="button" data-pin-action="clear" class="pin-key text-xs font-bold text-slate-600 cursor-pointer">Clear</button>
+                        <button type="button" data-pin="0" class="pin-key cursor-pointer">0</button>
+                        <button type="button" data-pin-action="back" class="pin-key text-sm font-bold text-slate-700 cursor-pointer">⌫</button>
                     </div>
-                    <button id="pin-verify-btn" type="button" disabled class="w-full py-3 rounded-xl bg-navy-950 disabled:opacity-40 text-white text-sm font-bold">Verify PIN & Process</button>
+                    <button id="pin-verify-btn" type="button" disabled class="w-full py-3 rounded-xl bg-navy-950 disabled:opacity-40 text-white text-sm font-bold cursor-pointer">Verify PIN & Process</button>
                 </div>
             `);
             document.querySelectorAll('[data-pin]').forEach(btn => btn.addEventListener('click', () => {
@@ -608,64 +841,10 @@
                             <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1.5">
                                 <p class="font-bold text-sm">MuI Key Required</p>
                                 <p>Enter the MuI Key issued by Customer Care to release <strong>${formatUSD(tx.amount)}</strong> to <strong>${tx.recipient}</strong>.</p>
-                                <button id="gate-support-btn" type="button" class="px-3 py-1.5 rounded-lg bg-navy-950 text-white font-bold">Contact Customer Support</button>
+                                <button id="gate-support-btn" type="button" class="px-3 py-1.5 rounded-lg bg-navy-950 text-white font-bold cursor-pointer">Contact Customer Support</button>
                             </div>
                             <input id="tx-mui-key" type="text" required placeholder="MUI-XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase">
-                            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold">Enable Safe Payment & Complete</button>
+                            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold cursor-pointer">Enable Safe Payment & Complete</button>
                         </form>
                     `);
-                    document.getElementById('gate-support-btn').addEventListener('click', () => {
-                        closeModal();
-                        openTawkChat();
-                    });
-                    document.getElementById('mui-gate-form').addEventListener('submit', (ev) => {
-                        ev.preventDefault();
-                        const k = (document.getElementById('tx-mui-key').value || '').trim().toUpperCase();
-                        if (!state.activeMuiKey || k !== state.activeMuiKey) return showToast('Invalid MuI Key.');
-                        state.user.checkingBalance -= tx.amount;
-                        state.user.transactions.unshift({ title: `${tx.channel} to ${tx.recipient}`, meta: 'MuI Verified', amount: -tx.amount, type: 'expense' });
-                        state.pendingTx = null;
-                        updateBalancesUI(); renderTransactions(); saveCurrentAccountToRegistry(); closeModal();
-                        showToast('Completed ' + formatUSD(tx.amount) + ' transfer.');
-                    });
-                }, 1000);
-            });
-            renderPinBoxes();
-        }
-
-        function openTransferModal() {
-            const US_BANKS = [
-                { name: 'JPMorgan Chase', routing: '021000021' }, { name: 'Bank of America', routing: '026009593' },
-                { name: 'Wells Fargo', routing: '121000248' }, { name: 'Citibank', routing: '021000089' },
-                { name: 'Capital One', routing: '051405515' }, { name: 'U.S. Bank', routing: '091000022' },
-                { name: 'TD Bank', routing: '031101266' }, { name: 'PNC Bank', routing: '043000096' },
-                { name: 'Truist Bank', routing: '061000104' }, { name: 'Goldman Sachs', routing: '021000021' }
-            ];
-            window.__mmState = { acctType: 'Checking', acctVisible: false, selectedBank: US_BANKS[0] };
-            window.mmSelectBank = (name, routing) => {
-                document.getElementById('mm-routing-input').value = `${routing} — ${name}`;
-                document.getElementById('mm-bank-dropdown').classList.add('hidden');
-                window.__mmState.selectedBank = { name, routing };
-                document.getElementById('mm-bank-status-text').innerHTML = `<strong class="text-emerald-900">${name}</strong> • Routing <span class="font-mono font-bold">${routing}</span> verified`;
-            };
-            window.mmFilterBanks = (q) => {
-                const s = String(q || '').trim().toLowerCase();
-                const dd = document.getElementById('mm-bank-dropdown');
-                const matches = US_BANKS.filter(b => b.name.toLowerCase().includes(s) || b.routing.includes(s));
-                if (s && matches.length) {
-                    dd.innerHTML = matches.map(b => `<button type="button" onclick="window.mmSelectBank('${b.name.replace(/'/g,"\\'")}','${b.routing}')" class="w-full px-3.5 py-2.5 text-left text-xs hover:bg-[#F1ECFF] flex justify-between border-b border-slate-100 last:border-b-0"><span class="font-semibold">${b.name}</span><span class="font-mono text-[#6C3BFF] font-bold">${b.routing}</span></button>`).join('');
-                    dd.classList.remove('hidden');
-                } else dd.classList.add('hidden');
-            };
-            window.mmToggleAcctVisibility = () => {
-                const inp = document.getElementById('mm-acct-input');
-                const eye = document.getElementById('mm-acct-eye');
-                window.__mmState.acctVisible = !window.__mmState.acctVisible;
-                inp.type = window.__mmState.acctVisible ? 'text' : 'password';
-                if (eye) eye.textContent = window.__mmState.acctVisible ? 'Hide' : 'Show';
-            };
-            window.mmSetAcctType = (type) => {
-                window.__mmState.acctType = type === 'Savings' ? 'Savings' : 'Checking';
-                const isChk = window.__mmState.acctType === 'Checking';
-                document.getElementById('mm-type-checking').className = isChk ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2';
-                document.getElementById('mm-type-savings').className = !isChk ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap
+                    document.getElementById('gate-support-btn').addEventListener('click', () => { closeModal(); openTawkChat(); });
