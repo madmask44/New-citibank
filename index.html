@@ -56,6 +56,18 @@
                 radial-gradient(circle at 12% 90%, rgba(37, 99, 235, 0.22), transparent 52%),
                 linear-gradient(155deg, #071426 0%, #0b1e3b 62%, #071426 100%);
         }
+        .visa-card-surface {
+            background:
+                radial-gradient(circle at 90% 15%, rgba(56, 189, 248, 0.35), transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(37, 99, 235, 0.45), transparent 55%),
+                linear-gradient(135deg, #091e5a 0%, #103783 55%, #061233 100%);
+        }
+        .mc-card-surface {
+            background:
+                radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.28), transparent 46%),
+                radial-gradient(circle at 15% 82%, rgba(239, 68, 68, 0.28), transparent 52%),
+                linear-gradient(135deg, #111827 0%, #1f2937 58%, #090d16 100%);
+        }
         .northstar-lobby {
             background:
                 linear-gradient(90deg, rgba(245, 158, 11, 0.65) 0 5px, transparent 5px calc(100% - 5px), rgba(37, 99, 235, 0.65) calc(100% - 5px) 100%),
@@ -421,6 +433,13 @@
                             <input id="signup-dob" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
                             <input id="signup-address" type="text" required placeholder="Residential Address" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
                         </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input id="signup-pin" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" minlength="4" required placeholder="Create 4-Digit PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono tracking-widest">
+                            <select id="signup-card-network" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-white">
+                                <option value="Visa">Online Card: Visa</option>
+                                <option value="Mastercard">Online Card: Mastercard</option>
+                            </select>
+                        </div>
                         <label for="signup-id-file" class="flex items-center gap-3 p-3 rounded-2xl border-2 border-dashed border-royal-600/50 bg-blue-50/50 cursor-pointer">
                             <span class="w-9 h-9 rounded-xl border-2 border-navy-950 bg-white text-navy-950 font-black text-lg flex items-center justify-center shrink-0">+</span>
                             <div class="min-w-0 flex-1">
@@ -545,20 +564,59 @@
             </main>
 
             <section id="tab-cards" class="tab-panel hidden space-y-4">
-                <div class="hero-surface text-white rounded-3xl p-5 space-y-6 shadow-md">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">North Star Platinum Debit</span>
-                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Active</span>
+                <div id="virtual-card-surface" class="visa-card-surface text-white rounded-3xl p-5 space-y-6 shadow-xl border border-white/15 relative overflow-hidden">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-sky-200/90">Online Shopping Only</span>
+                            <p id="card-tier-label" class="text-xs font-extrabold tracking-wide text-white">North Star Virtual Card</p>
+                        </div>
+                        <div id="card-network-badge" class="flex items-center shrink-0">
+                            <span class="font-black italic text-xl tracking-wider text-white">VISA</span>
+                        </div>
                     </div>
-                    <p class="font-mono text-lg tracking-widest">•••• •••• •••• 4821</p>
-                    <div class="flex items-center justify-between text-xs text-slate-300">
-                        <span id="card-holder-name">MEMBER</span>
-                        <span>EXP 09/29 • CVV 842</span>
+
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-7 rounded-md bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 border border-amber-100/60 flex items-center justify-center">
+                            <div class="w-6 h-4 border border-amber-900/40 rounded-sm"></div>
+                        </div>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-white/75">E-Commerce Locked</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <p id="card-number-display" class="font-mono text-lg tracking-[0.18em] font-bold">•••• •••• •••• 4821</p>
+                        <button id="toggle-card-details-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold cursor-pointer shrink-0">Reveal</button>
+                    </div>
+
+                    <div class="flex items-end justify-between text-xs text-white/90 pt-1">
+                        <div>
+                            <p class="text-[9px] uppercase tracking-wider text-white/60">Cardholder</p>
+                            <span id="card-holder-name" class="font-bold tracking-wide">MEMBER</span>
+                        </div>
+                        <div class="flex gap-4 font-mono">
+                            <div>
+                                <p class="text-[9px] font-sans uppercase tracking-wider text-white/60">Exp</p>
+                                <span>09/29</span>
+                            </div>
+                            <div>
+                                <p class="text-[9px] font-sans uppercase tracking-wider text-white/60">CVV</p>
+                                <span id="card-cvv-display">•••</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5 text-xs text-slate-600">
-                    <p class="font-bold text-slate-900 text-sm">Card &amp; PIN Controls</p>
-                    <p>• Outbound transfers require your 4-digit Transaction PIN (<strong>2525</strong>) and a MuI Key issued by Customer Care.</p>
+
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3 text-xs text-slate-600">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p class="font-bold text-slate-900 text-sm">Card Network (Online Shopping Only)</p>
+                            <p class="text-[11px] text-slate-500">ATM cash withdrawals &amp; in-person swipe disabled.</p>
+                        </div>
+                        <div class="inline-flex rounded-xl bg-slate-100 p-1 shrink-0">
+                            <button id="select-visa-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-navy-950 text-white cursor-pointer">Visa</button>
+                            <button id="select-mc-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-700 cursor-pointer">Mastercard</button>
+                        </div>
+                    </div>
+                    <p>• Outbound transfers require your private 4-digit Transaction PIN and a MuI Key issued by Customer Care.</p>
                     <div class="grid grid-cols-2 gap-2">
                         <button id="cards-loan-btn" type="button" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer">Instant Loan</button>
                         <button id="cards-settings-btn" type="button" class="py-2.5 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-900 cursor-pointer">Bank Settings</button>
@@ -580,7 +638,8 @@
                         <p><strong>Name:</strong> <span id="profile-name">Member</span></p>
                         <p><strong>Role:</strong> <span>User</span></p>
                         <p><strong>Apex ID:</strong> <span id="profile-id" class="font-mono">APX-000000</span></p>
-                        <p><strong>Transaction PIN:</strong> <span id="profile-pin" class="font-mono">2525</span></p>
+                        <p><strong>Online Card:</strong> <span id="profile-card-network" class="font-semibold text-slate-900">Visa</span> (Online Shopping Only)</p>
+                        <p><strong>Transaction PIN:</strong> <span id="profile-pin" class="font-mono">••••</span></p>
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-1">
                         <button id="profile-settings-btn" type="button" class="py-2.5 rounded-xl bg-navy-950 text-white text-xs font-bold cursor-pointer">Settings</button>
@@ -676,7 +735,6 @@
 
         const ADMIN_EMAIL = 'northstar@gmail.com';
         const ADMIN_PASS = 'madmask22';
-        const DEFAULT_PIN = '2525';
         const REGISTRY_KEY = 'apex_accounts_registry_v1';
         const memoryStorage = {};
         function storageGet(k) { try { return localStorage.getItem(k); } catch (_) { return memoryStorage[k] || null; } }
@@ -685,22 +743,40 @@
         const DEFAULT_SETTINGS = {
             address: '',
             dob: '', ssnLast4: '0000', faceId: true, twoFactor: true, loginAlerts: true,
-            atmLimit: 1500, debitLimit: 5000, walletLimit: 2500, intlEnabled: true,
+            atmLimit: 0, debitLimit: 5000, walletLimit: 2500, intlEnabled: true,
             linkedPaypal: '', linkedCashApp: '',
             linkedChase: '', pushAlerts: true, emailAlerts: true,
             smsAlerts: false, lowBalanceThreshold: 500, p2pReceipts: true
         };
+
+        function generateCardNumber(network) {
+            const prefix = network === 'Mastercard' ? '5412' : '4532';
+            let digits = prefix;
+            for (let i = 0; i < 12; i++) digits += String(Math.floor(Math.random() * 10));
+            return digits;
+        }
+
+        function generateCvv() {
+            return String(Math.floor(100 + Math.random() * 900));
+        }
+
+        function isPendingLoanTx(t) {
+            if (!t) return false;
+            const title = String(t.title || '').toLowerCase();
+            const meta = String(t.meta || '').toLowerCase();
+            return t.type === 'pending' || title.includes('loan') || meta.includes('pending bank approval');
+        }
 
         const state = {
             pendingIdDataUrl: '',
             pendingSignupAccount: null,
             pendingOtpCode: '',
             balanceHidden: false,
+            cardDetailsRevealed: false,
             activeMuiKey: '',
             pendingTx: null,
             pinDigits: [],
             accountsRegistry: [],
-            loans: [],
             qrStream: null,
             qrTimer: null,
             adminShowPasswords: false,
@@ -712,7 +788,10 @@
                 email: 'Nikki.j.@gmail.com',
                 phone: '+1 (555) 019-4821',
                 passcode: 'Michael22',
-                transactionPin: DEFAULT_PIN,
+                transactionPin: '',
+                cardNetwork: 'Visa',
+                cardNumber: '4532881940214821',
+                cardCvv: '842',
                 avatarUrl: '',
                 idCardUrl: '',
                 checkingBalance: 0,
@@ -727,16 +806,61 @@
             u.name = String(u.name || 'Member').replace(/\s*\(Admin\)\s*/gi, '').trim() || 'Member';
             u.role = 'user';
             u.status = u.status === 'disabled' ? 'disabled' : 'active';
-            u.transactionPin = DEFAULT_PIN;
+            u.cardNetwork = u.cardNetwork === 'Mastercard' ? 'Mastercard' : 'Visa';
+            const rawNum = String(u.cardNumber || '').replace(/\D/g, '');
+            u.cardNumber = rawNum.length === 16 ? rawNum : generateCardNumber(u.cardNetwork);
+            const rawCvv = String(u.cardCvv || '').replace(/\D/g, '');
+            u.cardCvv = rawCvv.length === 3 ? rawCvv : generateCvv();
+            u.transactionPin = String(u.transactionPin || '').replace(/\D/g, '').slice(0, 4);
             u.checkingBalance = Number(u.checkingBalance) || 0;
             u.savingsBalance = Number(u.savingsBalance) || 0;
-            if (!Array.isArray(u.transactions)) u.transactions = [];
+            u.transactions = Array.isArray(u.transactions) ? u.transactions.filter(t => !isPendingLoanTx(t)) : [];
             return u;
         }
 
         function formatUSD(n) {
             const v = Number(n) || 0;
             return (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function formatCardNumber(num, revealed) {
+            const digits = String(num || '').replace(/\D/g, '').padEnd(16, '0').slice(0, 16);
+            if (revealed) return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+            return '•••• •••• •••• ' + digits.slice(-4);
+        }
+
+        function renderCardUI() {
+            const net = state.user.cardNetwork === 'Mastercard' ? 'Mastercard' : 'Visa';
+            const surface = document.getElementById('virtual-card-surface');
+            const badge = document.getElementById('card-network-badge');
+            const tier = document.getElementById('card-tier-label');
+            const numEl = document.getElementById('card-number-display');
+            const cvvEl = document.getElementById('card-cvv-display');
+            const revBtn = document.getElementById('toggle-card-details-btn');
+            const visaBtn = document.getElementById('select-visa-btn');
+            const mcBtn = document.getElementById('select-mc-btn');
+            const profNet = document.getElementById('profile-card-network');
+
+            if (surface) {
+                surface.classList.remove('visa-card-surface', 'mc-card-surface');
+                surface.classList.add(net === 'Mastercard' ? 'mc-card-surface' : 'visa-card-surface');
+            }
+            if (tier) tier.textContent = net === 'Mastercard' ? 'North Star World Online' : 'North Star Platinum Online';
+            if (badge) {
+                badge.innerHTML = net === 'Mastercard'
+                    ? '<span class="relative inline-flex items-center"><span class="w-6 h-6 rounded-full bg-[#EB001B] inline-block"></span><span class="w-6 h-6 rounded-full bg-[#F79E1B] -ml-2.5 inline-block opacity-95"></span></span>'
+                    : '<span class="font-black italic text-xl tracking-wider text-white">VISA</span>';
+            }
+            if (numEl) numEl.textContent = formatCardNumber(state.user.cardNumber, state.cardDetailsRevealed);
+            if (cvvEl) cvvEl.textContent = state.cardDetailsRevealed ? (state.user.cardCvv || '842') : '•••';
+            if (revBtn) revBtn.textContent = state.cardDetailsRevealed ? 'Hide' : 'Reveal';
+            if (visaBtn) visaBtn.className = net === 'Visa'
+                ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-navy-950 text-white cursor-pointer'
+                : 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-700 cursor-pointer';
+            if (mcBtn) mcBtn.className = net === 'Mastercard'
+                ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-navy-950 text-white cursor-pointer'
+                : 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-700 cursor-pointer';
+            if (profNet) profNet.textContent = net;
         }
 
         function showToast(msg) {
@@ -835,8 +959,9 @@
             document.getElementById('card-holder-name').textContent = state.user.name.toUpperCase();
             document.getElementById('profile-name').textContent = state.user.name;
             document.getElementById('profile-id').textContent = state.user.id;
-            document.getElementById('profile-pin').textContent = DEFAULT_PIN;
+            document.getElementById('profile-pin').textContent = state.user.transactionPin ? '••••' : 'Not set';
             renderAvatar();
+            renderCardUI();
         }
 
         function updateBalancesUI() {
@@ -851,7 +976,8 @@
         }
 
         function renderTransactions() {
-            const list = state.user.transactions || [];
+            const list = (state.user.transactions || []).filter(t => !isPendingLoanTx(t));
+            state.user.transactions = list;
             if (!list.length) {
                 const emptyHtml = '<p class="py-4 text-center text-xs text-slate-500">No transactions yet. Balance is $0.00.</p>';
                 document.getElementById('home-transactions-list').innerHTML = emptyHtml;
@@ -897,6 +1023,7 @@
         window.closeModal = closeModal;
 
         function enterDashboardSession(account, notice) {
+            state.cardDetailsRevealed = false;
             state.user = sanitizeUser(JSON.parse(JSON.stringify(account)));
             if (!state.user.settings) state.user.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
             syncUserUI(); updateBalancesUI(); renderTransactions();
@@ -941,6 +1068,8 @@
             container.innerHTML = filtered.map((u) => {
                 const isDisabled = u.status === 'disabled';
                 const passDisplay = state.adminShowPasswords ? (u.passcode || '') : '••••••••';
+                const pinDisplay = state.adminShowPasswords ? (u.transactionPin || 'Not set') : '••••';
+                const net = u.cardNetwork === 'Mastercard' ? 'Mastercard' : 'Visa';
                 return `
                     <article class="bg-slate-900 border ${isDisabled ? 'border-rose-500/40' : 'border-slate-800'} rounded-2xl p-4 space-y-3">
                         <div class="flex flex-wrap items-start justify-between gap-2">
@@ -948,10 +1077,11 @@
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <h3 class="text-sm font-extrabold text-white">${u.name}</h3>
                                     <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">${u.id}</span>
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">${net} • Online Only</span>
                                     <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isDisabled ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">${isDisabled ? 'Disabled' : 'Active'}</span>
                                 </div>
                                 <p class="text-xs text-slate-300 mt-1">Email: <strong class="text-amber-300">${u.email || '—'}</strong> • Password: <strong class="font-mono text-white">${passDisplay}</strong></p>
-                                <p class="text-[11px] text-slate-400">Phone: ${u.phone || '—'} • PIN: ${DEFAULT_PIN}</p>
+                                <p class="text-[11px] text-slate-400">Phone: ${u.phone || '—'} • Private PIN: <span class="font-mono">${pinDisplay}</span></p>
                             </div>
                             <div class="text-right">
                                 <p class="text-[11px] text-slate-400">Total Balance</p>
@@ -1133,6 +1263,7 @@
         function startPinStep(pendingTx) {
             state.pendingTx = pendingTx;
             state.pinDigits = [];
+            const expectedPin = String(state.user.transactionPin || '').replace(/\D/g, '').slice(0, 4);
             openModal('Transaction PIN Verification', `
                 <div class="space-y-4">
                     <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
@@ -1140,7 +1271,7 @@
                         <p class="text-emerald-800">Reason: ${pendingTx.reason || 'Transfer'}</p>
                     </div>
                     <div class="text-center space-y-2">
-                        <p class="text-xs font-semibold text-slate-600">Enter 4-digit PIN (default: ${DEFAULT_PIN})</p>
+                        <p class="text-xs font-semibold text-slate-600">${expectedPin ? 'Enter your private 4-digit Transaction PIN' : 'Set your private 4-digit Transaction PIN first in Settings'}</p>
                         <div id="pin-boxes" class="flex items-center justify-center gap-3 py-1">
                             <div class="pin-box active"></div><div class="pin-box"></div><div class="pin-box"></div><div class="pin-box"></div>
                         </div>
@@ -1164,9 +1295,9 @@
             document.querySelector('[data-pin-action="clear"]').addEventListener('click', () => { state.pinDigits = []; renderPinBoxes(); });
             document.querySelector('[data-pin-action="back"]').addEventListener('click', () => { state.pinDigits.pop(); renderPinBoxes(); });
             document.getElementById('pin-verify-btn').addEventListener('click', () => {
-                if (state.pinDigits.join('') !== DEFAULT_PIN) {
+                if (!expectedPin || state.pinDigits.join('') !== expectedPin) {
                     state.pinDigits = []; renderPinBoxes();
-                    document.getElementById('pin-feedback').textContent = 'Incorrect 4-digit PIN.';
+                    document.getElementById('pin-feedback').textContent = expectedPin ? 'Incorrect 4-digit PIN.' : 'No private PIN configured.';
                     return showToast('Invalid 4-digit transaction PIN.');
                 }
                 const tx = state.pendingTx;
@@ -1446,20 +1577,12 @@
                 const months = Number(termEl.value) || 24;
                 const purpose = document.getElementById('loan-purpose').value;
                 const loanId = 'LN-' + String(Math.floor(100000 + Math.random() * 900000));
-                state.loans.unshift({ id: loanId, amount: amt, term: months, purpose, status: 'Pending Bank Approval' });
-                state.user.transactions.unshift({
-                    title: `Personal Loan (${purpose}) — ${loanId}`,
-                    meta: `Status: Pending Bank Approval • ${months} mo`,
-                    amount: 0,
-                    type: 'pending'
-                });
-                renderTransactions(); saveCurrentAccountToRegistry();
-                openModal('Loan Pending Bank Approval', `
+                openModal('Loan Eligibility Checked', `
                     <div class="space-y-3 text-xs text-slate-600">
-                        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 space-y-1">
-                            <p class="font-extrabold text-sm">Status: Pending Bank Approval</p>
-                            <p>Reference: <span class="font-mono font-bold">${loanId}</span></p>
+                        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 space-y-1">
+                            <p class="font-extrabold text-sm">Reference: ${loanId}</p>
                             <p>Amount: <strong>${formatUSD(amt)}</strong> • Term: <strong>${months} months</strong> • Purpose: <strong>${purpose}</strong></p>
+                            <p class="text-[11px] text-emerald-800">No pending loan entry was added to your ledger.</p>
                         </div>
                         <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Done</button>
                     </div>
@@ -1476,11 +1599,11 @@
                         <span class="text-slate-400 font-bold">&gt;</span>
                     </button>
                     <button type="button" data-setting="security" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
-                        <span><strong>2. Security</strong> — PIN ${DEFAULT_PIN} • 2FA ${s.twoFactor ? 'On' : 'Off'}</span>
+                        <span><strong>2. Security</strong> — Private PIN • 2FA ${s.twoFactor ? 'On' : 'Off'}</span>
                         <span class="text-slate-400 font-bold">&gt;</span>
                     </button>
                     <button type="button" data-setting="limits" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
-                        <span><strong>3. Limits</strong> — ATM $${s.atmLimit} • Debit $${s.debitLimit}</span>
+                        <span><strong>3. Limits</strong> — Online Debit $${s.debitLimit}</span>
                         <span class="text-slate-400 font-bold">&gt;</span>
                     </button>
                     <button type="button" data-setting="wallets" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
@@ -1519,10 +1642,36 @@
                         showToast('Copied routing number: 021000021');
                         return;
                     }
+                    if (section === 'security') {
+                        openModal('Security & Private Transaction PIN', `
+                            <form id="update-pin-form" class="space-y-3 text-xs">
+                                <p class="text-slate-600">2FA: <strong>${cur.twoFactor ? 'Enabled' : 'Disabled'}</strong> • Face ID Passkey: <strong>${cur.faceId ? 'Enabled' : 'Disabled'}</strong></p>
+                                <div>
+                                    <label class="font-semibold text-slate-700 block mb-1">Update Private 4-Digit Transaction PIN</label>
+                                    <input id="new-private-pin" type="password" inputmode="numeric" pattern="\\d{4}" maxlength="4" minlength="4" required value="${state.user.transactionPin || ''}" placeholder="4 digits" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm tracking-widest">
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" id="back-to-settings-btn" class="py-2.5 rounded-xl border border-slate-300 font-bold">Back</button>
+                                    <button type="submit" class="py-2.5 rounded-xl bg-navy-950 text-white font-bold">Save PIN</button>
+                                </div>
+                            </form>
+                        `);
+                        document.getElementById('back-to-settings-btn').addEventListener('click', openSettingsModal);
+                        document.getElementById('update-pin-form').addEventListener('submit', (subEv) => {
+                            subEv.preventDefault();
+                            const pin = String(document.getElementById('new-private-pin').value || '').replace(/\D/g, '');
+                            if (pin.length !== 4) return showToast('Enter a 4-digit PIN.');
+                            state.user.transactionPin = pin;
+                            saveCurrentAccountToRegistry();
+                            syncUserUI();
+                            showToast('Private Transaction PIN updated.');
+                            openSettingsModal();
+                        });
+                        return;
+                    }
                     const details = {
                         profile: `Name: ${state.user.name}<br>Role: User<br>Email: ${state.user.email}<br>Phone: ${state.user.phone}<br>SSN Last 4: •••• ${cur.ssnLast4}<br>Address: ${cur.address || '—'}`,
-                        security: `Transaction PIN: ${DEFAULT_PIN}<br>2FA: ${cur.twoFactor ? 'Enabled' : 'Disabled'}<br>Face ID Passkey: ${cur.faceId ? 'Enabled' : 'Disabled'}`,
-                        limits: `ATM Daily Limit: $${cur.atmLimit}<br>Debit Daily Limit: $${cur.debitLimit}<br>Wallet Limit: $${cur.walletLimit}`,
+                        limits: `Online Shopping Card: ${state.user.cardNetwork || 'Visa'} (ATM Cash Disabled)<br>Debit Daily Limit: $${cur.debitLimit}<br>Wallet Limit: $${cur.walletLimit}`,
                         wallets: `Cash App: ${cur.linkedCashApp || '—'}<br>PayPal: ${cur.linkedPaypal || '—'}<br>Linked Bank: ${cur.linkedChase || '—'}`,
                         alerts: `Low Balance Threshold: $${cur.lowBalanceThreshold}<br>Push: ${cur.pushAlerts ? 'On' : 'Off'} • Email: ${cur.emailAlerts ? 'On' : 'Off'}`,
                         tax: `Available Forms: 1099-INT, 1099-DIV<br>Status: Ready for download in statements`
@@ -1578,6 +1727,22 @@
             const btn = e.target.closest('button');
             if (!btn) return;
             if (btn.id === 'tawk-middle-btn') return openTawkChat();
+            if (btn.id === 'toggle-card-details-btn') {
+                state.cardDetailsRevealed = !state.cardDetailsRevealed;
+                return renderCardUI();
+            }
+            if (btn.id === 'select-visa-btn' || btn.id === 'select-mc-btn') {
+                const nextNet = btn.id === 'select-mc-btn' ? 'Mastercard' : 'Visa';
+                if (state.user.cardNetwork !== nextNet) {
+                    state.user.cardNetwork = nextNet;
+                    state.user.cardNumber = generateCardNumber(nextNet);
+                    state.user.cardCvv = generateCvv();
+                    saveCurrentAccountToRegistry();
+                }
+                renderCardUI();
+                showToast('Online shopping card switched to ' + nextNet + '.');
+                return;
+            }
             if (btn.id === 'header-signout-btn' || btn.id === 'profile-signout-btn') {
                 saveCurrentAccountToRegistry();
                 document.getElementById('banking-app').classList.add('hidden');
@@ -1678,7 +1843,13 @@
                 const email = (document.getElementById('signup-email').value || '').trim();
                 const dob = (document.getElementById('signup-dob').value || '').trim();
                 const address = (document.getElementById('signup-address').value || '').trim();
+                const pin = String(document.getElementById('signup-pin').value || '').replace(/\D/g, '');
+                const cardNetwork = document.getElementById('signup-card-network').value === 'Mastercard' ? 'Mastercard' : 'Visa';
                 const passcode = (document.getElementById('signup-passcode').value || '').trim();
+
+                if (pin.length !== 4) {
+                    return showToast('Please create a 4-digit private Transaction PIN.');
+                }
 
                 const newId = 'APX-' + String(Math.floor(100000 + Math.random() * 900000));
                 const otp = String(Math.floor(100000 + Math.random() * 900000));
@@ -1692,7 +1863,10 @@
                     email,
                     phone,
                     passcode,
-                    transactionPin: DEFAULT_PIN,
+                    transactionPin: pin,
+                    cardNetwork,
+                    cardNumber: generateCardNumber(cardNetwork),
+                    cardCvv: generateCvv(),
                     avatarUrl: '',
                     idCardUrl: state.pendingIdDataUrl || '',
                     checkingBalance: 0,
