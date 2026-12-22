@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>North star Bank — Secure • Simple • Reliable</title>
+    <title>Nikki Bank — Secure • Simple • Reliable</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,7 +140,7 @@
                 <a href="#home" class="flex items-center gap-2.5 min-w-0">
                     <div class="w-10 h-10 rounded-full bg-gradient-to-br from-royal-600 to-navy-950 text-white font-black text-sm flex items-center justify-center shadow-md shadow-blue-600/25 shrink-0 border-2 border-blue-100">NJ</div>
                     <div class="min-w-0 leading-tight">
-                        <p class="text-base font-extrabold text-navy-950 tracking-tight truncate">North star Bank</p>
+                        <p class="text-base font-extrabold text-navy-950 tracking-tight truncate">Nikki Bank</p>
                         <p class="text-[10px] font-semibold text-royal-600 tracking-wide truncate">Secure • Simple • Reliable</p>
                     </div>
                 </a>
@@ -633,7 +633,7 @@
             address: '742 Evergreen Terrace, Apt 4B, New York, NY 10013',
             dob: '1994-06-18', ssnLast4: '8492', faceId: true, twoFactor: true, loginAlerts: true,
             atmLimit: 1500, debitLimit: 5000, walletLimit: 2500, intlEnabled: true,
-            Paypal: ' schearch recpient', CashApp: 'recpoent',
+            linkedPaypal: 'Nikki.j.@gmail.com', linkedCashApp: '$marcusj',
             linkedChase: 'Chase Checking •••• 6104', pushAlerts: true, emailAlerts: true,
             smsAlerts: false, lowBalanceThreshold: 500, p2pReceipts: true
         };
@@ -682,8 +682,8 @@
             balanceHidden: false, activeMuiKey: '', pendingTx: null, pinDigits: [],
             accountsRegistry: [], loans: [], qrStream: null, qrTimer: null,
             user: {
-                id: 'APX-482190', name: 'Nikki J. ', email: 'Nikki.j.@gmail.com',
-                phone: '+1 (555) 019-4821', passcode: 'Michael22', transactionPin: '2525',
+                id: 'APX-482190', name: 'Nikki J.', role: 'user', email: 'Nikki.j.@gmail.com',
+                phone: '+1 (555) 019-4821', passcode: 'Michael22', transactionPin: '1234',
                 avatarUrl: '', idCardUrl: '',
                 checkingBalance: 24850.42, savingsBalance: 68420.15,
                 settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
@@ -1347,7 +1347,7 @@
                         return;
                     }
                     const details = {
-                        profile: `Name: ${state.user.name}<br>Email: ${state.user.email}<br>Phone: ${state.user.phone}<br>SSN Last 4: •••• ${cur.ssnLast4}<br>Address: ${cur.address}`,
+                        profile: `Name: ${state.user.name}<br>Role: User<br>Email: ${state.user.email}<br>Phone: ${state.user.phone}<br>SSN Last 4: •••• ${cur.ssnLast4}<br>Address: ${cur.address}`,
                         security: `Transaction PIN: ${state.user.transactionPin}<br>2FA: ${cur.twoFactor ? 'Enabled' : 'Disabled'}<br>Face ID Passkey: ${cur.faceId ? 'Enabled' : 'Disabled'}`,
                         limits: `ATM Daily Limit: $${cur.atmLimit}<br>Debit Daily Limit: $${cur.debitLimit}<br>Wallet Limit: $${cur.walletLimit}`,
                         wallets: `Cash App: ${cur.linkedCashApp}<br>PayPal: ${cur.linkedPaypal}<br>Linked Bank: ${cur.linkedChase}`,
@@ -1429,10 +1429,16 @@
                 (a.email && a.email.toLowerCase() === id) ||
                 (a.phone && a.phone.toLowerCase() === id)
             );
-            if (match && match.passcode === pass) { err.classList.add('hidden'); return enterDashboardSession(match, 'Welcome, ' + match.name); }
+            if (match && match.passcode === pass) {
+                err.classList.add('hidden');
+                return enterDashboardSession(match, 'Welcome, ' + match.name);
+            }
             if ((id === 'nikki.j.@gmail.com' || id === 'apx-482190') && pass === 'Michael22') {
                 err.classList.add('hidden');
-                return enterDashboardSession(JSON.parse(JSON.stringify(state.user)), 'Welcome, Nikki J. (Admin)');
+                const memberCopy = JSON.parse(JSON.stringify(state.user));
+                memberCopy.name = 'Nikki J.';
+                memberCopy.role = 'user';
+                return enterDashboardSession(memberCopy, 'Welcome, Nikki J.');
             }
             err.textContent = 'Invalid credentials. Use Nikki.j.@gmail.com / Michael22 or your created account.';
             err.classList.remove('hidden');
@@ -1462,6 +1468,7 @@
             const acc = {
                 id: 'APX-' + String(Math.floor(100000 + Math.random() * 900000)),
                 name: state.pendingSignup.name,
+                role: 'user',
                 email: state.pendingSignup.email,
                 phone: state.pendingSignup.phone,
                 passcode: state.pendingSignup.pass,
