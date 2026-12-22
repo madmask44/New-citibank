@@ -1,90 +1,434 @@
-<script>
-window.submitNikkiLogin = function (e) {
-    if (e && e.preventDefault) e.preventDefault();
-    var idEl = document.getElementById('login-identifier');
-    var passEl = document.getElementById('login-passcode');
-    var errEl = document.getElementById('login-error');
-    var id = (idEl && idEl.value || '').trim().toLowerCase();
-    var pass = (passEl && passEl.value || '').trim();
-
-    if (!id || !pass) {
-        if (errEl) {
-            errEl.textContent = 'Enter both your email/ID/phone and passcode.';
-            errEl.classList.remove('hidden');
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikki Bank — Secure • Simple • Reliable</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            margin: 0;
+            color: #071426;
+            background:
+                radial-gradient(circle at 86% 6%, rgba(37, 99, 235, 0.14), transparent 44%),
+                radial-gradient(circle at 12% 28%, rgba(29, 78, 216, 0.10), transparent 42%),
+                #ffffff;
         }
-        return false;
-    }
-
-    var registry = [];
-    try { registry = JSON.parse(localStorage.getItem('apex_accounts_registry_v1') || '[]'); } catch (_) {}
-    var match = Array.isArray(registry) ? registry.find(function (a) {
-        return (a.id && a.id.toLowerCase() === id) ||
-               (a.email && a.email.toLowerCase() === id) ||
-               (a.phone && a.phone.toLowerCase() === id);
-    }) : null;
-
-    var account = null;
-    if (match && match.passcode === pass) {
-        account = match;
-    } else if ((id === 'nikki.j.@gmail.com' || id === 'apx-482190') && pass === 'Michael22') {
-        account = {
-            id: 'APX-482190',
-            name: 'Nikki J. (Admin)',
-            email: 'Nikki.j.@gmail.com',
-            phone: '+1 (555) 019-4821',
-            passcode: 'Michael22',
-            transactionPin: '1234',
-            checkingBalance: 24850.42,
-            savingsBalance: 68420.15
-        };
-    }
-
-    if (!account) {
-        if (errEl) {
-            errEl.textContent = 'Invalid credentials. Use Nikki.j.@gmail.com / Michael22 or your created account.';
-            errEl.classList.remove('hidden');
+        button, a, [role="button"] { cursor: pointer; touch-action: manipulation; }
+        .hidden { display: none !important; }
+        .hero-surface {
+            background: linear-gradient(155deg, #071426 0%, #0b1e3b 62%, #071426 100%);
         }
-        return false;
-    }
+        .northstar-lobby {
+            background:
+                linear-gradient(90deg, rgba(245, 158, 11, 0.65) 0 5px, transparent 5px calc(100% - 5px), rgba(37, 99, 235, 0.65) calc(100% - 5px) 100%),
+                radial-gradient(circle at 15% 18%, rgba(251, 146, 60, 0.72), transparent 48%),
+                linear-gradient(180deg, #7c2d12 0%, #0f172a 66%, #9a3412 100%);
+        }
+        .nav-btn.active { background-color: #0b1e3b; color: #ffffff; border-color: #10b981; }
+    </style>
+    <script>
+        (function () {
+            var REGISTRY_KEY = 'apex_accounts_registry_v1';
+            var DEFAULT_SETTINGS = {
+                address: '742 Evergreen Terrace, Apt 4B, New York, NY 10013',
+                dob: '1994-06-18', ssnLast4: '8492', faceId: true, twoFactor: true,
+                atmLimit: 1500, debitLimit: 5000, walletLimit: 2500,
+                linkedPaypal: 'Nikki.j.@gmail.com', linkedCashApp: '$marcusj',
+                linkedChase: 'Chase Checking •••• 6104', pushAlerts: true, emailAlerts: true,
+                lowBalanceThreshold: 500
+            };
 
-    if (errEl) errEl.classList.add('hidden');
-    window.closeAuthModal();
-    var home = document.getElementById('public-homepage');
-    var app = document.getElementById('banking-app');
-    if (home) home.classList.add('hidden');
-    if (app) app.classList.remove('hidden');
-    var hdrName = document.getElementById('header-user-name');
-    var hdrId = document.getElementById('header-user-id');
-    var welcome = document.getElementById('welcome-user-banner');
-    if (hdrName) hdrName.textContent = account.name;
-    if (hdrId) hdrId.textContent = account.id;
-    if (welcome) welcome.textContent = 'Welcome, ' + account.name;
-    window.scrollTo(0, 0);
-    return false;
-};
+            window.__nikkiState = {
+                pendingSignup: null,
+                pendingOtp: null,
+                activeMuiKey: '',
+                user: {
+                    id: 'APX-482190',
+                    name: 'Nikki J. (Admin)',
+                    email: 'Nikki.j.@gmail.com',
+                    phone: '+1 (555) 019-4821',
+                    passcode: 'Michael22',
+                    transactionPin: '1234',
+                    checkingBalance: 24850.42,
+                    savingsBalance: 68420.15,
+                    settings: Object.assign({}, DEFAULT_SETTINGS)
+                }
+            };
 
-window.submitNikkiSignup = function (e) {
-    if (e && e.preventDefault) e.preventDefault();
-    var name = (document.getElementById('signup-name').value || '').trim();
-    var phone = (document.getElementById('signup-phone').value || '').trim();
-    var email = (document.getElementById('signup-email').value || '').trim();
-    var pass = (document.getElementById('signup-passcode').value || '');
-    if (!name || !phone || !email || pass.length < 6) return false;
+            function formatUSD(n) {
+                var v = Number(n) || 0;
+                return (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
 
-    var code = String(Math.floor(100000 + Math.random() * 900000));
-    window.__nikkiPendingSignup = {
-        name: name,
-        phone: phone,
-        email: email,
-        passcode: pass,
-        dob: (document.getElementById('signup-dob').value || '1994-06-18'),
-        address: (document.getElementById('signup-address').value || '').trim(),
-        otp: code
-    };
-    var otpBox = document.getElementById('signup-demo-otp');
-    var otpForm = document.getElementById('signup-otp-form');
-    if (otpBox) otpBox.textContent = code;
-    if (otpForm) otpForm.classList.remove('hidden');
-    return false;
-};
-</script>
+            window.showToast = function (msg) {
+                var el = document.getElementById('toast');
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.remove('hidden');
+                clearTimeout(window.__nikkiToastTimer);
+                window.__nikkiToastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3000);
+            };
+
+            window.toggleMobileMenu = function () {
+                var m = document.getElementById('mobile-nav-menu');
+                if (m) m.classList.toggle('hidden');
+            };
+
+            window.closeMobileMenu = function () {
+                var m = document.getElementById('mobile-nav-menu');
+                if (m) m.classList.add('hidden');
+            };
+
+            window.switchAuthTab = function (mode) {
+                var isLogin = mode !== 'signup';
+                var lf = document.getElementById('login-form');
+                var sp = document.getElementById('signup-panel');
+                var tl = document.getElementById('auth-tab-login');
+                var ts = document.getElementById('auth-tab-signup');
+                if (lf) lf.classList.toggle('hidden', !isLogin);
+                if (sp) sp.classList.toggle('hidden', isLogin);
+                if (tl) tl.className = isLogin ? 'py-2 rounded-xl text-xs font-bold bg-blue-600 text-white' : 'py-2 rounded-xl text-xs font-bold text-slate-700';
+                if (ts) ts.className = !isLogin ? 'py-2 rounded-xl text-xs font-bold bg-blue-600 text-white' : 'py-2 rounded-xl text-xs font-bold text-slate-700';
+            };
+
+            window.openAuthModal = function (mode) {
+                window.closeMobileMenu();
+                var modal = document.getElementById('auth-modal');
+                if (!modal) return;
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+                window.switchAuthTab(mode || 'login');
+            };
+
+            window.closeAuthModal = function () {
+                var modal = document.getElementById('auth-modal');
+                if (!modal) return;
+                modal.classList.add('hidden');
+                modal.style.display = '';
+            };
+
+            function enterDashboard(acc) {
+                window.__nikkiState.user = Object.assign({}, window.__nikkiState.user, acc);
+                window.closeAuthModal();
+                document.getElementById('public-homepage').classList.add('hidden');
+                document.getElementById('banking-app').classList.remove('hidden');
+                document.getElementById('header-user-name').textContent = window.__nikkiState.user.name;
+                document.getElementById('header-user-id').textContent = window.__nikkiState.user.id;
+                document.getElementById('welcome-user-banner').textContent = 'Welcome, ' + window.__nikkiState.user.name;
+                document.getElementById('profile-name').textContent = window.__nikkiState.user.name;
+                document.getElementById('profile-id').textContent = window.__nikkiState.user.id;
+                document.getElementById('profile-pin').textContent = window.__nikkiState.user.transactionPin;
+                window.scrollTo(0, 0);
+            }
+
+            window.submitNikkiLogin = function (e) {
+                if (e && e.preventDefault) e.preventDefault();
+                var id = (document.getElementById('login-identifier').value || '').trim().toLowerCase();
+                var pass = (document.getElementById('login-passcode').value || '').trim();
+                var err = document.getElementById('login-error');
+
+                var registry = [];
+                try { registry = JSON.parse(localStorage.getItem(REGISTRY_KEY) || '[]'); } catch (_) {}
+                var match = Array.isArray(registry) ? registry.find(function (a) {
+                    return (a.email && a.email.toLowerCase() === id) || (a.phone && a.phone.toLowerCase() === id) || (a.id && a.id.toLowerCase() === id);
+                }) : null;
+
+                if (match && match.passcode === pass) {
+                    if (err) err.classList.add('hidden');
+                    enterDashboard(match);
+                    return false;
+                }
+                if ((id === 'nikki.j.@gmail.com' || id === 'apx-482190') && pass === 'Michael22') {
+                    if (err) err.classList.add('hidden');
+                    enterDashboard(window.__nikkiState.user);
+                    return false;
+                }
+                if (err) {
+                    err.textContent = 'Invalid credentials. Use Nikki.j.@gmail.com / Michael22.';
+                    err.classList.remove('hidden');
+                }
+                return false;
+            };
+
+            window.submitNikkiSignup = function (e) {
+                if (e && e.preventDefault) e.preventDefault();
+                var code = String(Math.floor(100000 + Math.random() * 900000));
+                window.__nikkiState.pendingSignup = {
+                    name: (document.getElementById('signup-name').value || '').trim(),
+                    phone: (document.getElementById('signup-phone').value || '').trim(),
+                    email: (document.getElementById('signup-email').value || '').trim(),
+                    passcode: document.getElementById('signup-passcode').value
+                };
+                window.__nikkiState.pendingOtp = code;
+                document.getElementById('signup-demo-otp').textContent = code;
+                document.getElementById('signup-otp-form').classList.remove('hidden');
+                window.showToast('6-digit OTP code generated.');
+                return false;
+            };
+
+            window.submitNikkiOtp = function (e) {
+                if (e && e.preventDefault) e.preventDefault();
+                var input = (document.getElementById('signup-otp-input').value || '').trim();
+                if (input !== window.__nikkiState.pendingOtp) {
+                    window.showToast('Invalid 6-digit code.');
+                    return false;
+                }
+                var pending = window.__nikkiState.pendingSignup || {};
+                var acc = {
+                    id: 'APX-' + String(Math.floor(100000 + Math.random() * 900000)),
+                    name: pending.name || 'New Member',
+                    email: pending.email || '',
+                    phone: pending.phone || '',
+                    passcode: pending.passcode || '',
+                    transactionPin: '1234',
+                    checkingBalance: 24850.42,
+                    savingsBalance: 68420.15,
+                    settings: Object.assign({}, DEFAULT_SETTINGS)
+                };
+                var registry = [];
+                try { registry = JSON.parse(localStorage.getItem(REGISTRY_KEY) || '[]'); } catch (_) {}
+                registry.push(acc);
+                try { localStorage.setItem(REGISTRY_KEY, JSON.stringify(registry)); } catch (_) {}
+                enterDashboard(acc);
+                return false;
+            };
+
+            window.signOutDashboard = function () {
+                document.getElementById('banking-app').classList.add('hidden');
+                document.getElementById('public-homepage').classList.remove('hidden');
+                window.scrollTo(0, 0);
+            };
+
+            window.switchDashTab = function (name) {
+                ['home', 'cards', 'activity', 'profile'].forEach(function (t) {
+                    var panel = document.getElementById('tab-' + t);
+                    if (panel) panel.classList.toggle('hidden', t !== name);
+                });
+                document.querySelectorAll('.nav-btn').forEach(function (b) {
+                    b.classList.toggle('active', b.getAttribute('data-nav') === name);
+                });
+            };
+
+            window.openDashModal = function (title, html) {
+                document.getElementById('modal-title').textContent = title;
+                document.getElementById('modal-body').innerHTML = html;
+                var bd = document.getElementById('modal-backdrop');
+                bd.classList.remove('hidden');
+                bd.style.display = 'flex';
+            };
+
+            window.closeDashModal = function () {
+                var bd = document.getElementById('modal-backdrop');
+                bd.classList.add('hidden');
+                bd.style.display = '';
+            };
+
+            window.openSettingsModal = function () {
+                var s = window.__nikkiState.user.settings || DEFAULT_SETTINGS;
+                var u = window.__nikkiState.user;
+                window.openDashModal('Bank Settings (8 Sections)', [
+                    '<div class="space-y-2 text-xs">',
+                    '<button type="button" onclick="window.openSettingDetail(\'profile\')" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>1. Profile</strong> — ' + u.name + ' • SSN •••• ' + s.ssnLast4 + '</span><span>&gt;</span></button>',
+                    '<button type="button" onclick="window.openSettingDetail(\'security\')" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>2. Security</strong> — PIN ' + u.transactionPin + ' • 2FA ' + (s.twoFactor ? 'On' : 'Off') + '</span><span>&gt;</span></button>',
+                    '<button type="button" onclick="window.openSettingDetail(\'limits\')" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>3. Limits</strong> — ATM $' + s.atmLimit + ' • Debit $' + s.debitLimit + '</span><span>&gt;</span></button>',
+                    '<button type="button" onclick="window.openSettingDetail(\'wallets\')" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>4. Linked Wallets</strong> — ' + s.linkedCashApp + ' • ' + s.linkedChase + '</span><span>&gt;</span></button>',
+                    '<button type="button" onclick="window.openSettingDetail(\'alerts\')" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>5. Alerts</strong> — Threshold $' + s.lowBalanceThreshold + '</span><span>&gt;</span></button>',
+                    '<button type="button" onclick="window.openSettingDetail(\'tax\')" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>6. Tax Docs</strong> — 1099-INT / 1099-DIV</span><span>&gt;</span></button>',
+                    '<button type="button" onclick="window.copyRoutingNumber()" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between"><span><strong>7. Routing</strong> — ABA 021000021</span><span class="text-emerald-700 font-bold">Copy</span></button>',
+                    '<button type="button" onclick="window.closeDashModal();window.signOutDashboard();" class="w-full py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold">8. Sign Out</button>',
+                    '</div>'
+                ].join(''));
+            };
+
+            window.copyRoutingNumber = function () {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText('021000021').catch(function () {});
+                }
+                window.showToast('Copied routing number: 021000021');
+            };
+
+            window.openSettingDetail = function (key) {
+                var u = window.__nikkiState.user;
+                var s = u.settings || DEFAULT_SETTINGS;
+                var map = {
+                    profile: 'Name: ' + u.name + '<br>Email: ' + u.email + '<br>SSN Last 4: •••• ' + s.ssnLast4 + '<br>Address: ' + s.address,
+                    security: 'PIN: ' + u.transactionPin + '<br>2FA: ' + (s.twoFactor ? 'On' : 'Off') + '<br>Face ID: ' + (s.faceId ? 'On' : 'Off'),
+                    limits: 'ATM Daily: ' + formatUSD(s.atmLimit) + '<br>Debit Daily: ' + formatUSD(s.debitLimit) + '<br>Wallet Limit: ' + formatUSD(s.walletLimit),
+                    wallets: 'PayPal: ' + s.linkedPaypal + '<br>Cash App: ' + s.linkedCashApp + '<br>Bank: ' + s.linkedChase,
+                    alerts: 'Low Balance Threshold: ' + formatUSD(s.lowBalanceThreshold),
+                    tax: 'Forms Ready: 1099-INT, 1099-DIV'
+                };
+                window.openDashModal('Setting Details', '<div class="space-y-3 text-xs"><div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">' + (map[key] || '') + '</div><button type="button" onclick="window.openSettingsModal()" class="w-full py-2.5 rounded-xl bg-slate-950 text-white font-bold">Back to Settings</button></div>');
+            };
+
+            window.openQuickFeatureModal = function (name) {
+                window.openDashModal(name, '<div class="space-y-3 text-xs text-slate-600"><p>' + name + ' module is active for your session.</p><button type="button" onclick="window.closeDashModal()" class="w-full py-2.5 rounded-xl bg-slate-950 text-white font-bold">Done</button></div>');
+            };
+        })();
+    </script>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+    <div id="public-homepage" class="min-h-screen flex flex-col">
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-blue-100">
+            <div class="max-w-md mx-auto px-4 h-16 flex items-center justify-between">
+                <a href="#home" class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-full bg-blue-700 text-white font-black text-sm flex items-center justify-center">NJ</div>
+                    <div class="leading-tight">
+                        <p class="text-base font-extrabold text-slate-950">Nikki Bank</p>
+                        <p class="text-[10px] font-semibold text-blue-700">Secure • Simple • Reliable</p>
+                    </div>
+                </a>
+                <button type="button" onclick="window.toggleMobileMenu()" aria-label="Menu" class="w-10 h-10 rounded-xl bg-blue-50 flex flex-col items-center justify-center gap-1.5">
+                    <span class="w-5 h-0.5 bg-slate-950"></span>
+                    <span class="w-5 h-0.5 bg-slate-950"></span>
+                    <span class="w-5 h-0.5 bg-slate-950"></span>
+                </button>
+            </div>
+            <div id="mobile-nav-menu" class="hidden max-w-md mx-auto px-4 pb-4 bg-white border-t border-slate-100">
+                <div class="grid grid-cols-2 gap-2 pt-3">
+                    <button type="button" onclick="window.openAuthModal('login')" class="py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold">Log In</button>
+                    <button type="button" onclick="window.openAuthModal('signup')" class="py-2.5 rounded-xl bg-white border-2 border-blue-600 text-blue-600 text-xs font-extrabold">Open an Account</button>
+                </div>
+            </div>
+        </header>
+
+        <main id="home" class="flex-1 w-full max-w-md mx-auto px-4 py-8 space-y-6 text-center">
+            <h1 class="text-3xl font-black tracking-tight text-slate-950">
+                Banking Made <span class="text-blue-600">Simple.</span><br>
+                Secure &amp; Convenient.
+            </h1>
+            <p class="text-sm text-slate-600">Manage your money with confidence. Enjoy fast transfers, easy payments and top-notch security.</p>
+            <div class="space-y-3">
+                <button type="button" onclick="window.openAuthModal('login')" class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold shadow-lg">Log In →</button>
+                <button type="button" onclick="window.openAuthModal('signup')" class="w-full py-3.5 rounded-2xl bg-white border-2 border-blue-600 text-blue-600 text-sm font-extrabold">Open an Account</button>
+            </div>
+            <p class="text-xs font-semibold text-emerald-700">Protected with advanced security.</p>
+        </main>
+
+        <footer class="w-full max-w-md mx-auto rounded-t-3xl overflow-hidden">
+            <div class="northstar-lobby text-white px-6 py-9 text-center">
+                <p class="font-serif text-2xl font-black tracking-wider">NORTH STAR</p>
+                <p class="text-xs font-bold tracking-[0.35em] text-amber-300 mt-1">BANK</p>
+                <p class="text-[10px] tracking-[0.22em] text-slate-100 mt-2">TRUST • GROWTH • TOGETHER</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="auth-modal" class="hidden fixed inset-0 bg-slate-950/70 z-50 items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="hero-surface text-white px-5 py-4 flex items-center justify-between">
+                <h2 class="text-sm font-extrabold">Nikki Bank — Account Access</h2>
+                <button type="button" onclick="window.closeAuthModal()" class="w-8 h-8 rounded-xl bg-white/15 font-bold text-sm">✕</button>
+            </div>
+            <div class="px-5 pt-4">
+                <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+                    <button id="auth-tab-login" type="button" onclick="window.switchAuthTab('login')" class="py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Log In</button>
+                    <button id="auth-tab-signup" type="button" onclick="window.switchAuthTab('signup')" class="py-2 rounded-xl text-xs font-bold text-slate-700">Create Account</button>
+                </div>
+            </div>
+            <div class="p-5 overflow-y-auto">
+                <form id="login-form" onsubmit="return window.submitNikkiLogin(event);" class="space-y-3.5">
+                    <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-semibold"></div>
+                    <input id="login-identifier" type="text" required placeholder="Nikki.j.@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <input id="login-passcode" type="password" required placeholder="Passcode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold">Log In</button>
+                </form>
+
+                <div id="signup-panel" class="hidden space-y-3">
+                    <form id="signup-form" onsubmit="return window.submitNikkiSignup(event);" class="space-y-3">
+                        <input id="signup-name" type="text" required placeholder="Full Legal Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        <input id="signup-phone" type="tel" required placeholder="Phone Number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        <input id="signup-email" type="email" required placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        <input id="signup-dob" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
+                        <input id="signup-address" type="text" placeholder="Residential Address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
+                        <input id="signup-passcode" type="password" minlength="6" required placeholder="Create Passcode (min. 6 chars)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">Verify ID &amp; Send 6-Digit Code</button>
+                    </form>
+
+                    <form id="signup-otp-form" onsubmit="return window.submitNikkiOtp(event);" class="hidden pt-3 border-t border-slate-200 space-y-3">
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs flex items-center justify-between">
+                            <span>Demo OTP Code:</span>
+                            <strong id="signup-demo-otp" class="font-mono tracking-widest text-sm">000000</strong>
+                        </div>
+                        <input id="signup-otp-input" type="text" maxlength="6" required placeholder="Enter 6-digit code" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-slate-950 text-white text-sm font-bold">Verify &amp; Enter Bank</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="banking-app" class="hidden min-h-screen bg-slate-100 pb-24">
+        <div class="max-w-md mx-auto px-4 pt-4 space-y-4">
+            <header class="flex items-center justify-between">
+                <div>
+                    <p id="header-user-name" class="text-sm font-bold text-slate-900">Member</p>
+                    <p id="header-user-id" class="text-[11px] font-mono text-slate-500">APX-482190</p>
+                </div>
+                <div class="flex gap-1.5">
+                    <button type="button" onclick="window.openSettingsModal()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold">Settings</button>
+                    <button type="button" onclick="window.signOutDashboard()" class="px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700">Sign Out</button>
+                </div>
+            </header>
+
+            <section id="tab-home" class="space-y-4">
+                <div class="hero-surface text-white rounded-3xl p-5 space-y-4">
+                    <p id="welcome-user-banner" class="text-xs text-emerald-300 font-bold">Welcome, Nikki J. (Admin)</p>
+                    <p class="text-3xl font-extrabold">$93,270.57</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" onclick="window.openQuickFeatureModal('MadMask ACH Transfer')" class="py-4 rounded-2xl bg-white text-slate-950 text-sm font-bold">Transfer</button>
+                        <button type="button" onclick="window.openQuickFeatureModal('PayPal Transfer')" class="py-4 rounded-2xl bg-white text-blue-900 text-sm font-bold">PayPal</button>
+                        <button type="button" onclick="window.openQuickFeatureModal('Cash App Transfer')" class="py-4 rounded-2xl bg-[#00d632] text-slate-950 text-sm font-extrabold">Cash App</button>
+                        <button type="button" onclick="window.openQuickFeatureModal('Cards / Loans')" class="py-4 rounded-2xl bg-slate-800 text-amber-300 text-sm font-bold">Cards / Loans</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-cards" class="hidden bg-white rounded-2xl p-4 border border-slate-200 text-xs space-y-2">
+                <p class="font-bold text-slate-900">North Star Platinum Debit •••• 4821</p>
+                <button type="button" onclick="window.openSettingsModal()" class="px-3 py-2 rounded-xl bg-slate-950 text-white font-bold">Bank Settings</button>
+            </section>
+
+            <section id="tab-activity" class="hidden bg-white rounded-2xl p-4 border border-slate-200 text-xs">
+                <p class="font-bold text-slate-900">Direct Deposit — Payroll (+$4,820.00)</p>
+            </section>
+
+            <section id="tab-profile" class="hidden bg-white rounded-2xl p-4 border border-slate-200 text-xs space-y-1.5">
+                <p><strong>Name:</strong> <span id="profile-name">Member</span></p>
+                <p><strong>ID:</strong> <span id="profile-id">APX-482190</span></p>
+                <p><strong>PIN:</strong> <span id="profile-pin">1234</span></p>
+            </section>
+        </div>
+
+        <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200">
+            <div class="max-w-md mx-auto grid grid-cols-4 gap-1 p-2">
+                <button type="button" data-nav="home" onclick="window.switchDashTab('home')" class="nav-btn active py-2 rounded-xl border text-xs font-bold">Home</button>
+                <button type="button" data-nav="cards" onclick="window.switchDashTab('cards')" class="nav-btn py-2 rounded-xl border text-xs font-bold">Cards</button>
+                <button type="button" data-nav="activity" onclick="window.switchDashTab('activity')" class="nav-btn py-2 rounded-xl border text-xs font-bold">Activity</button>
+                <button type="button" data-nav="profile" onclick="window.switchDashTab('profile')" class="nav-btn py-2 rounded-xl border text-xs font-bold">Profile</button>
+            </div>
+        </nav>
+    </div>
+
+    <div id="modal-backdrop" class="hidden fixed inset-0 bg-slate-950/60 z-50 items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="modal-title" class="text-sm font-extrabold text-slate-900">Modal</h3>
+                <button type="button" onclick="window.closeDashModal()" class="w-8 h-8 rounded-xl bg-slate-100 font-bold text-sm">✕</button>
+            </div>
+            <div id="modal-body" class="p-5 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-slate-950 text-white text-xs font-semibold shadow-xl"></div>
+</body>
+</html>
