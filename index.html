@@ -119,9 +119,6 @@
             if (ts) ts.className = !isLogin
                 ? 'py-2 rounded-xl text-xs font-bold bg-royal-600 text-white cursor-pointer'
                 : 'py-2 rounded-xl text-xs font-bold text-slate-700 cursor-pointer';
-            if (!isLogin && typeof window.checkSignupLock === 'function') {
-                window.checkSignupLock();
-            }
         };
         window.openAuthModal = function (mode) {
             window.closeMobileMenu();
@@ -222,7 +219,7 @@
                                 <div class="w-7 h-7 rounded-full bg-royal-600 text-white text-[10px] font-extrabold flex items-center justify-center">NJ</div>
                                 <div class="leading-tight">
                                     <p class="text-[9px] text-slate-500 font-semibold">Welcome back</p>
-                                    <p class="text-[11px] font-extrabold text-navy-950"> lisa J.</p>
+                                    <p class="text-[11px] font-extrabold text-navy-950">Lisa J.</p>
                                 </div>
                             </div>
                             <span class="w-6 h-6 rounded-full bg-white text-emerald-600 flex items-center justify-center text-[10px] font-bold shadow-sm">💬</span>
@@ -406,10 +403,10 @@
                     <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-semibold"></div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Email, User ID, or Phone</label>
-                        <input id="login-identifier" type="text" required placeholder="Nikki.j.@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
+                        <input id="login-identifier" type="text" required placeholder="Email or User ID" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1">Passcode</label>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Passcode / Password</label>
                         <input id="login-passcode" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
                     </div>
                     <button type="submit" class="w-full py-3 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-extrabold cursor-pointer">Log In</button>
@@ -433,9 +430,19 @@
                             <img id="signup-id-preview" alt="ID preview" class="hidden w-12 h-9 rounded-lg object-cover border border-slate-300 shrink-0">
                         </label>
                         <input id="signup-id-file" type="file" accept="image/*" class="hidden">
-                        <input id="signup-passcode" type="password" minlength="6" required placeholder="Create Passcode (min. 6 chars)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        <input id="signup-passcode" type="password" minlength="6" required placeholder="Create Passcode / Password (min. 6 chars)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                         <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold cursor-pointer">Verify ID &amp; Send 6-Digit Code</button>
                     </form>
+
+                    <div id="signup-otp-step" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                        <div class="text-center space-y-1">
+                            <p class="text-xs font-extrabold text-navy-950">6-Digit Verification Code Sent</p>
+                            <p id="signup-otp-sent-to" class="text-[11px] text-slate-600"></p>
+                            <p class="text-[11px] font-mono text-emerald-700">Demo Code: <strong id="signup-otp-demo-code"></strong></p>
+                        </div>
+                        <input id="signup-otp-input" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-center text-base font-mono font-bold tracking-widest">
+                        <button id="signup-otp-verify-btn" type="button" class="w-full py-3 rounded-xl bg-navy-950 text-white text-sm font-extrabold cursor-pointer">Verify &amp; Open Account ($0.00)</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -481,12 +488,12 @@
                             </button>
                         </div>
                         <div class="flex items-baseline gap-2.5 mt-1.5 flex-wrap">
-                            <h2 id="total-balance-display" class="text-3xl font-extrabold tracking-tight">$93,270.57</h2>
-                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">+$4,820.00</span>
+                            <h2 id="total-balance-display" class="text-3xl font-extrabold tracking-tight">$0.00</h2>
+                            <span id="balance-delta-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Active</span>
                         </div>
                         <div class="mt-3 space-y-1 text-xs text-slate-300">
-                            <p>Checking •••• 4821: <strong id="checking-balance-display" class="text-white">$24,850.42</strong></p>
-                            <p>Savings •••• 9034: <strong id="savings-balance-display" class="text-white">$68,420.15</strong></p>
+                            <p>Checking •••• 4821: <strong id="checking-balance-display" class="text-white">$0.00</strong></p>
+                            <p>Savings •••• 9034: <strong id="savings-balance-display" class="text-white">$0.00</strong></p>
                         </div>
                     </div>
 
@@ -551,7 +558,7 @@
                 </div>
                 <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5 text-xs text-slate-600">
                     <p class="font-bold text-slate-900 text-sm">Card &amp; PIN Controls</p>
-                    <p>• Outbound transfers require your 4-digit Transaction PIN and a MuI Key issued by Customer Care.</p>
+                    <p>• Outbound transfers require your 4-digit Transaction PIN (<strong>2525</strong>) and a MuI Key issued by Customer Care.</p>
                     <div class="grid grid-cols-2 gap-2">
                         <button id="cards-loan-btn" type="button" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer">Instant Loan</button>
                         <button id="cards-settings-btn" type="button" class="py-2.5 rounded-xl bg-navy-950 text-white text-xs font-bold hover:bg-navy-900 cursor-pointer">Bank Settings</button>
@@ -600,6 +607,57 @@
         </nav>
     </div>
 
+    <!-- PROFESSIONAL ADMIN DASHBOARD -->
+    <div id="admin-app" class="hidden min-h-screen bg-slate-950 text-slate-100 pb-12">
+        <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-amber-400/20">
+            <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 font-black text-sm flex items-center justify-center shrink-0">NS</div>
+                    <div class="min-w-0 leading-tight">
+                        <p class="text-sm font-extrabold text-white truncate">Northstar Command Board</p>
+                        <p class="text-[11px] text-amber-300/90 truncate">Admin • Northstar@gmail.com</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="admin-toggle-passwords-btn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 cursor-pointer">Show Passwords</button>
+                    <button id="admin-signout-btn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-xs font-bold text-rose-300 cursor-pointer">Sign Out</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-3xl mx-auto px-4 pt-5 space-y-5">
+            <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Total Users</p>
+                    <p id="admin-stat-users" class="text-2xl font-black text-white mt-1">0</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Active</p>
+                    <p id="admin-stat-active" class="text-2xl font-black text-emerald-400 mt-1">0</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Disabled</p>
+                    <p id="admin-stat-disabled" class="text-2xl font-black text-amber-400 mt-1">0</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Total Funded</p>
+                    <p id="admin-stat-funded" class="text-xl font-black text-amber-300 mt-1">$0.00</p>
+                </div>
+            </section>
+
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                <div class="flex-1">
+                    <input id="admin-search-input" type="text" placeholder="Search users by name, email, phone, or Apex ID..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="admin-gen-mui-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold hover:bg-amber-300 cursor-pointer">Generate MuI Key</button>
+                </div>
+            </section>
+
+            <section id="admin-users-list" class="space-y-3"></section>
+        </main>
+    </div>
+
     <div id="modal-backdrop" class="hidden fixed inset-0 bg-slate-950/60 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
@@ -616,79 +674,63 @@
     document.addEventListener('DOMContentLoaded', function () {
         'use strict';
 
+        const ADMIN_EMAIL = 'northstar@gmail.com';
+        const ADMIN_PASS = 'madmask22';
+        const DEFAULT_PIN = '2525';
         const REGISTRY_KEY = 'apex_accounts_registry_v1';
-        const SIGNUP_LOCK_KEY = 'apex_pending_verification_until';
-        const SIGNUP_LOCK_INFO_KEY = 'apex_pending_verification_info';
         const memoryStorage = {};
         function storageGet(k) { try { return localStorage.getItem(k); } catch (_) { return memoryStorage[k] || null; } }
         function storageSet(k, v) { try { localStorage.setItem(k, v); } catch (_) { memoryStorage[k] = v; } }
 
         const DEFAULT_SETTINGS = {
-            address: '742 Evergreen Terrace, Apt 4B, New York, NY 10013',
-            dob: '1994-06-18', ssnLast4: '8492', faceId: true, twoFactor: true, loginAlerts: true,
+            address: '',
+            dob: '', ssnLast4: '0000', faceId: true, twoFactor: true, loginAlerts: true,
             atmLimit: 1500, debitLimit: 5000, walletLimit: 2500, intlEnabled: true,
-            linkedPaypal: 'Nikki.j.@gmail.com', linkedCashApp: '$marcusj',
-            linkedChase: 'Chase Checking •••• 6104', pushAlerts: true, emailAlerts: true,
+            linkedPaypal: '', linkedCashApp: '',
+            linkedChase: '', pushAlerts: true, emailAlerts: true,
             smsAlerts: false, lowBalanceThreshold: 500, p2pReceipts: true
         };
 
-        const DEFAULT_TRANSACTIONS = [
-            { title: 'Direct Deposit — Payroll', meta: 'Checking •••• 4821 • Dec 18, 2026', amount: 4820.00, type: 'income' },
-            { title: 'Apex Supermarket & Goods', meta: 'Enterprise POS •••• 4821 • Dec 14, 2026', amount: -186.40, type: 'expense' },
-            { title: 'Cash App to $maya_pay', meta: 'Cash App • Instant • Nov 29, 2026', amount: -320.00, type: 'expense' },
-            { title: 'PayPal to devon.brooks@gmail.com', meta: 'PayPal Payout • PP-849201 • Nov 19, 2026', amount: -540.00, type: 'expense' },
-            { title: 'Metro Enterprise Supply Co.', meta: 'Debit Card •••• 4821 • Oct 28, 2026', amount: -412.75, type: 'expense' },
-            { title: 'P2P Transfer to APX-774120', meta: 'Apex Transfer • Verified • Oct 15, 2026', amount: -250.00, type: 'expense' },
-            { title: 'Transfer to Marcus Bennett', meta: 'MadMask ACH • JPMorgan Chase • Sep 22, 2026', amount: -620.00, type: 'expense' },
-            { title: 'PayPal to elena.rodriguez@example.com', meta: 'PayPal Payout • Instant • Sep 09, 2026', amount: -145.50, type: 'expense' },
-            { title: 'Cash App to $derek_kim', meta: 'Cash App • Instant • Aug 27, 2026', amount: -88.00, type: 'expense' },
-            { title: 'Transfer to Priya Patel', meta: 'Apex P2P • Verified • Aug 12, 2026', amount: -410.00, type: 'expense' },
-            { title: 'Transfer to Daniel ', meta: 'MadMask ACH • Bank of America • Jul 24, 2026', amount: -950.00, type: 'expense'},
-            { title: 'Cash App to $sophia_chen', meta: 'Cash App • Instant • Jul 06, 2026', amount: -215.25, type: 'expense' },
-            { title: 'PayPal to liam.gallagher@example.com', meta: 'PayPal Payout • Instant • Jun 19, 2026', amount: -76.90, type: 'expense' },
-            { title: 'Transfer to Hannah Morales', meta: 'MadMask ACH • Wells Fargo • Jun 02, 2026', amount: -1200.00, type: 'expense' },
-            { title: 'Cash App to $trevor_hayes', meta: 'Cash App • Instant • May 18, 2026', amount: -55.00, type: 'expense' },
-            { title: 'Transfer to Amina Hassan', meta: 'Apex P2P • Verified • May 04, 2026', amount: -340.00, type: 'expense' },
-            { title: 'PayPal to nathan.cole@example.com', meta: 'PayPal Payout • Instant • Apr 21, 2026', amount: -198.40, type: 'expense' },
-            { title: 'Transfer to Olivia Foster', meta: 'MadMask ACH • Citibank • Apr 07, 2026', amount: -475.00, type: 'expense' },
-            { title: 'Cash App to $lucas_rivera', meta: 'Cash App • Instant • Mar 25, 2026', amount: -130.00, type: 'expense' },
-            { title: 'Transfer to Grace Mensah', meta: 'Apex P2P • Verified • Mar 11, 2026', amount: -285.00, type: 'expense' },
-            { title: 'Transfer to Caleb Wright', meta: 'MadMask ACH • Capital One • Feb 26, 2026', amount: -710.00, type: 'expense' },
-            { title: 'Direct Deposit — Bonus Payout', meta: 'Checking •••• 4821 • Feb 10, 2026', amount: 3450.00, type: 'income' },
-            { title: 'Apple Store Fifth Ave', meta: 'Debit Card •••• 4821 • Jan 28, 2026', amount: -1199.00, type: 'expense' },
-            { title: 'Delta Air Lines — Roundtrip', meta: 'Debit Card •••• 4821 • Jan 12, 2026', amount: -642.80, type: 'expense' },
-            { title: 'Transfer to Samuel Adeyemi', meta: 'MadMask ACH • JPMorgan Chase • Dec 29, 2025', amount: -820.00, type: 'expense' },
-            { title: 'PayPal Refund — Best Buy', meta: 'PayPal Credit • Dec 16, 2025', amount: 289.99, type: 'income' },
-            { title: 'Whole Foods Market', meta: 'Enterprise POS •••• 4821 • Dec 03, 2025', amount: -164.35, type: 'expense' },
-            { title: 'Direct Deposit — Payroll', meta: 'Checking •••• 4821 • Nov 21, 2025', amount: 4820.00, type: 'income' },
-            { title: 'Cash App to $nina_styles', meta: 'Cash App • Instant • Nov 08, 2025', amount: -140.00, type: 'expense' },
-            { title: 'Amazon Prime Marketplace', meta: 'Debit Card •••• 4821 • Oct 22, 2025', amount: -94.60, type: 'expense' },
-            { title: 'Savings Interest Credit', meta: 'Savings •••• 9034 • Oct 01, 2025', amount: 184.22, type: 'income' },
-            { title: 'Transfer to Michael Brooks', meta: 'MadMask ACH • Bank of America • Sep 14, 2025', amount: -550.00, type: 'expense' },
-            { title: 'Uber Eats — Order #9921', meta: 'Debit Card •••• 4821 • Aug 30, 2025', amount: -48.75, type: 'expense' },
-            { title: 'Direct Deposit — Payroll', meta: 'Checking •••• 4821 • Jul 18, 2025', amount: 4820.00, type: 'income' },
-            { title: 'Netflix & Spotify Annual', meta: 'Debit Card •••• 4821 • May 05, 2025', amount: -249.00, type: 'expense' },
-            { title: 'Transfer to Clara Jensen', meta: 'Apex P2P • Verified • Feb 19, 2025', amount: -375.00, type: 'expense' }
-        ];
-
         const state = {
             pendingIdDataUrl: '',
-            balanceHidden: false, activeMuiKey: '', pendingTx: null, pinDigits: [],
-            accountsRegistry: [], loans: [], qrStream: null, qrTimer: null,
+            pendingSignupAccount: null,
+            pendingOtpCode: '',
+            balanceHidden: false,
+            activeMuiKey: '',
+            pendingTx: null,
+            pinDigits: [],
+            accountsRegistry: [],
+            loans: [],
+            qrStream: null,
+            qrTimer: null,
+            adminShowPasswords: false,
             user: {
-                id: 'APX-482190', name: 'Nikki J.', role: 'user', email: 'Nikki.j.@gmail.com',
-                phone: '+1 (555) 019-4821', passcode: 'Michael22', transactionPin: '2525',
-                avatarUrl: '', idCardUrl: '',
-                checkingBalance: 24850.42, savingsBalance: 68420.15,
+                id: 'APX-482190',
+                name: 'Nikki J.',
+                role: 'user',
+                status: 'active',
+                email: 'Nikki.j.@gmail.com',
+                phone: '+1 (555) 019-4821',
+                passcode: 'Michael22',
+                transactionPin: DEFAULT_PIN,
+                avatarUrl: '',
+                idCardUrl: '',
+                checkingBalance: 0,
+                savingsBalance: 0,
                 settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
-                transactions: JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS))
+                transactions: []
             }
         };
 
         function sanitizeUser(u) {
             if (!u) return u;
-            u.name = String(u.name || 'Nikki J.').replace(/\s*\(Admin\)\s*/gi, '').trim() || 'Nikki J.';
+            u.name = String(u.name || 'Member').replace(/\s*\(Admin\)\s*/gi, '').trim() || 'Member';
             u.role = 'user';
+            u.status = u.status === 'disabled' ? 'disabled' : 'active';
+            u.transactionPin = DEFAULT_PIN;
+            u.checkingBalance = Number(u.checkingBalance) || 0;
+            u.savingsBalance = Number(u.savingsBalance) || 0;
+            if (!Array.isArray(u.transactions)) u.transactions = [];
             return u;
         }
 
@@ -705,38 +747,6 @@
             clearTimeout(window.__apxToastTimer);
             window.__apxToastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
         }
-
-        function renderSignupLockScreen(name, email, untilMs) {
-            const panel = document.getElementById('signup-panel');
-            if (!panel) return;
-            const returnDate = new Date(untilMs).toLocaleDateString('en-US', {
-                month: 'long', day: 'numeric', year: 'numeric'
-            });
-            panel.innerHTML = `
-                <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-center space-y-3">
-                    <div class="w-12 h-12 mx-auto rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-black">⏳</div>
-                    <h3 class="text-base font-extrabold text-navy-950">Verification Pending (7 Days)</h3>
-                    <p class="text-xs text-slate-700 leading-relaxed">
-                        Thank you${name ? ', <strong>' + name + '</strong>' : ''}. Your signup and ID submission${email ? ' for <strong>' + email + '</strong>' : ''} have been received.
-                    </p>
-                    <p class="text-xs font-semibold text-amber-900 bg-amber-100/70 rounded-xl p-3">
-                        Please come back in <strong>7 days</strong> (on or after <strong>${returnDate}</strong>) to verify that you signed up for the bank group. Access is temporarily locked during review.
-                    </p>
-                    <button type="button" onclick="window.closeAuthModal()" class="w-full py-3 rounded-xl bg-navy-950 text-white text-xs font-bold cursor-pointer">
-                        Close
-                    </button>
-                </div>
-            `;
-        }
-
-        window.checkSignupLock = function () {
-            const until = Number(storageGet(SIGNUP_LOCK_KEY) || '0');
-            if (until && until > Date.now()) {
-                let info = {};
-                try { info = JSON.parse(storageGet(SIGNUP_LOCK_INFO_KEY) || '{}'); } catch (_) {}
-                renderSignupLockScreen(info.name || '', info.email || '', until);
-            }
-        };
 
         function getInitials(name) {
             const parts = String(name || 'NJ').trim().split(/\s+/);
@@ -818,8 +828,6 @@
 
         function syncUserUI() {
             sanitizeUser(state.user);
-            const pin = /^\d{4}$/.test(String(state.user.transactionPin || '')) ? state.user.transactionPin : '2525';
-            state.user.transactionPin = pin;
             document.getElementById('header-user-name').textContent = state.user.name;
             document.getElementById('header-user-id').textContent = state.user.id;
             document.getElementById('welcome-user-banner').textContent = 'Welcome, ' + state.user.name;
@@ -827,21 +835,29 @@
             document.getElementById('card-holder-name').textContent = state.user.name.toUpperCase();
             document.getElementById('profile-name').textContent = state.user.name;
             document.getElementById('profile-id').textContent = state.user.id;
-            document.getElementById('profile-pin').textContent = pin;
+            document.getElementById('profile-pin').textContent = DEFAULT_PIN;
             renderAvatar();
         }
 
         function updateBalancesUI() {
             const chk = Number(state.user.checkingBalance) || 0;
             const sav = Number(state.user.savingsBalance) || 0;
-            document.getElementById('total-balance-display').textContent = state.balanceHidden ? '••••••••' : formatUSD(chk + sav);
+            const total = chk + sav;
+            document.getElementById('total-balance-display').textContent = state.balanceHidden ? '••••••••' : formatUSD(total);
             document.getElementById('checking-balance-display').textContent = state.balanceHidden ? '••••••' : formatUSD(chk);
             document.getElementById('savings-balance-display').textContent = state.balanceHidden ? '••••••' : formatUSD(sav);
             document.getElementById('balance-eye-label').textContent = state.balanceHidden ? 'Show' : 'Hide';
+            document.getElementById('balance-delta-badge').textContent = total > 0 ? 'Funded' : '$0.00 Balance';
         }
 
         function renderTransactions() {
             const list = state.user.transactions || [];
+            if (!list.length) {
+                const emptyHtml = '<p class="py-4 text-center text-xs text-slate-500">No transactions yet. Balance is $0.00.</p>';
+                document.getElementById('home-transactions-list').innerHTML = emptyHtml;
+                document.getElementById('all-transactions-list').innerHTML = emptyHtml;
+                return;
+            }
             const markup = (items) => items.map(t => {
                 const isPending = t.type === 'pending';
                 const pos = Number(t.amount) >= 0;
@@ -883,15 +899,134 @@
         function enterDashboardSession(account, notice) {
             state.user = sanitizeUser(JSON.parse(JSON.stringify(account)));
             if (!state.user.settings) state.user.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-            if (!Array.isArray(state.user.transactions)) state.user.transactions = JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS));
             syncUserUI(); updateBalancesUI(); renderTransactions();
             window.closeAuthModal();
             document.getElementById('public-homepage').classList.add('hidden');
+            document.getElementById('admin-app').classList.add('hidden');
             document.getElementById('banking-app').classList.remove('hidden');
             switchTab('home');
             window.scrollTo(0, 0);
             setTimeout(positionTawkMiddle, 120);
             if (notice) showToast(notice);
+        }
+
+        function renderAdminDashboard() {
+            loadAccountsRegistry();
+            const q = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
+            const users = state.accountsRegistry;
+            const totalFunded = users.reduce((sum, u) => sum + (Number(u.checkingBalance) || 0) + (Number(u.savingsBalance) || 0), 0);
+            const disabledCount = users.filter(u => u.status === 'disabled').length;
+
+            document.getElementById('admin-stat-users').textContent = String(users.length);
+            document.getElementById('admin-stat-active').textContent = String(users.length - disabledCount);
+            document.getElementById('admin-stat-disabled').textContent = String(disabledCount);
+            document.getElementById('admin-stat-funded').textContent = formatUSD(totalFunded);
+
+            const filtered = users.filter(u => {
+                if (!q) return true;
+                return (
+                    String(u.name || '').toLowerCase().includes(q) ||
+                    String(u.email || '').toLowerCase().includes(q) ||
+                    String(u.phone || '').toLowerCase().includes(q) ||
+                    String(u.id || '').toLowerCase().includes(q)
+                );
+            });
+
+            const container = document.getElementById('admin-users-list');
+            if (!filtered.length) {
+                container.innerHTML = '<div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-sm text-slate-400">No registered users match your search yet.</div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map((u) => {
+                const isDisabled = u.status === 'disabled';
+                const passDisplay = state.adminShowPasswords ? (u.passcode || '') : '••••••••';
+                return `
+                    <article class="bg-slate-900 border ${isDisabled ? 'border-rose-500/40' : 'border-slate-800'} rounded-2xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-sm font-extrabold text-white">${u.name}</h3>
+                                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">${u.id}</span>
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isDisabled ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">${isDisabled ? 'Disabled' : 'Active'}</span>
+                                </div>
+                                <p class="text-xs text-slate-300 mt-1">Email: <strong class="text-amber-300">${u.email || '—'}</strong> • Password: <strong class="font-mono text-white">${passDisplay}</strong></p>
+                                <p class="text-[11px] text-slate-400">Phone: ${u.phone || '—'} • PIN: ${DEFAULT_PIN}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-[11px] text-slate-400">Total Balance</p>
+                                <p class="text-base font-black text-emerald-400">${formatUSD((Number(u.checkingBalance) || 0) + (Number(u.savingsBalance) || 0))}</p>
+                                <p class="text-[10px] text-slate-400">Chk ${formatUSD(u.checkingBalance)} • Sav ${formatUSD(u.savingsBalance)}</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 pt-1">
+                            <button type="button" data-admin-fund="${u.id}" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer">Fund Account</button>
+                            <button type="button" data-admin-toggle="${u.id}" class="py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-300 text-xs font-bold cursor-pointer">${isDisabled ? 'Enable' : 'Disable'}</button>
+                            <button type="button" data-admin-delete="${u.id}" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-300 text-xs font-bold cursor-pointer">Delete</button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function openAdminFundModal(userId) {
+            const target = state.accountsRegistry.find(a => a.id === userId);
+            if (!target) return;
+            openModal('Fund User — ' + target.name, `
+                <form id="admin-fund-form" class="space-y-3 text-xs">
+                    <div class="p-3 rounded-xl bg-slate-100 text-slate-800">
+                        <p class="font-bold">${target.name} (${target.email})</p>
+                        <p class="text-slate-500">Current: Checking ${formatUSD(target.checkingBalance)} • Savings ${formatUSD(target.savingsBalance)}</p>
+                    </div>
+                    <div>
+                        <label class="font-semibold text-slate-700 block mb-1">Target Wallet</label>
+                        <select id="admin-fund-wallet" class="w-full px-3 py-2.5 rounded-xl border border-slate-300">
+                            <option value="checking">Checking •••• 4821</option>
+                            <option value="savings">Savings •••• 9034</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-semibold text-slate-700 block mb-1">Amount to Add (USD)</label>
+                        <input id="admin-fund-amount" type="number" min="0.01" step="0.01" required placeholder="500.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold cursor-pointer">Credit User Account</button>
+                </form>
+            `);
+
+            document.getElementById('admin-fund-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const wallet = document.getElementById('admin-fund-wallet').value;
+                const amt = Number(document.getElementById('admin-fund-amount').value);
+                if (!amt || amt <= 0) return showToast('Enter a valid amount.');
+                if (wallet === 'savings') target.savingsBalance = (Number(target.savingsBalance) || 0) + amt;
+                else target.checkingBalance = (Number(target.checkingBalance) || 0) + amt;
+                target.transactions.unshift({
+                    title: `Admin Deposit (${wallet === 'savings' ? 'Savings' : 'Checking'})`,
+                    meta: 'Credited by Northstar Admin',
+                    amount: amt,
+                    type: 'income'
+                });
+                storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
+                if (state.user.id === target.id) {
+                    state.user = sanitizeUser(JSON.parse(JSON.stringify(target)));
+                    updateBalancesUI();
+                    renderTransactions();
+                }
+                closeModal();
+                renderAdminDashboard();
+                showToast('Funded ' + target.name + ' with ' + formatUSD(amt));
+            });
+        }
+
+        function enterAdminSession() {
+            window.closeAuthModal();
+            document.getElementById('public-homepage').classList.add('hidden');
+            document.getElementById('banking-app').classList.add('hidden');
+            document.getElementById('admin-app').classList.remove('hidden');
+            renderAdminDashboard();
+            window.scrollTo(0, 0);
+            showToast('Signed in to Northstar Admin Dashboard.');
         }
 
         function openQrScannerModal(targetInputId, labelText) {
@@ -1005,7 +1140,7 @@
                         <p class="text-emerald-800">Reason: ${pendingTx.reason || 'Transfer'}</p>
                     </div>
                     <div class="text-center space-y-2">
-                        <p class="text-xs font-semibold text-slate-600">Enter 4-digit PIN (default: ${state.user.transactionPin})</p>
+                        <p class="text-xs font-semibold text-slate-600">Enter 4-digit PIN (default: ${DEFAULT_PIN})</p>
                         <div id="pin-boxes" class="flex items-center justify-center gap-3 py-1">
                             <div class="pin-box active"></div><div class="pin-box"></div><div class="pin-box"></div><div class="pin-box"></div>
                         </div>
@@ -1029,7 +1164,7 @@
             document.querySelector('[data-pin-action="clear"]').addEventListener('click', () => { state.pinDigits = []; renderPinBoxes(); });
             document.querySelector('[data-pin-action="back"]').addEventListener('click', () => { state.pinDigits.pop(); renderPinBoxes(); });
             document.getElementById('pin-verify-btn').addEventListener('click', () => {
-                if (state.pinDigits.join('') !== state.user.transactionPin) {
+                if (state.pinDigits.join('') !== DEFAULT_PIN) {
                     state.pinDigits = []; renderPinBoxes();
                     document.getElementById('pin-feedback').textContent = 'Incorrect 4-digit PIN.';
                     return showToast('Invalid 4-digit transaction PIN.');
@@ -1186,7 +1321,6 @@
                             <input id="pp-amount-input" type="number" min="1" step="0.01" placeholder="0" class="w-36 focus:outline-none bg-transparent">
                         </div>
                         <span class="px-3 py-1.5 rounded-full border border-slate-300 text-xs font-bold text-slate-800">USD</span>
-                       
                     </div>
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
                         <p class="font-extrabold text-slate-900 text-sm">Review</p>
@@ -1342,7 +1476,7 @@
                         <span class="text-slate-400 font-bold">&gt;</span>
                     </button>
                     <button type="button" data-setting="security" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
-                        <span><strong>2. Security</strong> — PIN ${state.user.transactionPin} • 2FA ${s.twoFactor ? 'On' : 'Off'}</span>
+                        <span><strong>2. Security</strong> — PIN ${DEFAULT_PIN} • 2FA ${s.twoFactor ? 'On' : 'Off'}</span>
                         <span class="text-slate-400 font-bold">&gt;</span>
                     </button>
                     <button type="button" data-setting="limits" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
@@ -1350,7 +1484,7 @@
                         <span class="text-slate-400 font-bold">&gt;</span>
                     </button>
                     <button type="button" data-setting="wallets" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
-                        <span><strong>4. Linked Wallets</strong> — ${s.linkedCashApp} • ${s.linkedChase}</span>
+                        <span><strong>4. Linked Wallets</strong> — ${s.linkedCashApp || 'None'} • ${s.linkedChase || 'None'}</span>
                         <span class="text-slate-400 font-bold">&gt;</span>
                     </button>
                     <button type="button" data-setting="alerts" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
@@ -1362,7 +1496,7 @@
                         <span class="text-slate-400 font-bold">&gt;</span>
                     </button>
                     <button type="button" data-setting="routing" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
-                        <span><strong>7. Routing</strong> — lowa 021000021</span>
+                        <span><strong>7. Routing</strong> — ABA 021000021</span>
                         <span class="text-emerald-700 font-bold">Copy</span>
                     </button>
                     <button id="settings-signout-btn" type="button" class="w-full py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold">8. Sign Out</button>
@@ -1386,10 +1520,10 @@
                         return;
                     }
                     const details = {
-                        profile: `Name: ${state.user.name}<br>Role: User<br>Email: ${state.user.email}<br>Phone: ${state.user.phone}<br>SSN Last 4: •••• ${cur.ssnLast4}<br>Address: ${cur.address}`,
-                        security: `Transaction PIN: ${state.user.transactionPin}<br>2FA: ${cur.twoFactor ? 'Enabled' : 'Disabled'}<br>Face ID Passkey: ${cur.faceId ? 'Enabled' : 'Disabled'}`,
+                        profile: `Name: ${state.user.name}<br>Role: User<br>Email: ${state.user.email}<br>Phone: ${state.user.phone}<br>SSN Last 4: •••• ${cur.ssnLast4}<br>Address: ${cur.address || '—'}`,
+                        security: `Transaction PIN: ${DEFAULT_PIN}<br>2FA: ${cur.twoFactor ? 'Enabled' : 'Disabled'}<br>Face ID Passkey: ${cur.faceId ? 'Enabled' : 'Disabled'}`,
                         limits: `ATM Daily Limit: $${cur.atmLimit}<br>Debit Daily Limit: $${cur.debitLimit}<br>Wallet Limit: $${cur.walletLimit}`,
-                        wallets: `Cash App: ${cur.linkedCashApp}<br>PayPal: ${cur.linkedPaypal}<br>Linked Bank: ${cur.linkedChase}`,
+                        wallets: `Cash App: ${cur.linkedCashApp || '—'}<br>PayPal: ${cur.linkedPaypal || '—'}<br>Linked Bank: ${cur.linkedChase || '—'}`,
                         alerts: `Low Balance Threshold: $${cur.lowBalanceThreshold}<br>Push: ${cur.pushAlerts ? 'On' : 'Off'} • Email: ${cur.emailAlerts ? 'On' : 'Off'}`,
                         tax: `Available Forms: 1099-INT, 1099-DIV<br>Status: Ready for download in statements`
                     };
@@ -1444,7 +1578,51 @@
             const btn = e.target.closest('button');
             if (!btn) return;
             if (btn.id === 'tawk-middle-btn') return openTawkChat();
-            if (btn.id === 'header-signout-btn' || btn.id === 'profile-signout-btn') { saveCurrentAccountToRegistry(); document.getElementById('banking-app').classList.add('hidden'); document.getElementById('public-homepage').classList.remove('hidden'); window.scrollTo(0, 0); return; }
+            if (btn.id === 'header-signout-btn' || btn.id === 'profile-signout-btn') {
+                saveCurrentAccountToRegistry();
+                document.getElementById('banking-app').classList.add('hidden');
+                document.getElementById('public-homepage').classList.remove('hidden');
+                window.scrollTo(0, 0);
+                return;
+            }
+            if (btn.id === 'admin-signout-btn') {
+                document.getElementById('admin-app').classList.add('hidden');
+                document.getElementById('public-homepage').classList.remove('hidden');
+                window.scrollTo(0, 0);
+                return;
+            }
+            if (btn.id === 'admin-toggle-passwords-btn') {
+                state.adminShowPasswords = !state.adminShowPasswords;
+                btn.textContent = state.adminShowPasswords ? 'Hide Passwords' : 'Show Passwords';
+                return renderAdminDashboard();
+            }
+            if (btn.id === 'admin-gen-mui-btn') {
+                state.activeMuiKey = 'MUI-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(state.activeMuiKey).catch(() => {});
+                }
+                return showToast('Generated MuI Key: ' + state.activeMuiKey);
+            }
+            if (btn.dataset.adminFund) return openAdminFundModal(btn.dataset.adminFund);
+            if (btn.dataset.adminToggle) {
+                const u = state.accountsRegistry.find(a => a.id === btn.dataset.adminToggle);
+                if (u) {
+                    u.status = u.status === 'disabled' ? 'active' : 'disabled';
+                    storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
+                    renderAdminDashboard();
+                    showToast(u.name + ' is now ' + u.status + '.');
+                }
+                return;
+            }
+            if (btn.dataset.adminDelete) {
+                const u = state.accountsRegistry.find(a => a.id === btn.dataset.adminDelete);
+                if (!u) return;
+                state.accountsRegistry = state.accountsRegistry.filter(a => a.id !== btn.dataset.adminDelete);
+                storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
+                renderAdminDashboard();
+                showToast('Deleted account: ' + u.email);
+                return;
+            }
             if (btn.id === 'toggle-balance-btn') { state.balanceHidden = !state.balanceHidden; return updateBalancesUI(); }
             if (btn.id === 'copy-id-btn') return showToast('Copied ' + state.user.id);
             if (btn.id === 'see-all-activity-btn') return switchTab('activity');
@@ -1457,27 +1635,37 @@
             if (btn.id === 'header-settings-btn' || btn.id === 'cards-settings-btn' || btn.id === 'profile-settings-btn') return openSettingsModal();
         });
 
+        const adminSearch = document.getElementById('admin-search-input');
+        if (adminSearch) adminSearch.addEventListener('input', renderAdminDashboard);
+
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const id = (document.getElementById('login-identifier').value || '').trim().toLowerCase();
             const pass = (document.getElementById('login-passcode').value || '').trim();
             const err = document.getElementById('login-error');
+
+            if (id === ADMIN_EMAIL && pass === ADMIN_PASS) {
+                err.classList.add('hidden');
+                return enterAdminSession();
+            }
+
             const match = state.accountsRegistry.find(a =>
                 (a.id && a.id.toLowerCase() === id) ||
                 (a.email && a.email.toLowerCase() === id) ||
                 (a.phone && a.phone.toLowerCase() === id)
             );
             if (match && match.passcode === pass) {
+                if (match.status === 'disabled') {
+                    err.textContent = 'This account has been disabled by Northstar Admin.';
+                    err.classList.remove('hidden');
+                    return;
+                }
                 err.classList.add('hidden');
                 sanitizeUser(match);
                 return enterDashboardSession(match, 'Welcome, ' + match.name);
             }
-            if ((id === 'nikki.j.@gmail.com' || id === 'apx-482190') && pass === 'Michael22') {
-                err.classList.add('hidden');
-                const memberCopy = sanitizeUser(JSON.parse(JSON.stringify(state.user)));
-                return enterDashboardSession(memberCopy, 'Welcome, Nikki J.');
-            }
-            err.textContent = 'Invalid credentials. Please check your email and passcode.';
+
+            err.textContent = 'Invalid credentials. Please check your email/ID and password.';
             err.classList.remove('hidden');
         });
 
@@ -1485,21 +1673,64 @@
         if (signupForm) {
             signupForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-                const submitBtn = signupForm.querySelector('button[type="submit"]');
-                if (submitBtn) {
-                    submitBtn.disabled = true;
-                    submitBtn.textContent = 'Verifying ID & Submitting...';
-                }
                 const name = (document.getElementById('signup-name').value || '').trim();
+                const phone = (document.getElementById('signup-phone').value || '').trim();
                 const email = (document.getElementById('signup-email').value || '').trim();
-                const untilMs = Date.now() + 7 * 24 * 60 * 60 * 1000;
+                const dob = (document.getElementById('signup-dob').value || '').trim();
+                const address = (document.getElementById('signup-address').value || '').trim();
+                const passcode = (document.getElementById('signup-passcode').value || '').trim();
 
-                setTimeout(() => {
-                    storageSet(SIGNUP_LOCK_KEY, String(untilMs));
-                    storageSet(SIGNUP_LOCK_INFO_KEY, JSON.stringify({ name, email }));
-                    renderSignupLockScreen(name, email, untilMs);
-                    showToast('Verification pending — come back in 7 days.');
-                }, 1500);
+                const newId = 'APX-' + String(Math.floor(100000 + Math.random() * 900000));
+                const otp = String(Math.floor(100000 + Math.random() * 900000));
+
+                state.pendingOtpCode = otp;
+                state.pendingSignupAccount = sanitizeUser({
+                    id: newId,
+                    name,
+                    role: 'user',
+                    status: 'active',
+                    email,
+                    phone,
+                    passcode,
+                    transactionPin: DEFAULT_PIN,
+                    avatarUrl: '',
+                    idCardUrl: state.pendingIdDataUrl || '',
+                    checkingBalance: 0,
+                    savingsBalance: 0,
+                    settings: Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), { dob, address }),
+                    transactions: []
+                });
+
+                document.getElementById('signup-otp-sent-to').textContent = 'Sent to ' + email;
+                document.getElementById('signup-otp-demo-code').textContent = otp;
+                document.getElementById('signup-otp-input').value = '';
+                signupForm.classList.add('hidden');
+                document.getElementById('signup-otp-step').classList.remove('hidden');
+                showToast('6-digit code sent: ' + otp);
+            });
+        }
+
+        const otpVerifyBtn = document.getElementById('signup-otp-verify-btn');
+        if (otpVerifyBtn) {
+            otpVerifyBtn.addEventListener('click', () => {
+                const entered = (document.getElementById('signup-otp-input').value || '').trim();
+                if (entered !== state.pendingOtpCode || !state.pendingSignupAccount) {
+                    return showToast('Incorrect 6-digit verification code.');
+                }
+                const created = sanitizeUser(state.pendingSignupAccount);
+                state.accountsRegistry = state.accountsRegistry.filter(a => a.email.toLowerCase() !== created.email.toLowerCase());
+                state.accountsRegistry.unshift(created);
+                storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
+
+                state.pendingSignupAccount = null;
+                state.pendingOtpCode = '';
+                signupForm.reset();
+                document.getElementById('signup-id-preview').classList.add('hidden');
+                document.getElementById('signup-id-label').textContent = 'Put your ID card here';
+                document.getElementById('signup-otp-step').classList.add('hidden');
+                signupForm.classList.remove('hidden');
+
+                enterDashboardSession(created, 'Account created with $0.00 balance.');
             });
         }
 
@@ -1507,7 +1738,6 @@
         if (modalBackdrop) modalBackdrop.addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') closeModal(); });
         window.addEventListener('resize', positionTawkMiddle);
         loadAccountsRegistry();
-        window.checkSignupLock();
     });
     </script>
 
