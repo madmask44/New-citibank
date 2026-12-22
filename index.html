@@ -88,12 +88,12 @@
                     <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">Secure</span>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5 bg-white/10 p-1 rounded-2xl">
-                    <button id="auth-tab-login" type="button" class="py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition cursor-pointer">Log In</button>
-                    <button id="auth-tab-signup" type="button" class="py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer">Sign Up</button>
+                    <button id="auth-tab-login" type="button" onclick="window.switchAuthTab && window.switchAuthTab('login')" class="py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition cursor-pointer">Log In</button>
+                    <button id="auth-tab-signup" type="button" onclick="window.switchAuthTab && window.switchAuthTab('signup')" class="py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer">Sign Up</button>
                 </div>
             </div>
 
-            <form id="login-form" class="p-6 space-y-4">
+            <form id="login-form" onsubmit="return window.handleLogin ? window.handleLogin(event) : false;" class="p-6 space-y-4">
                 <div id="login-error-banner" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-semibold"></div>
                 <div id="login-status-bar" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-semibold flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
@@ -109,7 +109,7 @@
                 </div>
                 <button id="login-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-navy-950 hover:bg-navy-900 text-white text-sm font-bold transition shadow-sm cursor-pointer">Sign In to Dashboard</button>
                 <div class="pt-1">
-                    <button id="switch-to-signup-btn" type="button" class="w-full py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 transition cursor-pointer">Create Account</button>
+                    <button id="switch-to-signup-btn" type="button" onclick="window.switchAuthTab && window.switchAuthTab('signup')" class="w-full py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 transition cursor-pointer">Create Account</button>
                 </div>
             </form>
 
@@ -150,7 +150,7 @@
                             </div>
                             <img id="signup-id-preview" alt="ID preview" class="hidden w-12 h-9 rounded-lg object-cover border border-slate-300 shrink-0">
                         </label>
-                        <input id="signup-id-file" type="file" accept="image/*" required class="hidden">
+                        <input id="signup-id-file" type="file" accept="image/*" class="hidden">
                     </div>
 
                     <div>
@@ -176,7 +176,6 @@
 
         <!-- NORTH STAR BANK LOBBY & EDITORIAL SECTIONS (AFTER LOGIN / SIGNUP) -->
         <div class="w-full max-w-md mx-auto rounded-3xl overflow-hidden border border-amber-400/30 shadow-2xl bg-white">
-            <!-- Marble Lobby Sign -->
             <div class="northstar-lobby text-white px-6 py-9 text-center relative">
                 <div class="inline-flex flex-col items-center">
                     <div class="relative flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-500 to-orange-600 text-slate-950 shadow-[0_0_32px_rgba(251,146,60,0.65)] mb-2">
@@ -194,14 +193,12 @@
                 </div>
             </div>
 
-            <!-- 1. Main Hero Section -->
             <div class="p-6 space-y-5 text-slate-900">
                 <section class="space-y-2">
                     <h3 class="text-xl font-extrabold tracking-tight text-navy-950">Banking smarter is easier than ever</h3>
                     <p class="text-xs text-slate-600 leading-relaxed">Open a checking account to unlock member benefits, manage cards, and track every dollar in one app. Apply in minutes with just $25.</p>
                 </section>
 
-                <!-- 2. Features Section -->
                 <section class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
                     <h4 class="text-sm font-extrabold text-navy-950">Set goals, stay on track, achieve more all in one place</h4>
                     <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
@@ -212,13 +209,11 @@
                     </ul>
                 </section>
 
-                <!-- 3. Borrowing / Help Section -->
                 <section class="p-4 rounded-2xl bg-navy-950 text-white space-y-1.5">
                     <h4 class="text-sm font-extrabold text-amber-300">Connect with us</h4>
                     <p class="text-xs text-slate-200 leading-relaxed">Feel confident when you borrow money. Our experts are here to guide you.</p>
                 </section>
 
-                <!-- 4. News / Articles Section -->
                 <section class="space-y-2.5">
                     <h4 class="text-sm font-extrabold text-navy-950">Happening now</h4>
                     <div class="grid grid-cols-1 gap-2.5 text-xs">
@@ -237,7 +232,6 @@
                     </div>
                 </section>
 
-                <!-- 5. Footer Disclosures -->
                 <footer class="pt-4 border-t border-slate-200 text-[10px] text-slate-500 leading-relaxed space-y-2">
                     <p>Investment and insurance products are <strong>not FDIC insured</strong>, are not deposits or other obligations of North Star Bank, and are not guaranteed by the bank; they are subject to investment risks, including possible loss of principal invested.</p>
                     <p>Deposit products are <strong>Member FDIC</strong>. Equal Housing Lender. For assistance, contact Member Care at <strong>1-800-555-0194</strong>.</p>
@@ -264,7 +258,6 @@
             </header>
 
             <main id="tab-home" class="tab-panel space-y-4">
-                <!-- Profile Photo & Welcome Banner above Balance -->
                 <section class="bg-white rounded-2xl p-3.5 border border-slate-200 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
                         <label for="dashboard-avatar-input" class="relative w-12 h-12 rounded-full bg-navy-950 text-emerald-300 border-2 border-emerald-500 flex items-center justify-center font-extrabold text-sm overflow-hidden cursor-pointer shrink-0" title="Change profile picture">
@@ -420,7 +413,7 @@
     <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-navy-950 text-white text-xs font-semibold shadow-xl border border-emerald-400/30 max-w-sm text-center"></div>
 
     <script>
-    (function () {
+    document.addEventListener('DOMContentLoaded', function () {
         'use strict';
 
         const REGISTRY_KEY = 'apex_accounts_registry_v1';
@@ -534,7 +527,7 @@
         function stopQrScanner() {
             if (state.qrTimer) { clearInterval(state.qrTimer); state.qrTimer = null; }
             if (state.qrStream) {
-                state.qrStream.getTracks().forEach(t => t.stop());
+                try { state.qrStream.getTracks().forEach(t => t.stop()); } catch (_) {}
                 state.qrStream = null;
             }
         }
@@ -645,7 +638,8 @@
 
         function closeModal() {
             stopQrScanner();
-            document.getElementById('modal-backdrop').classList.add('hidden');
+            const bd = document.getElementById('modal-backdrop');
+            if (bd) bd.classList.add('hidden');
         }
         window.closeModal = closeModal;
 
@@ -664,29 +658,44 @@
 
         function switchAuthTab(mode) {
             const isLogin = mode === 'login';
-            document.getElementById('login-form').classList.toggle('hidden', !isLogin);
-            document.getElementById('signup-panel').classList.toggle('hidden', isLogin);
-            document.getElementById('auth-tab-login').className = isLogin
+            const loginForm = document.getElementById('login-form');
+            const signupPanel = document.getElementById('signup-panel');
+            const tabLogin = document.getElementById('auth-tab-login');
+            const tabSignup = document.getElementById('auth-tab-signup');
+            if (loginForm) loginForm.classList.toggle('hidden', !isLogin);
+            if (signupPanel) signupPanel.classList.toggle('hidden', isLogin);
+            if (tabLogin) tabLogin.className = isLogin
                 ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition cursor-pointer'
                 : 'py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer';
-            document.getElementById('auth-tab-signup').className = !isLogin
+            if (tabSignup) tabSignup.className = !isLogin
                 ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition cursor-pointer'
                 : 'py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition cursor-pointer';
         }
+        window.switchAuthTab = switchAuthTab;
 
         function handleLogin(e) {
-            e.preventDefault();
-            const id = (document.getElementById('login-identifier').value || '').trim().toLowerCase();
-            const pass = document.getElementById('login-passcode').value || '';
+            if (e && e.preventDefault) e.preventDefault();
+            const idEl = document.getElementById('login-identifier');
+            const passEl = document.getElementById('login-passcode');
+            const id = (idEl ? idEl.value : '').trim().toLowerCase();
+            const pass = (passEl ? passEl.value : '').trim();
             const match = state.accountsRegistry.find(a =>
-                a.id.toLowerCase() === id || (a.email && a.email.toLowerCase() === id) || (a.phone && a.phone.toLowerCase() === id)
+                (a.id && a.id.toLowerCase() === id) ||
+                (a.email && a.email.toLowerCase() === id) ||
+                (a.phone && a.phone.toLowerCase() === id)
             );
-            if (match && match.passcode === pass) return enterDashboardSession(match, 'Welcome, ' + match.name);
-            if ((id === 'nikki.j.@gmail.com' || id === 'apx-482190') && pass === 'Michael22') {
-                return enterDashboardSession(JSON.parse(JSON.stringify(state.user)), 'Welcome, Nikki J. (Admin)');
+            if (match && match.passcode === pass) {
+                enterDashboardSession(match, 'Welcome, ' + match.name);
+                return false;
             }
-            setLoginError('Invalid email or password. Please check your credentials and try again.');
+            if ((id === 'nikki.j.@gmail.com' || id === 'apx-482190') && pass === 'Michael22') {
+                enterDashboardSession(JSON.parse(JSON.stringify(state.user)), 'Welcome, Nikki J. (Admin)');
+                return false;
+            }
+            setLoginError('Invalid email or password. Use Nikki.j.@gmail.com / Michael22 or your signed-up account.');
+            return false;
         }
+        window.handleLogin = handleLogin;
 
         function openQrScannerModal(targetInputId, labelText) {
             openModal('Scan QR Code — ' + (labelText || 'Transfer'), `
@@ -734,44 +743,46 @@
                                 if (video.readyState < 2) return;
                                 try {
                                     const codes = await detector.detect(video);
-                                    if (codes && codes.length && codes[0].rawValue) {
-                                        applyScannedValue(codes[0].rawValue);
-                                    }
+                                    if (codes && codes.length && codes[0].rawValue) applyScannedValue(codes[0].rawValue);
                                 } catch (_) {}
                             }, 450);
                         }
                     })
-                    .catch(() => {
-                        statusEl.textContent = 'Camera unavailable — upload a QR image below.';
-                    });
+                    .catch(() => { statusEl.textContent = 'Camera unavailable — upload a QR image below.'; });
             } else {
                 statusEl.textContent = 'Camera API unavailable — upload a QR image below.';
             }
 
-            document.getElementById('qr-file-input').addEventListener('change', (ev) => {
-                const file = ev.target.files && ev.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = () => {
-                    const img = new Image();
-                    img.onload = async () => {
-                        if (detector) {
-                            try {
-                                const codes = await detector.detect(img);
-                                if (codes && codes.length && codes[0].rawValue) return applyScannedValue(codes[0].rawValue);
-                            } catch (_) {}
-                        }
-                        applyScannedValue(file.name.replace(/\.[^.]+$/, '') || 'qr-recipient@example.com');
+            const qrFile = document.getElementById('qr-file-input');
+            if (qrFile) {
+                qrFile.addEventListener('change', (ev) => {
+                    const file = ev.target.files && ev.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        const img = new Image();
+                        img.onload = async () => {
+                            if (detector) {
+                                try {
+                                    const codes = await detector.detect(img);
+                                    if (codes && codes.length && codes[0].rawValue) return applyScannedValue(codes[0].rawValue);
+                                } catch (_) {}
+                            }
+                            applyScannedValue(file.name.replace(/\.[^.]+$/, '') || 'qr-recipient@example.com');
+                        };
+                        img.src = reader.result;
                     };
-                    img.src = reader.result;
-                };
-                reader.readAsDataURL(file);
-            });
+                    reader.readAsDataURL(file);
+                });
+            }
 
-            document.getElementById('qr-manual-btn').addEventListener('click', () => {
-                const val = prompt('Enter recipient email or $cashtag from QR:');
-                if (val) applyScannedValue(val);
-            });
+            const manualBtn = document.getElementById('qr-manual-btn');
+            if (manualBtn) {
+                manualBtn.addEventListener('click', () => {
+                    const val = prompt('Enter recipient email or $cashtag from QR:');
+                    if (val) applyScannedValue(val);
+                });
+            }
         }
 
         function renderPinBoxes() {
@@ -848,3 +859,441 @@
                         </form>
                     `);
                     document.getElementById('gate-support-btn').addEventListener('click', () => { closeModal(); openTawkChat(); });
+                    document.getElementById('mui-gate-form').addEventListener('submit', (ev) => {
+                        ev.preventDefault();
+                        const k = (document.getElementById('tx-mui-key').value || '').trim().toUpperCase();
+                        if (!state.activeMuiKey || k !== state.activeMuiKey) return showToast('Invalid MuI Key.');
+                        state.user.checkingBalance -= tx.amount;
+                        state.user.transactions.unshift({ title: `${tx.channel} to ${tx.recipient}`, meta: 'MuI Verified', amount: -tx.amount, type: 'expense' });
+                        state.pendingTx = null;
+                        updateBalancesUI(); renderTransactions(); saveCurrentAccountToRegistry(); closeModal();
+                        showToast('Completed ' + formatUSD(tx.amount) + ' transfer.');
+                    });
+                }, 1000);
+            });
+            renderPinBoxes();
+        }
+
+        function openTransferModal() {
+            const US_BANKS = [
+                { name: 'JPMorgan Chase', routing: '021000021' }, { name: 'Bank of America', routing: '026009593' },
+                { name: 'Wells Fargo', routing: '121000248' }, { name: 'Citibank', routing: '021000089' },
+                { name: 'Capital One', routing: '051405515' }, { name: 'U.S. Bank', routing: '091000022' },
+                { name: 'TD Bank', routing: '031101266' }, { name: 'PNC Bank', routing: '043000096' },
+                { name: 'Truist Bank', routing: '061000104' }, { name: 'Goldman Sachs', routing: '021000021' }
+            ];
+            window.__mmState = { acctType: 'Checking', acctVisible: false, selectedBank: US_BANKS[0] };
+            window.mmSelectBank = (name, routing) => {
+                document.getElementById('mm-routing-input').value = `${routing} — ${name}`;
+                document.getElementById('mm-bank-dropdown').classList.add('hidden');
+                window.__mmState.selectedBank = { name, routing };
+                document.getElementById('mm-bank-status-text').innerHTML = `<strong class="text-emerald-900">${name}</strong> • Routing <span class="font-mono font-bold">${routing}</span> verified`;
+            };
+            window.mmFilterBanks = (q) => {
+                const s = String(q || '').trim().toLowerCase();
+                const dd = document.getElementById('mm-bank-dropdown');
+                const matches = US_BANKS.filter(b => b.name.toLowerCase().includes(s) || b.routing.includes(s));
+                if (s && matches.length) {
+                    dd.innerHTML = matches.map(b => `<button type="button" onclick="window.mmSelectBank('${b.name.replace(/'/g,"\\'")}','${b.routing}')" class="w-full px-3.5 py-2.5 text-left text-xs hover:bg-[#F1ECFF] flex justify-between border-b border-slate-100 last:border-b-0"><span class="font-semibold">${b.name}</span><span class="font-mono text-[#6C3BFF] font-bold">${b.routing}</span></button>`).join('');
+                    dd.classList.remove('hidden');
+                } else dd.classList.add('hidden');
+            };
+            window.mmToggleAcctVisibility = () => {
+                const inp = document.getElementById('mm-acct-input');
+                const eye = document.getElementById('mm-acct-eye');
+                window.__mmState.acctVisible = !window.__mmState.acctVisible;
+                inp.type = window.__mmState.acctVisible ? 'text' : 'password';
+                if (eye) eye.textContent = window.__mmState.acctVisible ? 'Hide' : 'Show';
+            };
+            window.mmSetAcctType = (type) => {
+                window.__mmState.acctType = type === 'Savings' ? 'Savings' : 'Checking';
+                const isChk = window.__mmState.acctType === 'Checking';
+                document.getElementById('mm-type-checking').className = isChk ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2';
+                document.getElementById('mm-type-savings').className = !isChk ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2';
+                document.getElementById('mm-icon-checking').innerHTML = isChk ? '✓' : '<span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span>';
+                document.getElementById('mm-icon-savings').innerHTML = !isChk ? '✓' : '<span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span>';
+            };
+            window.mmSubmitTransfer = (e) => {
+                e.preventDefault();
+                const name = document.getElementById('mm-recipient-input').value.trim();
+                const digits = document.getElementById('mm-routing-input').value.replace(/\D/g, '');
+                const acct = document.getElementById('mm-acct-input').value.trim();
+                const amount = Number(document.getElementById('mm-amount-input').value);
+                if (!name || digits.length < 9 || acct.length < 4 || amount < 1) return showToast('Complete all fields ($1 min).');
+                if (amount > state.user.checkingBalance) return showToast('Insufficient Checking balance.');
+                startPinStep({ channel: 'MadMask ACH', recipient: `${name} (${window.__mmState.selectedBank.name} •••• ${acct.slice(-4)})`, amount, reason: `${window.__mmState.acctType} from saving Wallet` });
+            };
+            openModal('MadMask Wallet — Add Recipient and Transfer', `
+                <form onsubmit="window.mmSubmitTransfer(event)" class="space-y-3.5 text-xs">
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-[#F1ECFF] text-[#6C3BFF] font-bold flex items-center justify-center">&lt;</button>
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-[#6C3BFF] text-white font-extrabold flex items-center justify-center">M</div>
+                            <div class="leading-tight"><p class="font-extrabold text-slate-900 text-sm">MadMask</p><p class="text-[10px] font-semibold text-[#6C3BFF]">Wallet</p></div>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-[#F1ECFF] text-[#6C3BFF] font-bold flex items-center justify-center">...</span>
+                    </div>
+                    <div><h4 class="text-base font-extrabold text-slate-900">Add Recipient and Transfer</h4><p class="text-[11px] text-slate-500">Enter recipient bank details to send money securely.</p></div>
+                    <input id="mm-recipient-input" type="text" required placeholder="Recipient name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <div class="relative">
+                        <div class="flex items-center justify-between mb-1"><label class="font-semibold text-slate-700">Routing Number</label><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span></div>
+                        <input id="mm-routing-input" type="text" required oninput="window.mmFilterBanks(this.value)" placeholder="Search US bank or 9-digit routing (021000021)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                        <div id="mm-bank-dropdown" class="hidden absolute z-20 inset-x-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg max-h-40 overflow-y-auto"></div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5 text-emerald-900">
+                        <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">✓</span>
+                        <span id="mm-bank-status-text">JPMorgan Chase • Routing <span class="font-mono font-bold">021000021</span> verified</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="font-semibold text-slate-700">Account Number</label>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="window.mmToggleAcctVisibility()" id="mm-acct-eye" class="text-[11px] font-bold text-[#6C3BFF]">Show</button>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span>
+                            </div>
+                        </div>
+                        <input id="mm-acct-input" type="password" required placeholder="Recipient account number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl border border-slate-200 bg-slate-50">
+                        <button id="mm-type-checking" type="button" onclick="window.mmSetAcctType('Checking')" class="py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2"><span id="mm-icon-checking">✓</span> Checking</button>
+                        <button id="mm-type-savings" type="button" onclick="window.mmSetAcctType('Savings')" class="py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2"><span id="mm-icon-savings" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span> Savings</button>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1"><label class="font-semibold text-slate-700">Amount (USD)</label><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span></div>
+                        <input id="mm-amount-input" type="number" min="1" step="0.01" required placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-lg font-extrabold text-slate-900">
+                    </div>
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#6C3BFF] hover:bg-[#5829f5] text-white text-sm font-extrabold">Continue -&gt;</button>
+                </form>
+            `);
+        }
+
+        function openPayPalModal() {
+            openModal('PayPal — Send Money', `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="closeModal()" class="text-sm font-bold text-slate-700">&lt;-</button>
+                        <span class="text-xs font-extrabold text-slate-900">Send</span>
+                        <button id="pp-qr-btn" type="button" class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-[11px] font-extrabold cursor-pointer">QR code</button>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">🌿</div>
+                        <div class="flex-1 min-w-0">
+                            <p id="pp-recipient-display" class="text-base font-extrabold text-slate-900 truncate">Recipient</p>
+                            <p class="text-xs text-slate-500">Enter PayPal email, $tag, or scan QR</p>
+                        </div>
+                    </div>
+                    <input id="pp-recipient-input" type="text" required oninput="document.getElementById('pp-recipient-display').textContent = this.value.trim() || 'Recipient'" placeholder="name@example.com or $tag" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
+                    <div class="flex items-center justify-between py-2">
+                        <div class="flex items-center font-extrabold text-4xl text-slate-950">
+                            <span>$</span><span class="pp-cursor"></span>
+                            <input id="pp-amount-input" type="number" min="1" step="0.01" placeholder="0" class="w-36 focus:outline-none bg-transparent">
+                        </div>
+                        <span class="px-3 py-1.5 rounded-full border border-slate-300 text-xs font-bold text-slate-800">USD v</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+                        <p class="font-extrabold text-slate-900 text-sm">Review</p>
+                        <div class="flex justify-between"><span class="text-slate-500">Bank Account</span><span class="font-semibold">Checking •••• 4821 &gt;</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">PayPal fee</span><span>$0.00</span></div>
+                        <div class="flex justify-between font-extrabold text-slate-900 pt-1 border-t border-slate-200"><span>Total</span><span id="pp-total-display">$0.00</span></div>
+                        <button id="pp-send-btn" type="button" class="w-full py-3.5 rounded-full bg-slate-950 text-white text-sm font-extrabold mt-2 cursor-pointer">Send</button>
+                    </div>
+                </div>
+            `);
+            const amtEl = document.getElementById('pp-amount-input');
+            const totalEl = document.getElementById('pp-total-display');
+            amtEl.addEventListener('input', () => { totalEl.textContent = formatUSD(Math.max(0, Number(amtEl.value) || 0)); });
+            document.getElementById('pp-qr-btn').addEventListener('click', () => openQrScannerModal('pp-recipient-input', 'PayPal'));
+            document.getElementById('pp-send-btn').addEventListener('click', () => {
+                const recipient = document.getElementById('pp-recipient-input').value.trim();
+                const amount = Number(amtEl.value);
+                if (!recipient || amount < 1) return showToast('Enter PayPal email/$tag and $1+.');
+                if (amount > state.user.checkingBalance) return showToast('Insufficient Checking balance.');
+                startPinStep({ channel: 'PayPal', recipient, amount, reason: 'PayPal Instant Transfer' });
+            });
+        }
+
+        function openCashAppModal() {
+            let amountStr = '0';
+            openModal('Cash App', `
+                <div class="rounded-3xl bg-cashapp text-navy-950 p-4 space-y-4">
+                    <div class="flex items-center justify-between text-xs font-extrabold">
+                        <button id="ca-qr-btn" type="button" class="underline cursor-pointer">QR code</button>
+                        <span>USD v</span>
+                        <span>History • Profile</span>
+                    </div>
+                    <div class="text-center py-2"><p id="ca-amount-display" class="text-5xl font-extrabold">$0</p><p class="text-[11px] font-semibold opacity-80">$1.00 minimum</p></div>
+                    <input id="ca-recipient-input" type="text" placeholder="Recipient $cashtag" class="w-full px-3.5 py-2 rounded-xl bg-white/90 text-slate-900 text-sm font-semibold">
+                    <div class="grid grid-cols-3 gap-2 text-center font-extrabold text-lg">
+                        ${['1','2','3','4','5','6','7','8','9','.','0','<'].map(k => `<button type="button" data-ca-key="${k}" class="py-2.5 rounded-xl bg-black/10 active:bg-black/20 cursor-pointer">${k}</button>`).join('')}
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="ca-request-btn" type="button" class="py-3 rounded-full bg-white/80 text-navy-950 text-sm font-extrabold cursor-pointer">Request</button>
+                        <button id="ca-pay-btn" type="button" class="py-3 rounded-full bg-navy-950 text-white text-sm font-extrabold cursor-pointer">Pay</button>
+                    </div>
+                </div>
+            `);
+            const disp = document.getElementById('ca-amount-display');
+            document.getElementById('ca-qr-btn').addEventListener('click', () => openQrScannerModal('ca-recipient-input', 'Cash App'));
+            document.querySelectorAll('[data-ca-key]').forEach(btn => btn.addEventListener('click', () => {
+                const k = btn.dataset.caKey;
+                if (k === '<') amountStr = amountStr.length > 1 ? amountStr.slice(0, -1) : '0';
+                else if (k === '.' && amountStr.includes('.')) return;
+                else amountStr = amountStr === '0' && k !== '.' ? k : amountStr + k;
+                disp.textContent = '$' + amountStr;
+            }));
+            document.getElementById('ca-request-btn').addEventListener('click', () => {
+                const tag = document.getElementById('ca-recipient-input').value.trim() || '$contact';
+                const amt = Number(amountStr);
+                if (amt < 1) return showToast('Request must be at least $1.00.');
+                closeModal(); showToast(`Requested ${formatUSD(amt)} from ${tag}.`);
+            });
+            document.getElementById('ca-pay-btn').addEventListener('click', () => {
+                const tag = document.getElementById('ca-recipient-input').value.trim();
+                const amt = Number(amountStr);
+                if (!tag || amt < 1) return showToast('Enter $cashtag and $1+.');
+                if (amt > state.user.checkingBalance) return showToast('Insufficient Checking balance.');
+                startPinStep({ channel: 'Cash App', recipient: tag, amount: amt, reason: 'Cash App Transfer' });
+            });
+        }
+
+        function openLoanModal() {
+            openModal('LOAN Wallet — Personal Loan Application', `
+                <form id="loan-apply-form" class="space-y-4 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-[#6C3BFF] text-white flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] opacity-80">Estimated Monthly Payment</p>
+                            <p id="loan-monthly-display" class="text-2xl font-extrabold">$53 /month</p>
+                            <p id="loan-basis-display" class="text-[10px] opacity-80">Based on $1,000 • 24 months • Sample APR 12%</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-white/15 font-bold">USD</span>
+                    </div>
+                    <div>
+                        <div class="flex justify-between font-bold mb-1"><span>Loan Amount</span><span id="loan-amount-label" class="text-[#6C3BFF]">$1,000</span></div>
+                        <input id="loan-amount-range" type="range" min="500" max="10000" step="100" value="1000" class="w-full accent-[#6C3BFF]">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="font-semibold text-slate-600 block mb-1">Loan Purpose</label>
+                            <select id="loan-purpose" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                <option>Personal</option>
+                                <option>Debt Consolidation</option>
+                                <option>Home Improvement</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="font-semibold text-slate-600 block mb-1">Term</label>
+                            <select id="loan-term" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                                <option value="12">12 months</option>
+                                <option value="24" selected>24 months</option>
+                                <option value="36">36 months</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-[#6C3BFF] text-white text-sm font-extrabold">Check Eligibility</button>
+                </form>
+            `);
+            const range = document.getElementById('loan-amount-range');
+            const termEl = document.getElementById('loan-term');
+            const recalc = () => {
+                const amt = Number(range.value) || 1000;
+                const months = Number(termEl.value) || 24;
+                const r = 0.12 / 12;
+                const monthly = Math.round((amt * r) / (1 - Math.pow(1 + r, -months)));
+                document.getElementById('loan-amount-label').textContent = '$' + amt.toLocaleString('en-US');
+                document.getElementById('loan-monthly-display').textContent = '$' + monthly.toLocaleString('en-US') + ' /month';
+                document.getElementById('loan-basis-display').textContent = `Based on $${amt.toLocaleString('en-US')} • ${months} months • Sample APR 12%`;
+            };
+            range.addEventListener('input', recalc);
+            termEl.addEventListener('change', recalc);
+            document.getElementById('loan-apply-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const amt = Number(range.value) || 1000;
+                const months = Number(termEl.value) || 24;
+                const purpose = document.getElementById('loan-purpose').value;
+                const loanId = 'LN-' + String(Math.floor(100000 + Math.random() * 900000));
+                state.loans.unshift({ id: loanId, amount: amt, term: months, purpose, status: 'Pending Bank Approval' });
+                state.user.transactions.unshift({
+                    title: `Personal Loan (${purpose}) — ${loanId}`,
+                    meta: `Status: Pending Bank Approval • ${months} mo`,
+                    amount: 0,
+                    type: 'pending'
+                });
+                renderTransactions(); saveCurrentAccountToRegistry();
+                openModal('Loan Pending Bank Approval', `
+                    <div class="space-y-3 text-xs text-slate-600">
+                        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 space-y-1">
+                            <p class="font-extrabold text-sm">Status: Pending Bank Approval</p>
+                            <p>Reference: <span class="font-mono font-bold">${loanId}</span></p>
+                            <p>Amount: <strong>${formatUSD(amt)}</strong> • Term: <strong>${months} months</strong> • Purpose: <strong>${purpose}</strong></p>
+                        </div>
+                        <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Done</button>
+                    </div>
+                `);
+            });
+        }
+
+        function openSettingsModal() {
+            const s = state.user.settings || DEFAULT_SETTINGS;
+            openModal('Bank Settings (8 Sections)', `
+                <div class="space-y-2 text-xs">
+                    <button type="button" data-setting="profile" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>1. Profile</strong> — ${state.user.name} • SSN •••• ${s.ssnLast4}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="security" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>2. Security</strong> — PIN ${state.user.transactionPin} • 2FA ${s.twoFactor ? 'On' : 'Off'}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="limits" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>3. Limits</strong> — ATM $${s.atmLimit} • Debit $${s.debitLimit}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="wallets" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>4. Linked Wallets</strong> — ${s.linkedCashApp} • ${s.linkedChase}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="alerts" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>5. Alerts</strong> — Threshold $${s.lowBalanceThreshold}</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="tax" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>6. Tax Docs</strong> — 1099-INT / 1099-DIV</span>
+                        <span class="text-slate-400 font-bold">&gt;</span>
+                    </button>
+                    <button type="button" data-setting="routing" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
+                        <span><strong>7. Routing</strong> — ABA 021000021</span>
+                        <span class="text-emerald-700 font-bold">Copy</span>
+                    </button>
+                    <button id="settings-signout-btn" type="button" class="w-full py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold">8. Sign Out</button>
+                </div>
+            `);
+            document.getElementById('settings-signout-btn').addEventListener('click', () => { closeModal(); document.getElementById('header-signout-btn').click(); });
+        }
+        window.openSettingsModal = openSettingsModal;
+
+        const idFileInput = document.getElementById('signup-id-file');
+        if (idFileInput) {
+            idFileInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    state.pendingIdDataUrl = String(reader.result || '');
+                    document.getElementById('signup-id-label').textContent = file.name;
+                    const prev = document.getElementById('signup-id-preview');
+                    prev.src = state.pendingIdDataUrl;
+                    prev.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        const avatarInput = document.getElementById('dashboard-avatar-input');
+        if (avatarInput) {
+            avatarInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    state.user.avatarUrl = String(reader.result || '');
+                    renderAvatar();
+                    saveCurrentAccountToRegistry();
+                    showToast('Profile picture updated.');
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            if (btn.id === 'auth-tab-login') return switchAuthTab('login');
+            if (btn.id === 'auth-tab-signup' || btn.id === 'switch-to-signup-btn') return switchAuthTab('signup');
+            if (btn.id === 'tawk-middle-btn') return openTawkChat();
+            if (btn.id === 'resend-otp-btn' && state.pendingSignup) { state.pendingOtp = String(Math.floor(100000 + Math.random() * 900000)); document.getElementById('signup-demo-otp').textContent = state.pendingOtp; return showToast('New OTP generated.'); }
+            if (btn.id === 'header-signout-btn' || btn.id === 'profile-signout-btn') { saveCurrentAccountToRegistry(); document.getElementById('banking-app').classList.add('hidden'); document.getElementById('auth-homepage').classList.remove('hidden'); return switchAuthTab('login'); }
+            if (btn.id === 'toggle-balance-btn') { state.balanceHidden = !state.balanceHidden; return updateBalancesUI(); }
+            if (btn.id === 'copy-id-btn') return showToast('Copied ' + state.user.id);
+            if (btn.id === 'see-all-activity-btn') return switchTab('activity');
+            if (btn.dataset.nav) return switchTab(btn.dataset.nav);
+            if (btn.id === 'modal-close-btn') return closeModal();
+            if (btn.id === 'tile-transfer-btn') return openTransferModal();
+            if (btn.id === 'tile-paypal-btn') return openPayPalModal();
+            if (btn.id === 'tile-cashapp-btn') return openCashAppModal();
+            if (btn.id === 'tile-loan-btn' || btn.id === 'cards-loan-btn') return openLoanModal();
+            if (btn.id === 'header-settings-btn' || btn.id === 'cards-settings-btn' || btn.id === 'profile-settings-btn') return openSettingsModal();
+        });
+
+        document.addEventListener('submit', (e) => {
+            if (e.target.id === 'login-form') return handleLogin(e);
+            if (e.target.id === 'signup-form') {
+                e.preventDefault();
+                if (!state.pendingIdDataUrl) return showToast('Please add your ID card image first.');
+                const settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+                settings.dob = document.getElementById('signup-dob').value || settings.dob;
+                settings.address = document.getElementById('signup-address').value.trim() || settings.address;
+                state.pendingSignup = {
+                    name: document.getElementById('signup-name').value.trim(),
+                    phone: document.getElementById('signup-phone').value.trim(),
+                    email: document.getElementById('signup-email').value.trim(),
+                    pass: document.getElementById('signup-passcode').value,
+                    settings
+                };
+                state.pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
+                document.getElementById('signup-demo-otp').textContent = state.pendingOtp;
+                document.getElementById('signup-otp-form').classList.remove('hidden');
+                return showToast('ID verified. 6-digit code generated.');
+            }
+            if (e.target.id === 'signup-otp-form') {
+                e.preventDefault();
+                if (document.getElementById('signup-otp-input').value.trim() !== state.pendingOtp) return showToast('Invalid 6-digit code.');
+                const acc = {
+                    id: 'APX-' + String(Math.floor(100000 + Math.random() * 900000)),
+                    name: state.pendingSignup.name,
+                    email: state.pendingSignup.email,
+                    phone: state.pendingSignup.phone,
+                    passcode: state.pendingSignup.pass,
+                    transactionPin: '1234',
+                    avatarUrl: '',
+                    idCardUrl: state.pendingIdDataUrl,
+                    checkingBalance: 24850.42,
+                    savingsBalance: 68420.15,
+                    settings: state.pendingSignup.settings,
+                    transactions: JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS))
+                };
+                state.accountsRegistry.push(acc);
+                storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
+                return enterDashboardSession(acc, 'Welcome, ' + acc.name);
+            }
+        });
+
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        if (modalBackdrop) modalBackdrop.addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') closeModal(); });
+        window.addEventListener('resize', positionTawkMiddle);
+        loadAccountsRegistry();
+    });
+    </script>
+
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    Tawk_API.onLoad = function() {
+        if (typeof window.positionTawkMiddle === 'function') {
+            window.positionTawkMiddle();
+            setTimeout(window.positionTawkMiddle, 500);
+            setTimeout(window.positionTawkMiddle, 1500);
+        }
+    };
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6b296c202c654a43c4153cfa/1kacssoh8';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
+</body>
+</html>
