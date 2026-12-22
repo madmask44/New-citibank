@@ -97,9 +97,8 @@
                     <input id="login-passcode" type="password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
                 <button id="login-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-navy-950 hover:bg-navy-900 text-white text-sm font-bold transition shadow-sm">Sign In to Dashboard</button>
-                <div class="grid grid-cols-2 gap-2 pt-1">
-                    <button id="demo-account-btn" type="button" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Quick Demo Account</button>
-                    <button id="switch-to-signup-btn" type="button" class="py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 transition">Create Account</button>
+                <div class="pt-1">
+                    <button id="switch-to-signup-btn" type="button" class="w-full py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 transition">Create Account</button>
                 </div>
             </form>
 
@@ -314,33 +313,49 @@
             address: '742 Evergreen Terrace, Apt 4B, New York, NY 10013',
             dob: '1994-06-18', ssnLast4: '8492', faceId: true, twoFactor: true, loginAlerts: true,
             atmLimit: 1500, debitLimit: 5000, walletLimit: 2500, intlEnabled: true,
-            linkedPaypal: 'jordan.taylor@paypal.example', linkedCashApp: '$marcusj',
+            linkedPaypal: 'Nikki.j.@gmail.com', linkedCashApp: '$marcusj',
             linkedChase: 'Chase Checking •••• 6104', pushAlerts: true, emailAlerts: true,
             smsAlerts: false, lowBalanceThreshold: 500, p2pReceipts: true
         };
 
         const DEFAULT_TRANSACTIONS = [
-            { title: 'Direct Deposit — Payroll', meta: 'Checking •••• 4821', amount: 4820.00, type: 'income' },
-            { title: 'Apex Supermarket & Goods', meta: 'Enterprise POS •••• 4821', amount: -186.40, type: 'expense' },
-            { title: 'Cash App to $maya_pay', meta: 'Cash App • Instant', amount: -320.00, type: 'expense' },
-            { title: 'PayPal to devon.brooks@example.com', meta: 'PayPal Payout • PP-849201', amount: -540.00, type: 'expense' },
-            { title: 'Metro Enterprise Supply Co.', meta: 'Debit Card •••• 4821', amount: -412.75, type: 'expense' },
-            { title: 'P2P Transfer to APX-774120', meta: 'Apex Transfer • Verified', amount: -250.00, type: 'expense' },
-            { title: 'Transfer to Marcus Bennett', meta: 'MadMask ACH • JPMorgan Chase', amount: -620.00, type: 'expense' },
-            { title: 'PayPal to elena.rodriguez@example.com', meta: 'PayPal Payout • Instant', amount: -145.50, type: 'expense' },
-            { title: 'Cash App to $derek_kim', meta: 'Cash App • Instant', amount: -88.00, type: 'expense' },
-            { title: 'Transfer to Priya Patel', meta: 'Apex P2P • Verified', amount: -410.00, type: 'expense' },
-            { title: 'Transfer to Daniel Okafor', meta: 'MadMask ACH • Bank of America', amount: -950.00, type: 'expense' },
-            { title: 'Cash App to $sophia_chen', meta: 'Cash App • Instant', amount: -215.25, type: 'expense' },
-            { title: 'PayPal to liam.gallagher@example.com', meta: 'PayPal Payout • Instant', amount: -76.90, type: 'expense' },
-            { title: 'Transfer to Hannah Morales', meta: 'MadMask ACH • Wells Fargo', amount: -1200.00, type: 'expense' },
-            { title: 'Cash App to $trevor_hayes', meta: 'Cash App • Instant', amount: -55.00, type: 'expense' },
-            { title: 'Transfer to Amina Hassan', meta: 'Apex P2P • Verified', amount: -340.00, type: 'expense' },
-            { title: 'PayPal to nathan.cole@example.com', meta: 'PayPal Payout • Instant', amount: -198.40, type: 'expense' },
-            { title: 'Transfer to Olivia Foster', meta: 'MadMask ACH • Citibank', amount: -475.00, type: 'expense' },
-            { title: 'Cash App to $lucas_rivera', meta: 'Cash App • Instant', amount: -130.00, type: 'expense' },
-            { title: 'Transfer to Grace Mensah', meta: 'Apex P2P • Verified', amount: -285.00, type: 'expense' },
-            { title: 'Transfer to Caleb Wright', meta: 'MadMask ACH • Capital One', amount: -710.00, type: 'expense' }
+            { title: 'Direct Deposit — Payroll', meta: 'Checking •••• 4821 • Dec 18, 2026', amount: 4820.00, type: 'income' },
+            { title: 'Apex Supermarket & Goods', meta: 'Enterprise POS •••• 4821 • Dec 14, 2026', amount: -186.40, type: 'expense' },
+            { title: 'Cash App to $maya_pay', meta: 'Cash App • Instant • Nov 29, 2026', amount: -320.00, type: 'expense' },
+            { title: 'PayPal to devon.brooks@example.com', meta: 'PayPal Payout • PP-849201 • Nov 19, 2026', amount: -540.00, type: 'expense' },
+            { title: 'Metro Enterprise Supply Co.', meta: 'Debit Card •••• 4821 • Oct 28, 2026', amount: -412.75, type: 'expense' },
+            { title: 'P2P Transfer to APX-774120', meta: 'Apex Transfer • Verified • Oct 15, 2026', amount: -250.00, type: 'expense' },
+            { title: 'Transfer to Marcus Bennett', meta: 'MadMask ACH • JPMorgan Chase • Sep 22, 2026', amount: -620.00, type: 'expense' },
+            { title: 'PayPal to elena.rodriguez@example.com', meta: 'PayPal Payout • Instant • Sep 09, 2026', amount: -145.50, type: 'expense' },
+            { title: 'Cash App to $derek_kim', meta: 'Cash App • Instant • Aug 27, 2026', amount: -88.00, type: 'expense' },
+            { title: 'Transfer to Priya Patel', meta: 'Apex P2P • Verified • Aug 12, 2026', amount: -410.00, type: 'expense' },
+            { title: 'Transfer to Daniel Okafor', meta: 'MadMask ACH • Bank of America • Jul 24, 2026', amount: -950.00, type: 'expense' },
+            { title: 'Cash App to $sophia_chen', meta: 'Cash App • Instant • Jul 06, 2026', amount: -215.25, type: 'expense' },
+            { title: 'PayPal to liam.gallagher@example.com', meta: 'PayPal Payout • Instant • Jun 19, 2026', amount: -76.90, type: 'expense' },
+            { title: 'Transfer to Hannah Morales', meta: 'MadMask ACH • Wells Fargo • Jun 02, 2026', amount: -1200.00, type: 'expense' },
+            { title: 'Cash App to $trevor_hayes', meta: 'Cash App • Instant • May 18, 2026', amount: -55.00, type: 'expense' },
+            { title: 'Transfer to Amina Hassan', meta: 'Apex P2P • Verified • May 04, 2026', amount: -340.00, type: 'expense' },
+            { title: 'PayPal to nathan.cole@example.com', meta: 'PayPal Payout • Instant • Apr 21, 2026', amount: -198.40, type: 'expense' },
+            { title: 'Transfer to Olivia Foster', meta: 'MadMask ACH • Citibank • Apr 07, 2026', amount: -475.00, type: 'expense' },
+            { title: 'Cash App to $lucas_rivera', meta: 'Cash App • Instant • Mar 25, 2026', amount: -130.00, type: 'expense' },
+            { title: 'Transfer to Grace Mensah', meta: 'Apex P2P • Verified • Mar 11, 2026', amount: -285.00, type: 'expense' },
+            { title: 'Transfer to Caleb Wright', meta: 'MadMask ACH • Capital One • Feb 26, 2026', amount: -710.00, type: 'expense' },
+            // 15 additional transactions (2025–2026)
+            { title: 'Direct Deposit — Bonus Payout', meta: 'Checking •••• 4821 • Feb 10, 2026', amount: 3450.00, type: 'income' },
+            { title: 'Apple Store Fifth Ave', meta: 'Debit Card •••• 4821 • Jan 28, 2026', amount: -1199.00, type: 'expense' },
+            { title: 'Delta Air Lines — Roundtrip', meta: 'Debit Card •••• 4821 • Jan 12, 2026', amount: -642.80, type: 'expense' },
+            { title: 'Transfer to Samuel Adeyemi', meta: 'MadMask ACH • JPMorgan Chase • Dec 29, 2025', amount: -820.00, type: 'expense' },
+            { title: 'PayPal Refund — Best Buy', meta: 'PayPal Credit • Dec 16, 2025', amount: 289.99, type: 'income' },
+            { title: 'Whole Foods Market', meta: 'Enterprise POS •••• 4821 • Dec 03, 2025', amount: -164.35, type: 'expense' },
+            { title: 'Direct Deposit — Payroll', meta: 'Checking •••• 4821 • Nov 21, 2025', amount: 4820.00, type: 'income' },
+            { title: 'Cash App to $nina_styles', meta: 'Cash App • Instant • Nov 08, 2025', amount: -140.00, type: 'expense' },
+            { title: 'Amazon Prime Marketplace', meta: 'Debit Card •••• 4821 • Oct 22, 2025', amount: -94.60, type: 'expense' },
+            { title: 'Savings Interest Credit', meta: 'Savings •••• 9034 • Oct 01, 2025', amount: 184.22, type: 'income' },
+            { title: 'Transfer to Michael Brooks', meta: 'MadMask ACH • Bank of America • Sep 14, 2025', amount: -550.00, type: 'expense' },
+            { title: 'Uber Eats — Order #9921', meta: 'Debit Card •••• 4821 • Aug 30, 2025', amount: -48.75, type: 'expense' },
+            { title: 'Direct Deposit — Payroll', meta: 'Checking •••• 4821 • Jul 18, 2025', amount: 4820.00, type: 'income' },
+            { title: 'Netflix & Spotify Annual', meta: 'Debit Card •••• 4821 • May 05, 2025', amount: -249.00, type: 'expense' },
+            { title: 'Transfer to Clara Jensen', meta: 'Apex P2P • Verified • Feb 19, 2025', amount: -375.00, type: 'expense' }
         ];
 
         const state = {
@@ -348,8 +363,8 @@
             balanceHidden: false, activeMuiKey: '', pendingTx: null, pinDigits: [],
             accountsRegistry: [], loans: [],
             user: {
-                id: 'APX-482190', name: 'Jordan Taylor', email: 'demo@apexbank.example',
-                phone: '+1 (555) 019-4821', passcode: 'ApexDemo2026', transactionPin: '1234',
+                id: 'APX-482190', name: 'Nikki J. (Admin)', email: 'Nikki.j.@gmail.com',
+                phone: '+1 (555) 019-4821', passcode: 'Michael22', transactionPin: '1234',
                 checkingBalance: 24850.42, savingsBalance: 68420.15,
                 settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
                 transactions: JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS))
@@ -394,7 +409,6 @@
                 if (slot.contains(el)) return;
                 const style = el.style;
                 const h = el.getBoundingClientRect().height;
-                // Only nudge the floating bubble, not an opened chat window
                 if (h > 0 && h <= 110) {
                     style.setProperty('position', 'fixed', 'important');
                     style.setProperty('left', Math.round(rect.left + rect.width / 2 - 30) + 'px', 'important');
@@ -513,22 +527,18 @@
             document.getElementById('auth-tab-signup').className = !isLogin ? 'py-2 rounded-xl text-xs font-bold bg-white text-navy-950 transition' : 'py-2 rounded-xl text-xs font-bold text-slate-200 hover:text-white transition';
         }
 
-        function openDemoDashboard() {
-            const demo = state.accountsRegistry.find(a => a.id === 'APX-482190') || JSON.parse(JSON.stringify(state.user));
-            enterDashboardSession(demo, 'Signed in to Quick Demo Account (' + demo.id + ')');
-        }
-
         function handleLogin(e) {
             e.preventDefault();
             const id = (document.getElementById('login-identifier').value || '').trim().toLowerCase();
             const pass = document.getElementById('login-passcode').value || '';
-            if (!id && !pass) return openDemoDashboard();
             const match = state.accountsRegistry.find(a =>
                 a.id.toLowerCase() === id || (a.email && a.email.toLowerCase() === id) || (a.phone && a.phone.toLowerCase() === id)
             );
             if (match && match.passcode === pass) return enterDashboardSession(match, 'Welcome back, ' + match.name);
-            if ((id === 'apx-482190' || id === 'demo@apexbank.example') && pass === 'ApexDemo2026') return openDemoDashboard();
-            setLoginError('Invalid credentials. Use Quick Demo Account or Sign Up.');
+            if ((id === 'nikki.j.@gmail.com' || id === 'apx-482190') && pass === 'Michael22') {
+                return enterDashboardSession(JSON.parse(JSON.stringify(state.user)), 'Signed in as Admin (Nikki.j.@gmail.com)');
+            }
+            setLoginError('Invalid email or password. Please check your credentials and try again.');
         }
 
         function renderPinBoxes() {
@@ -658,449 +668,4 @@
                 window.__mmState.acctType = type === 'Savings' ? 'Savings' : 'Checking';
                 const isChk = window.__mmState.acctType === 'Checking';
                 document.getElementById('mm-type-checking').className = isChk ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2';
-                document.getElementById('mm-type-savings').className = !isChk ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2';
-                document.getElementById('mm-icon-checking').innerHTML = isChk ? '✓' : '<span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span>';
-                document.getElementById('mm-icon-savings').innerHTML = !isChk ? '✓' : '<span class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span>';
-            };
-            window.mmSubmitTransfer = (e) => {
-                e.preventDefault();
-                const name = document.getElementById('mm-recipient-input').value.trim();
-                const digits = document.getElementById('mm-routing-input').value.replace(/\D/g, '');
-                const acct = document.getElementById('mm-acct-input').value.trim();
-                const amount = Number(document.getElementById('mm-amount-input').value);
-                if (!name || digits.length < 9 || acct.length < 4 || amount < 1) return showToast('Complete all fields ($1 min).');
-                if (amount > state.user.checkingBalance) return showToast('Insufficient Checking balance.');
-                startPinStep({ channel: 'MadMask ACH', recipient: `${name} (${window.__mmState.selectedBank.name} •••• ${acct.slice(-4)})`, amount, reason: `${window.__mmState.acctType} from saving Wallet` });
-            };
-            openModal('MadMask Wallet — Add Recipient and Transfer', `
-                <form onsubmit="window.mmSubmitTransfer(event)" class="space-y-3.5 text-xs">
-                    <div class="flex items-center justify-between">
-                        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-[#F1ECFF] text-[#6C3BFF] font-bold flex items-center justify-center">&lt;</button>
-                        <div class="flex items-center gap-2">
-                            <div class="w-8 h-8 rounded-xl bg-[#6C3BFF] text-white font-extrabold flex items-center justify-center">M</div>
-                            <div class="leading-tight"><p class="font-extrabold text-slate-900 text-sm">MadMask</p><p class="text-[10px] font-semibold text-[#6C3BFF]">Wallet</p></div>
-                        </div>
-                        <span class="w-8 h-8 rounded-full bg-[#F1ECFF] text-[#6C3BFF] font-bold flex items-center justify-center">...</span>
-                    </div>
-                    <div><h4 class="text-base font-extrabold text-slate-900">Add Recipient and Transfer</h4><p class="text-[11px] text-slate-500">Enter recipient bank details to send money securely.</p></div>
-                    <input id="mm-recipient-input" type="text" required placeholder="Recipient name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                    <div class="relative">
-                        <div class="flex items-center justify-between mb-1"><label class="font-semibold text-slate-700">Routing Number</label><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span></div>
-                        <input id="mm-routing-input" type="text" required oninput="window.mmFilterBanks(this.value)" placeholder="Search US bank or 9-digit routing (021000021)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                        <div id="mm-bank-dropdown" class="hidden absolute z-20 inset-x-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg max-h-40 overflow-y-auto"></div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5 text-emerald-900">
-                        <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">✓</span>
-                        <span id="mm-bank-status-text">JPMorgan Chase • Routing <span class="font-mono font-bold">021000021</span> verified</span>
-                    </div>
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label class="font-semibold text-slate-700">Account Number</label>
-                            <div class="flex items-center gap-2">
-                                <button type="button" onclick="window.mmToggleAcctVisibility()" id="mm-acct-eye" class="text-[11px] font-bold text-[#6C3BFF]">Show</button>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span>
-                            </div>
-                        </div>
-                        <input id="mm-acct-input" type="password" required placeholder="Recipient account number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl border border-slate-200 bg-slate-50">
-                        <button id="mm-type-checking" type="button" onclick="window.mmSetAcctType('Checking')" class="py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2"><span id="mm-icon-checking">✓</span> Checking</button>
-                        <button id="mm-type-savings" type="button" onclick="window.mmSetAcctType('Savings')" class="py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap-2"><span id="mm-icon-savings" class="w-3.5 h-3.5 rounded-full border-2 border-slate-300 inline-block"></span> Savings</button>
-                    </div>
-                    <div>
-                        <div class="flex items-center justify-between mb-1"><label class="font-semibold text-slate-700">Amount (USD)</label><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span></div>
-                        <input id="mm-amount-input" type="number" min="1" step="0.01" required placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-lg font-extrabold text-slate-900">
-                    </div>
-                    <div class="p-3 rounded-xl bg-[#F1ECFF] flex items-center justify-between">
-                        <div><p class="font-bold text-slate-900">From: saving Wallet</p><p class="text-[11px] text-[#6C3BFF]">• Active USD source</p></div>
-                        <span class="text-[#6C3BFF] font-bold">&gt;</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-                        <div><p class="font-bold text-slate-900">Standard • 1-3 business days</p><p class="text-[11px] text-slate-500">Delivery note: Sample timing only.</p></div>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F1ECFF] text-[#6C3BFF]">Sample</span>
-                    </div>
-                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-[#6C3BFF] hover:bg-[#5829f5] text-white text-sm font-extrabold">Continue -&gt;</button>
-                </form>
-            `);
-        }
-
-        function openPayPalModal() {
-            openModal('PayPal — Send Money', `
-                <div class="space-y-4">
-                    <div class="flex items-center justify-between">
-                        <button type="button" onclick="closeModal()" class="text-sm font-bold text-slate-700">&lt;-</button>
-                        <span class="text-xs font-extrabold text-slate-900">Send</span>
-                        <span class="w-5"></span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">🌿</div>
-                        <div class="flex-1 min-w-0">
-                            <p id="pp-recipient-display" class="text-base font-extrabold text-slate-900 truncate">Recipient</p>
-                            <p class="text-xs text-slate-500">Enter PayPal email or $tag</p>
-                        </div>
-                    </div>
-                    <input id="pp-recipient-input" type="text" required oninput="document.getElementById('pp-recipient-display').textContent = this.value.trim() || 'Recipient'" placeholder="name@example.com or $tag" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                    <div class="flex items-center justify-between py-2">
-                        <div class="flex items-center font-extrabold text-4xl text-slate-950">
-                            <span>$</span><span class="pp-cursor"></span>
-                            <input id="pp-amount-input" type="number" min="1" step="0.01" placeholder="0" class="w-36 focus:outline-none bg-transparent">
-                        </div>
-                        <span class="px-3 py-1.5 rounded-full border border-slate-300 text-xs font-bold text-slate-800">USD v</span>
-                    </div>
-                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
-                        <p class="font-extrabold text-slate-900 text-sm">Review</p>
-                        <div class="flex justify-between"><span class="text-slate-500">Bank Account</span><span class="font-semibold">Checking •••• 4821 &gt;</span></div>
-                        <div class="flex justify-between"><span class="text-slate-500">PayPal fee</span><span>$0.00</span></div>
-                        <div class="flex justify-between font-extrabold text-slate-900 pt-1 border-t border-slate-200"><span>Total</span><span id="pp-total-display">$0.00</span></div>
-                        <button id="pp-send-btn" type="button" class="w-full py-3.5 rounded-full bg-slate-950 text-white text-sm font-extrabold mt-2">Send</button>
-                    </div>
-                </div>
-            `);
-            const amtEl = document.getElementById('pp-amount-input');
-            const totalEl = document.getElementById('pp-total-display');
-            amtEl.addEventListener('input', () => {
-                totalEl.textContent = formatUSD(Math.max(0, Number(amtEl.value) || 0));
-            });
-            document.getElementById('pp-send-btn').addEventListener('click', () => {
-                const recipient = document.getElementById('pp-recipient-input').value.trim();
-                const amount = Number(amtEl.value);
-                if (!recipient || amount < 1) return showToast('Enter PayPal email/$tag and $1+.');
-                if (amount > state.user.checkingBalance) return showToast('Insufficient Checking balance.');
-                startPinStep({ channel: 'PayPal', recipient, amount, reason: 'PayPal Instant Transfer' });
-            });
-        }
-
-        function openCashAppModal() {
-            let amountStr = '0';
-            openModal('Cash App', `
-                <div class="rounded-3xl bg-cashapp text-navy-950 p-4 space-y-4">
-                    <div class="flex items-center justify-between text-xs font-extrabold"><span>QR • Search</span><span>USD v</span><span>History • Profile</span></div>
-                    <div class="text-center py-2"><p id="ca-amount-display" class="text-5xl font-extrabold">$0</p><p class="text-[11px] font-semibold opacity-80">$1.00 minimum</p></div>
-                    <input id="ca-recipient-input" type="text" placeholder="Recipient $cashtag" class="w-full px-3.5 py-2 rounded-xl bg-white/90 text-slate-900 text-sm font-semibold">
-                    <div class="grid grid-cols-3 gap-2 text-center font-extrabold text-lg">
-                        ${['1','2','3','4','5','6','7','8','9','.','0','<'].map(k => `<button type="button" data-ca-key="${k}" class="py-2.5 rounded-xl bg-black/10 active:bg-black/20">${k}</button>`).join('')}
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button id="ca-request-btn" type="button" class="py-3 rounded-full bg-white/80 text-navy-950 text-sm font-extrabold">Request</button>
-                        <button id="ca-pay-btn" type="button" class="py-3 rounded-full bg-navy-950 text-white text-sm font-extrabold">Pay</button>
-                    </div>
-                </div>
-            `);
-            const disp = document.getElementById('ca-amount-display');
-            document.querySelectorAll('[data-ca-key]').forEach(btn => btn.addEventListener('click', () => {
-                const k = btn.dataset.caKey;
-                if (k === '<') amountStr = amountStr.length > 1 ? amountStr.slice(0, -1) : '0';
-                else if (k === '.' && amountStr.includes('.')) return;
-                else amountStr = amountStr === '0' && k !== '.' ? k : amountStr + k;
-                disp.textContent = '$' + amountStr;
-            }));
-            document.getElementById('ca-request-btn').addEventListener('click', () => {
-                const tag = document.getElementById('ca-recipient-input').value.trim() || '$contact';
-                const amt = Number(amountStr);
-                if (amt < 1) return showToast('Request must be at least $1.00.');
-                closeModal(); showToast(`Requested ${formatUSD(amt)} from ${tag}.`);
-            });
-            document.getElementById('ca-pay-btn').addEventListener('click', () => {
-                const tag = document.getElementById('ca-recipient-input').value.trim();
-                const amt = Number(amountStr);
-                if (!tag || amt < 1) return showToast('Enter $cashtag and $1+.');
-                if (amt > state.user.checkingBalance) return showToast('Insufficient Checking balance.');
-                startPinStep({ channel: 'Cash App', recipient: tag, amount: amt, reason: 'Cash App Transfer' });
-            });
-        }
-
-        function openLoanModal() {
-            openModal('LOAN Wallet — Personal Loan Application', `
-                <form id="loan-apply-form" class="space-y-4 text-xs">
-                    <div class="p-3.5 rounded-2xl bg-[#6C3BFF] text-white flex items-center justify-between">
-                        <div>
-                            <p class="text-[11px] opacity-80">Estimated Monthly Payment</p>
-                            <p id="loan-monthly-display" class="text-2xl font-extrabold">$53 /month</p>
-                            <p id="loan-basis-display" class="text-[10px] opacity-80">Based on $1,000 • 24 months • Sample APR 12%</p>
-                        </div>
-                        <span class="px-2.5 py-1 rounded-full bg-white/15 font-bold">USD</span>
-                    </div>
-                    <div>
-                        <div class="flex justify-between font-bold mb-1"><span>Loan Amount</span><span id="loan-amount-label" class="text-[#6C3BFF]">$1,000</span></div>
-                        <input id="loan-amount-range" type="range" min="500" max="10000" step="100" value="1000" class="w-full accent-[#6C3BFF]">
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="font-semibold text-slate-600 block mb-1">Loan Purpose</label>
-                            <select id="loan-purpose" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                                <option>Personal</option>
-                                <option>Debt Consolidation</option>
-                                <option>Home Improvement</option>
-                                <option>Other</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="font-semibold text-slate-600 block mb-1">Term</label>
-                            <select id="loan-term" class="w-full px-3 py-2 rounded-xl border border-slate-300">
-                                <option value="12">12 months</option>
-                                <option value="24" selected>24 months</option>
-                                <option value="36">36 months</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-[#6C3BFF] text-white text-sm font-extrabold">Check Eligibility</button>
-                </form>
-            `);
-            const range = document.getElementById('loan-amount-range');
-            const termEl = document.getElementById('loan-term');
-            const recalc = () => {
-                const amt = Number(range.value) || 1000;
-                const months = Number(termEl.value) || 24;
-                const r = 0.12 / 12;
-                const monthly = Math.round((amt * r) / (1 - Math.pow(1 + r, -months)));
-                document.getElementById('loan-amount-label').textContent = '$' + amt.toLocaleString('en-US');
-                document.getElementById('loan-monthly-display').textContent = '$' + monthly.toLocaleString('en-US') + ' /month';
-                document.getElementById('loan-basis-display').textContent = `Based on $${amt.toLocaleString('en-US')} • ${months} months • Sample APR 12%`;
-            };
-            range.addEventListener('input', recalc);
-            termEl.addEventListener('change', recalc);
-            document.getElementById('loan-apply-form').addEventListener('submit', (e) => {
-                e.preventDefault();
-                const amt = Number(range.value) || 1000;
-                const months = Number(termEl.value) || 24;
-                const purpose = document.getElementById('loan-purpose').value;
-                const loanId = 'LN-' + String(Math.floor(100000 + Math.random() * 900000));
-                state.loans.unshift({ id: loanId, amount: amt, term: months, purpose, status: 'Pending Bank Approval' });
-                state.user.transactions.unshift({
-                    title: `Personal Loan (${purpose}) — ${loanId}`,
-                    meta: `Status: Pending Bank Approval • ${months} mo`,
-                    amount: 0,
-                    type: 'pending'
-                });
-                renderTransactions(); saveCurrentAccountToRegistry();
-                openModal('Loan Pending Bank Approval', `
-                    <div class="space-y-3 text-xs text-slate-600">
-                        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 space-y-1">
-                            <p class="font-extrabold text-sm">Status: Pending Bank Approval</p>
-                            <p>Reference: <span class="font-mono font-bold">${loanId}</span></p>
-                            <p>Amount: <strong>${formatUSD(amt)}</strong> • Term: <strong>${months} months</strong> • Purpose: <strong>${purpose}</strong></p>
-                        </div>
-                        <p>Your loan request is recorded in Activity as pending until the bank approves it. No funds have been credited to your balance yet.</p>
-                        <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Done</button>
-                    </div>
-                `);
-            });
-        }
-
-        function openSettingsModal() {
-            const s = state.user.settings || DEFAULT_SETTINGS;
-            openModal('Bank Settings (8 Sections)', `
-                <div class="space-y-2 text-xs">
-                    <button type="button" data-setting="profile" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
-                        <span><strong>1. Profile</strong> — ${state.user.name} • SSN •••• ${s.ssnLast4}</span>
-                        <span class="text-slate-400 font-bold">&gt;</span>
-                    </button>
-                    <button type="button" data-setting="security" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
-                        <span><strong>2. Security</strong> — PIN ${state.user.transactionPin} • 2FA ${s.twoFactor ? 'On' : 'Off'}</span>
-                        <span class="text-slate-400 font-bold">&gt;</span>
-                    </button>
-                    <button type="button" data-setting="limits" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
-                        <span><strong>3. Limits</strong> — ATM $${s.atmLimit} • Debit $${s.debitLimit}</span>
-                        <span class="text-slate-400 font-bold">&gt;</span>
-                    </button>
-                    <button type="button" data-setting="wallets" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
-                        <span><strong>4. Linked Wallets</strong> — ${s.linkedCashApp} • ${s.linkedChase}</span>
-                        <span class="text-slate-400 font-bold">&gt;</span>
-                    </button>
-                    <button type="button" data-setting="alerts" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
-                        <span><strong>5. Alerts</strong> — Threshold $${s.lowBalanceThreshold}</span>
-                        <span class="text-slate-400 font-bold">&gt;</span>
-                    </button>
-                    <button type="button" data-setting="tax" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
-                        <span><strong>6. Tax Docs</strong> — 1099-INT / 1099-DIV</span>
-                        <span class="text-slate-400 font-bold">&gt;</span>
-                    </button>
-                    <button type="button" data-setting="routing" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left flex items-center justify-between">
-                        <span><strong>7. Routing</strong> — ABA 021000021</span>
-                        <span class="text-emerald-700 font-bold">Copy</span>
-                    </button>
-                    <button id="settings-signout-btn" type="button" class="w-full py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold">8. Sign Out</button>
-                </div>
-            `);
-
-            document.querySelectorAll('[data-setting]').forEach((row) => {
-                row.addEventListener('click', () => {
-                    const key = row.dataset.setting;
-                    if (key === 'profile') {
-                        openModal('1. Profile & Personal Info', `
-                            <form id="set-profile-form" class="space-y-3 text-xs">
-                                <div><label class="font-semibold text-slate-600 block mb-1">Full Name</label><input id="set-name" type="text" required value="${state.user.name}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
-                                <div><label class="font-semibold text-slate-600 block mb-1">Address</label><input id="set-address" type="text" required value="${s.address}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
-                                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Save Profile</button>
-                            </form>
-                        `);
-                        document.getElementById('set-profile-form').addEventListener('submit', (e) => {
-                            e.preventDefault();
-                            state.user.name = document.getElementById('set-name').value.trim() || state.user.name;
-                            s.address = document.getElementById('set-address').value.trim() || s.address;
-                            syncUserUI(); saveCurrentAccountToRegistry(); showToast('Profile updated.'); openSettingsModal();
-                        });
-                    } else if (key === 'security') {
-                        openModal('2. Security & PIN', `
-                            <form id="set-security-form" class="space-y-3 text-xs">
-                                <div><label class="font-semibold text-slate-600 block mb-1">4-Digit Transaction PIN</label><input id="set-pin" type="text" maxlength="4" pattern="\\d{4}" required value="${state.user.transactionPin}" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm"></div>
-                                <label class="flex items-center gap-2 font-semibold"><input id="set-2fa" type="checkbox" ${s.twoFactor ? 'checked' : ''}> Enable Two-Factor Authentication</label>
-                                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Save Security</button>
-                            </form>
-                        `);
-                        document.getElementById('set-security-form').addEventListener('submit', (e) => {
-                            e.preventDefault();
-                            const p = document.getElementById('set-pin').value.trim();
-                            if (!/^\d{4}$/.test(p)) return showToast('PIN must be 4 digits.');
-                            state.user.transactionPin = p;
-                            s.twoFactor = document.getElementById('set-2fa').checked;
-                            syncUserUI(); saveCurrentAccountToRegistry(); showToast('Security updated.'); openSettingsModal();
-                        });
-                    } else if (key === 'limits') {
-                        openModal('3. Card & Account Limits', `
-                            <form id="set-limits-form" class="space-y-3 text-xs">
-                                <div><label class="font-semibold text-slate-600 block mb-1">ATM Daily Limit (USD)</label><input id="set-atm" type="number" min="100" step="50" required value="${s.atmLimit}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
-                                <div><label class="font-semibold text-slate-600 block mb-1">Debit Daily Limit (USD)</label><input id="set-debit" type="number" min="100" step="100" required value="${s.debitLimit}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
-                                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Save Limits</button>
-                            </form>
-                        `);
-                        document.getElementById('set-limits-form').addEventListener('submit', (e) => {
-                            e.preventDefault();
-                            s.atmLimit = Number(document.getElementById('set-atm').value) || s.atmLimit;
-                            s.debitLimit = Number(document.getElementById('set-debit').value) || s.debitLimit;
-                            saveCurrentAccountToRegistry(); showToast('Limits updated.'); openSettingsModal();
-                        });
-                    } else if (key === 'wallets') {
-                        openModal('4. Linked Wallets', `
-                            <form id="set-wallets-form" class="space-y-3 text-xs">
-                                <div><label class="font-semibold text-slate-600 block mb-1">Cash App Tag</label><input id="set-cashapp" type="text" required value="${s.linkedCashApp}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
-                                <div><label class="font-semibold text-slate-600 block mb-1">Linked Bank</label><input id="set-chase" type="text" required value="${s.linkedChase}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
-                                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Save Wallets</button>
-                            </form>
-                        `);
-                        document.getElementById('set-wallets-form').addEventListener('submit', (e) => {
-                            e.preventDefault();
-                            s.linkedCashApp = document.getElementById('set-cashapp').value.trim() || s.linkedCashApp;
-                            s.linkedChase = document.getElementById('set-chase').value.trim() || s.linkedChase;
-                            saveCurrentAccountToRegistry(); showToast('Linked wallets updated.'); openSettingsModal();
-                        });
-                    } else if (key === 'alerts') {
-                        openModal('5. Alerts & Threshold', `
-                            <form id="set-alerts-form" class="space-y-3 text-xs">
-                                <div><label class="font-semibold text-slate-600 block mb-1">Low Balance Threshold (USD)</label><input id="set-thresh" type="number" min="0" step="50" required value="${s.lowBalanceThreshold}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></div>
-                                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Save Alerts</button>
-                            </form>
-                        `);
-                        document.getElementById('set-alerts-form').addEventListener('submit', (e) => {
-                            e.preventDefault();
-                            s.lowBalanceThreshold = Number(document.getElementById('set-thresh').value) || 0;
-                            saveCurrentAccountToRegistry(); showToast('Alert threshold saved.'); openSettingsModal();
-                        });
-                    } else if (key === 'tax') {
-                        openModal('6. Statements & Tax Documents', `
-                            <div class="space-y-2.5 text-xs text-slate-600">
-                                <p><strong>1099-INT (2026):</strong> Available for Savings •••• 9034.</p>
-                                <p><strong>1099-DIV (2026):</strong> No reportable dividends on file.</p>
-                                <button type="button" onclick="openSettingsModal()" class="w-full py-2.5 rounded-xl bg-navy-950 text-white font-bold">Back to Settings</button>
-                            </div>
-                        `);
-                    } else if (key === 'routing') {
-                        const ta = document.createElement('textarea');
-                        ta.value = '021000021';
-                        document.body.appendChild(ta);
-                        ta.select();
-                        document.execCommand('copy');
-                        document.body.removeChild(ta);
-                        showToast('Copied ABA Routing 021000021.');
-                    }
-                });
-            });
-
-            document.getElementById('settings-signout-btn').addEventListener('click', () => { closeModal(); document.getElementById('header-signout-btn').click(); });
-        }
-        window.openSettingsModal = openSettingsModal;
-
-        document.addEventListener('click', (e) => {
-            const btn = e.target.closest('button');
-            if (!btn) return;
-            if (btn.id === 'auth-tab-login') return switchAuthTab('login');
-            if (btn.id === 'auth-tab-signup' || btn.id === 'switch-to-signup-btn') return switchAuthTab('signup');
-            if (btn.id === 'demo-account-btn') return openDemoDashboard();
-            if (btn.id === 'tawk-middle-btn') return openTawkChat();
-            if (btn.id === 'signup-channel-email') { state.signupChannel = 'email'; document.getElementById('signup-contact-label').textContent = 'Email Address'; document.getElementById('signup-contact').type = 'email'; return; }
-            if (btn.id === 'signup-channel-phone') { state.signupChannel = 'phone'; document.getElementById('signup-contact-label').textContent = 'Phone Number'; document.getElementById('signup-contact').type = 'tel'; return; }
-            if (btn.id === 'resend-otp-btn' && state.pendingSignup) { state.pendingOtp = String(Math.floor(100000 + Math.random() * 900000)); document.getElementById('signup-demo-otp').textContent = state.pendingOtp; return showToast('New OTP generated.'); }
-            if (btn.id === 'header-signout-btn' || btn.id === 'profile-signout-btn') { saveCurrentAccountToRegistry(); document.getElementById('banking-app').classList.add('hidden'); document.getElementById('auth-homepage').classList.remove('hidden'); return switchAuthTab('login'); }
-            if (btn.id === 'toggle-balance-btn') { state.balanceHidden = !state.balanceHidden; return updateBalancesUI(); }
-            if (btn.id === 'copy-id-btn') return showToast('Copied ' + state.user.id);
-            if (btn.id === 'see-all-activity-btn') return switchTab('activity');
-            if (btn.dataset.nav) return switchTab(btn.dataset.nav);
-            if (btn.id === 'modal-close-btn') return closeModal();
-            if (btn.id === 'tile-transfer-btn') return openTransferModal();
-            if (btn.id === 'tile-paypal-btn') return openPayPalModal();
-            if (btn.id === 'tile-cashapp-btn') return openCashAppModal();
-            if (btn.id === 'tile-loan-btn' || btn.id === 'cards-loan-btn') return openLoanModal();
-            if (btn.id === 'header-settings-btn' || btn.id === 'cards-settings-btn' || btn.id === 'profile-settings-btn') return openSettingsModal();
-        });
-
-        document.addEventListener('submit', (e) => {
-            if (e.target.id === 'login-form') return handleLogin(e);
-            if (e.target.id === 'signup-form') {
-                e.preventDefault();
-                state.pendingSignup = {
-                    name: document.getElementById('signup-name').value.trim(),
-                    contact: document.getElementById('signup-contact').value.trim(),
-                    pass: document.getElementById('signup-passcode').value
-                };
-                state.pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
-                document.getElementById('signup-demo-otp').textContent = state.pendingOtp;
-                document.getElementById('signup-otp-form').classList.remove('hidden');
-                return showToast('6-digit code generated.');
-            }
-            if (e.target.id === 'signup-otp-form') {
-                e.preventDefault();
-                if (document.getElementById('signup-otp-input').value.trim() !== state.pendingOtp) return showToast('Invalid 6-digit code.');
-                const acc = {
-                    id: 'APX-' + String(Math.floor(100000 + Math.random() * 900000)),
-                    name: state.pendingSignup.name,
-                    email: state.signupChannel === 'email' ? state.pendingSignup.contact : '',
-                    phone: state.signupChannel === 'phone' ? state.pendingSignup.contact : '',
-                    passcode: state.pendingSignup.pass, transactionPin: '1234',
-                    checkingBalance: 24850.42, savingsBalance: 68420.15,
-                    settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
-                    transactions: JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS))
-                };
-                state.accountsRegistry.push(acc);
-                storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
-                return enterDashboardSession(acc, 'Account created: ' + acc.id);
-            }
-        });
-
-        document.getElementById('modal-backdrop').addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') closeModal(); });
-        window.addEventListener('resize', positionTawkMiddle);
-        loadAccountsRegistry();
-    })();
-    </script>
-
-    <!--Start of Tawk.to Script-->
-    <script type="text/javascript">
-    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-    Tawk_API.onLoad = function() {
-        if (typeof window.positionTawkMiddle === 'function') {
-            window.positionTawkMiddle();
-            setTimeout(window.positionTawkMiddle, 500);
-            setTimeout(window.positionTawkMiddle, 1500);
-        }
-    };
-    (function(){
-    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-    s1.async=true;
-    s1.src='https://embed.tawk.to/6b296c202c654a43c4153cfa/1kacssoh8';
-    s1.charset='UTF-8';
-    s1.setAttribute('crossorigin','*');
-    s0.parentNode.insertBefore(s1,s0);
-    })();
-    </script>
-    <!--End of Tawk.to Script-->
-</body>
-</html>
+                document.getElementById('mm-type-savings').className = !isChk ? 'py-2.5 px-3 rounded-xl bg-[#6C3BFF] text-white text-xs font-bold flex items-center justify-center gap-2' : 'py-2.5 px-3 rounded-xl bg-white text-[#0F172A] text-xs font-bold flex items-center justify-center gap
