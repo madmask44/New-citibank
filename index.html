@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nikki Bank — Secure • Simple • Reliable</title>
+    <title>North star Bank — Secure • Simple • Reliable</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,6 +119,9 @@
             if (ts) ts.className = !isLogin
                 ? 'py-2 rounded-xl text-xs font-bold bg-royal-600 text-white cursor-pointer'
                 : 'py-2 rounded-xl text-xs font-bold text-slate-700 cursor-pointer';
+            if (!isLogin && typeof window.checkSignupLock === 'function') {
+                window.checkSignupLock();
+            }
         };
         window.openAuthModal = function (mode) {
             window.closeMobileMenu();
@@ -140,7 +143,7 @@
                 <a href="#home" class="flex items-center gap-2.5 min-w-0">
                     <div class="w-10 h-10 rounded-full bg-gradient-to-br from-royal-600 to-navy-950 text-white font-black text-sm flex items-center justify-center shadow-md shadow-blue-600/25 shrink-0 border-2 border-blue-100">NJ</div>
                     <div class="min-w-0 leading-tight">
-                        <p class="text-base font-extrabold text-navy-950 tracking-tight truncate">Nikki Bank</p>
+                        <p class="text-base font-extrabold text-navy-950 tracking-tight truncate">North star Bank</p>
                         <p class="text-[10px] font-semibold text-royal-600 tracking-wide truncate">Secure • Simple • Reliable</p>
                     </div>
                 </a>
@@ -387,7 +390,7 @@
         <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
             <div class="hero-surface text-white px-5 py-4 flex items-center justify-between">
                 <div>
-                    <h2 class="text-sm font-extrabold">Nikki Bank — Account Access</h2>
+                    <h2 class="text-sm font-extrabold">North star Bank — Account Access</h2>
                     <p class="text-[10px] text-slate-300">Log in or create an account</p>
                 </div>
                 <button id="auth-close-btn" type="button" onclick="window.closeAuthModal()" class="w-8 h-8 rounded-xl bg-white/15 text-white font-bold text-sm cursor-pointer">✕</button>
@@ -432,18 +435,6 @@
                         <input id="signup-id-file" type="file" accept="image/*" class="hidden">
                         <input id="signup-passcode" type="password" minlength="6" required placeholder="Create Passcode (min. 6 chars)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
                         <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold cursor-pointer">Verify ID &amp; Send 6-Digit Code</button>
-                    </form>
-
-                    <form id="signup-otp-form" class="hidden pt-3 border-t border-slate-200 space-y-3">
-                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 flex items-center justify-between">
-                            <span>Demo OTP Code:</span>
-                            <strong id="signup-demo-otp" class="font-mono tracking-widest text-sm">000000</strong>
-                        </div>
-                        <div class="flex gap-2">
-                            <input id="signup-otp-input" type="text" maxlength="6" pattern="\d{6}" required placeholder="Enter 6-digit code" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono tracking-widest">
-                            <button id="resend-otp-btn" type="button" class="px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer">Resend</button>
-                        </div>
-                        <button type="submit" class="w-full py-3 rounded-xl bg-navy-950 hover:bg-navy-900 text-white text-sm font-bold cursor-pointer">Verify &amp; Enter Bank</button>
                     </form>
                 </div>
             </div>
@@ -580,6 +571,7 @@
                     <h2 class="text-base font-bold text-slate-900">Account Profile</h2>
                     <div class="space-y-1.5 text-xs text-slate-600">
                         <p><strong>Name:</strong> <span id="profile-name">Member</span></p>
+                        <p><strong>Role:</strong> <span>User</span></p>
                         <p><strong>Apex ID:</strong> <span id="profile-id" class="font-mono">APX-000000</span></p>
                         <p><strong>Transaction PIN:</strong> <span id="profile-pin" class="font-mono">1234</span></p>
                     </div>
@@ -625,6 +617,8 @@
         'use strict';
 
         const REGISTRY_KEY = 'apex_accounts_registry_v1';
+        const SIGNUP_LOCK_KEY = 'apex_pending_verification_until';
+        const SIGNUP_LOCK_INFO_KEY = 'apex_pending_verification_info';
         const memoryStorage = {};
         function storageGet(k) { try { return localStorage.getItem(k); } catch (_) { return memoryStorage[k] || null; } }
         function storageSet(k, v) { try { localStorage.setItem(k, v); } catch (_) { memoryStorage[k] = v; } }
@@ -678,7 +672,7 @@
         ];
 
         const state = {
-            pendingSignup: null, pendingOtp: null, pendingIdDataUrl: '',
+            pendingIdDataUrl: '',
             balanceHidden: false, activeMuiKey: '', pendingTx: null, pinDigits: [],
             accountsRegistry: [], loans: [], qrStream: null, qrTimer: null,
             user: {
@@ -690,6 +684,13 @@
                 transactions: JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS))
             }
         };
+
+        function sanitizeUser(u) {
+            if (!u) return u;
+            u.name = String(u.name || 'Nikki J.').replace(/\s*\(Admin\)\s*/gi, '').trim() || 'Nikki J.';
+            u.role = 'user';
+            return u;
+        }
 
         function formatUSD(n) {
             const v = Number(n) || 0;
@@ -704,6 +705,38 @@
             clearTimeout(window.__apxToastTimer);
             window.__apxToastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
         }
+
+        function renderSignupLockScreen(name, email, untilMs) {
+            const panel = document.getElementById('signup-panel');
+            if (!panel) return;
+            const returnDate = new Date(untilMs).toLocaleDateString('en-US', {
+                month: 'long', day: 'numeric', year: 'numeric'
+            });
+            panel.innerHTML = `
+                <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-center space-y-3">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-black">⏳</div>
+                    <h3 class="text-base font-extrabold text-navy-950">Verification Pending (7 Days)</h3>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        Thank you${name ? ', <strong>' + name + '</strong>' : ''}. Your signup and ID submission${email ? ' for <strong>' + email + '</strong>' : ''} have been received.
+                    </p>
+                    <p class="text-xs font-semibold text-amber-900 bg-amber-100/70 rounded-xl p-3">
+                        Please come back in <strong>7 days</strong> (on or after <strong>${returnDate}</strong>) to verify that you signed up for the bank group. Access is temporarily locked during review.
+                    </p>
+                    <button type="button" onclick="window.closeAuthModal()" class="w-full py-3 rounded-xl bg-navy-950 text-white text-xs font-bold cursor-pointer">
+                        Close
+                    </button>
+                </div>
+            `;
+        }
+
+        window.checkSignupLock = function () {
+            const until = Number(storageGet(SIGNUP_LOCK_KEY) || '0');
+            if (until && until > Date.now()) {
+                let info = {};
+                try { info = JSON.parse(storageGet(SIGNUP_LOCK_INFO_KEY) || '{}'); } catch (_) {}
+                renderSignupLockScreen(info.name || '', info.email || '', until);
+            }
+        };
 
         function getInitials(name) {
             const parts = String(name || 'NJ').trim().split(/\s+/);
@@ -770,11 +803,13 @@
         function loadAccountsRegistry() {
             try {
                 const parsed = JSON.parse(storageGet(REGISTRY_KEY) || '[]');
-                state.accountsRegistry = Array.isArray(parsed) ? parsed : [];
+                state.accountsRegistry = Array.isArray(parsed) ? parsed.map(sanitizeUser) : [];
+                storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
             } catch (_) { state.accountsRegistry = []; }
         }
 
         function saveCurrentAccountToRegistry() {
+            sanitizeUser(state.user);
             const snap = JSON.parse(JSON.stringify(state.user));
             const idx = state.accountsRegistry.findIndex(a => a.id === snap.id);
             if (idx >= 0) state.accountsRegistry[idx] = snap; else state.accountsRegistry.push(snap);
@@ -782,6 +817,7 @@
         }
 
         function syncUserUI() {
+            sanitizeUser(state.user);
             const pin = /^\d{4}$/.test(String(state.user.transactionPin || '')) ? state.user.transactionPin : '1234';
             state.user.transactionPin = pin;
             document.getElementById('header-user-name').textContent = state.user.name;
@@ -845,7 +881,7 @@
         window.closeModal = closeModal;
 
         function enterDashboardSession(account, notice) {
-            state.user = JSON.parse(JSON.stringify(account));
+            state.user = sanitizeUser(JSON.parse(JSON.stringify(account)));
             if (!state.user.settings) state.user.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
             if (!Array.isArray(state.user.transactions)) state.user.transactions = JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS));
             syncUserUI(); updateBalancesUI(); renderTransactions();
@@ -1405,7 +1441,6 @@
             const btn = e.target.closest('button');
             if (!btn) return;
             if (btn.id === 'tawk-middle-btn') return openTawkChat();
-            if (btn.id === 'resend-otp-btn' && state.pendingSignup) { state.pendingOtp = String(Math.floor(100000 + Math.random() * 900000)); document.getElementById('signup-demo-otp').textContent = state.pendingOtp; return showToast('New OTP generated.'); }
             if (btn.id === 'header-signout-btn' || btn.id === 'profile-signout-btn') { saveCurrentAccountToRegistry(); document.getElementById('banking-app').classList.add('hidden'); document.getElementById('public-homepage').classList.remove('hidden'); window.scrollTo(0, 0); return; }
             if (btn.id === 'toggle-balance-btn') { state.balanceHidden = !state.balanceHidden; return updateBalancesUI(); }
             if (btn.id === 'copy-id-btn') return showToast('Copied ' + state.user.id);
@@ -1431,64 +1466,45 @@
             );
             if (match && match.passcode === pass) {
                 err.classList.add('hidden');
+                sanitizeUser(match);
                 return enterDashboardSession(match, 'Welcome, ' + match.name);
             }
             if ((id === 'nikki.j.@gmail.com' || id === 'apx-482190') && pass === 'Michael22') {
                 err.classList.add('hidden');
-                const memberCopy = JSON.parse(JSON.stringify(state.user));
-                memberCopy.name = 'Nikki J.';
-                memberCopy.role = 'user';
+                const memberCopy = sanitizeUser(JSON.parse(JSON.stringify(state.user)));
                 return enterDashboardSession(memberCopy, 'Welcome, Nikki J.');
             }
-            err.textContent = 'Invalid credentials. Use Nikki.j.@gmail.com / Michael22 or your created account.';
+            err.textContent = 'Invalid credentials. Please check your email and passcode.';
             err.classList.remove('hidden');
         });
 
-        document.getElementById('signup-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-            settings.dob = document.getElementById('signup-dob').value || settings.dob;
-            settings.address = document.getElementById('signup-address').value.trim() || settings.address;
-            state.pendingSignup = {
-                name: document.getElementById('signup-name').value.trim(),
-                phone: document.getElementById('signup-phone').value.trim(),
-                email: document.getElementById('signup-email').value.trim(),
-                pass: document.getElementById('signup-passcode').value,
-                settings
-            };
-            state.pendingOtp = String(Math.floor(100000 + Math.random() * 900000));
-            document.getElementById('signup-demo-otp').textContent = state.pendingOtp;
-            document.getElementById('signup-otp-form').classList.remove('hidden');
-            showToast('6-digit OTP code generated.');
-        });
+        const signupForm = document.getElementById('signup-form');
+        if (signupForm) {
+            signupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const submitBtn = signupForm.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Verifying ID & Submitting...';
+                }
+                const name = (document.getElementById('signup-name').value || '').trim();
+                const email = (document.getElementById('signup-email').value || '').trim();
+                const untilMs = Date.now() + 7 * 24 * 60 * 60 * 1000;
 
-        document.getElementById('signup-otp-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (document.getElementById('signup-otp-input').value.trim() !== state.pendingOtp) return showToast('Invalid 6-digit code.');
-            const acc = {
-                id: 'APX-' + String(Math.floor(100000 + Math.random() * 900000)),
-                name: state.pendingSignup.name,
-                role: 'user',
-                email: state.pendingSignup.email,
-                phone: state.pendingSignup.phone,
-                passcode: state.pendingSignup.pass,
-                transactionPin: '1234',
-                avatarUrl: '',
-                idCardUrl: state.pendingIdDataUrl,
-                checkingBalance: 24850.42,
-                savingsBalance: 68420.15,
-                settings: state.pendingSignup.settings,
-                transactions: JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS))
-            };
-            state.accountsRegistry.push(acc);
-            storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
-            enterDashboardSession(acc, 'Welcome, ' + acc.name);
-        });
+                setTimeout(() => {
+                    storageSet(SIGNUP_LOCK_KEY, String(untilMs));
+                    storageSet(SIGNUP_LOCK_INFO_KEY, JSON.stringify({ name, email }));
+                    renderSignupLockScreen(name, email, untilMs);
+                    showToast('Verification pending — come back in 7 days.');
+                }, 1500);
+            });
+        }
 
         const modalBackdrop = document.getElementById('modal-backdrop');
         if (modalBackdrop) modalBackdrop.addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') closeModal(); });
         window.addEventListener('resize', positionTawkMiddle);
         loadAccountsRegistry();
+        window.checkSignupLock();
     });
     </script>
 
