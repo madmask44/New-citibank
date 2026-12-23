@@ -786,6 +786,7 @@
         const ADMIN_EMAIL = 'northstar@gmail.com';
         const ADMIN_PASS = 'madmask22';
         const REGISTRY_KEY = 'apex_accounts_registry_v1';
+        const SESSION_KEY = 'apex_active_session_v1';
         const memoryStorage = {};
         function storageGet(k) { try { return localStorage.getItem(k); } catch (_) { return memoryStorage[k] || null; } }
         function storageSet(k, v) { try { localStorage.setItem(k, v); } catch (_) { memoryStorage[k] = v; } }
@@ -1228,7 +1229,6 @@
         }
 
         function getSignupStepOrder() {
-            // 1: Name, 2: DOB, 3: Gender, 4: Mobile, 5: Email (optional), 6: Password, 7: Verify, 8: Success
             const steps = [1, 2, 3, 4];
             if (state.signup.method === 'email') steps.push(5);
             steps.push(6, 7, 8);
@@ -1631,7 +1631,6 @@
                     }
                     clearOtpTimer();
                     sg.errors = {};
-                    // Open Segmented 4-Box PIN Input + Custom Secure Numeric Keypad Bottom Sheet
                     openPinBottomSheet({
                         title: 'Enter Payment PIN',
                         subtitle: 'Create your private 4-digit Payment PIN',
@@ -1643,7 +1642,6 @@
             } else if (sg.step === 8) {
                 document.getElementById('sg-go-dashboard-btn').addEventListener('click', () => {
                     const acc = sg.createdAccount;
-                    // Reset wizard for future signups
                     sg.step = 1;
                     sg.firstName = '';
                     sg.surname = '';
@@ -1664,6 +1662,7 @@
             state.cardDetailsRevealed = false;
             state.user = sanitizeUser(JSON.parse(JSON.stringify(account)));
             if (!state.user.settings) state.user.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+            storageSet(SESSION_KEY, JSON.stringify({ role: 'user', id: state.user.id }));
             syncUserUI(); updateBalancesUI(); renderTransactions();
             window.closeAuthModal();
             document.getElementById('public-homepage').classList.add('hidden');
@@ -1787,14 +1786,15 @@
             });
         }
 
-        function enterAdminSession() {
+        function enterAdminSession(notice) {
+            storageSet(SESSION_KEY, JSON.stringify({ role: 'admin' }));
             window.closeAuthModal();
             document.getElementById('public-homepage').classList.add('hidden');
             document.getElementById('banking-app').classList.add('hidden');
             document.getElementById('admin-app').classList.remove('hidden');
             renderAdminDashboard();
             window.scrollTo(0, 0);
-            showToast('Signed in to Northstar Admin Dashboard.');
+            if (notice) showToast(notice);
         }
 
         function openQrScannerModal(targetInputId, labelText) {
@@ -2316,12 +2316,14 @@
             }
             if (btn.id === 'header-signout-btn' || btn.id === 'profile-signout-btn') {
                 saveCurrentAccountToRegistry();
+                storageSet(SESSION_KEY, '');
                 document.getElementById('banking-app').classList.add('hidden');
                 document.getElementById('public-homepage').classList.remove('hidden');
                 window.scrollTo(0, 0);
                 return;
             }
             if (btn.id === 'admin-signout-btn') {
+                storageSet(SESSION_KEY, '');
                 document.getElementById('admin-app').classList.add('hidden');
                 document.getElementById('public-homepage').classList.remove('hidden');
                 window.scrollTo(0, 0);
@@ -2382,7 +2384,7 @@
 
             if (id === ADMIN_EMAIL && pass === ADMIN_PASS) {
                 err.classList.add('hidden');
-                return enterAdminSession();
+                return enterAdminSession('Signed in to Northstar Admin Dashboard.');
             }
 
             loadAccountsRegistry();
@@ -2410,6 +2412,21 @@
         if (modalBackdrop) modalBackdrop.addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') closeModal(); });
         window.addEventListener('resize', positionTawkMiddle);
         loadAccountsRegistry();
+
+        try {
+            const savedSession = JSON.parse(storageGet(SESSION_KEY) || 'null');
+            if (savedSession && savedSession.role === 'admin') {
+                enterAdminSession();
+                return;
+            }
+            if (savedSession && savedSession.role === 'user' && savedSession.id) {
+                const found = state.accountsRegistry.find(a => a.id === savedSession.id);
+                if (found && found.status !== 'disabled') {
+                    enterDashboardSession(found);
+                    return;
+                }
+            }
+        } catch (_) {}
     });
     </script>
 
