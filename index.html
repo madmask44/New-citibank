@@ -685,6 +685,9 @@
         </header>
 
         <main class="max-w-3xl mx-auto px-4 pt-5 space-y-5">
+            <div class="bg-amber-500/10 border border-amber-400/30 rounded-2xl px-4 py-2.5 text-[11px] text-amber-200">
+                <strong>Storage note:</strong> Accounts are saved in this browser’s local storage. Signups made on a <em>different</em> phone or browser will not appear here unless connected to a shared database.
+            </div>
             <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
                     <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Total Users</p>
@@ -890,6 +893,7 @@
             u.name = String(u.name || 'Member').replace(/\s*\(Admin\)\s*/gi, '').trim() || 'Member';
             u.role = 'user';
             u.status = u.status === 'disabled' ? 'disabled' : 'active';
+            u.email = String(u.email || '').trim();
             u.cardNetwork = u.cardNetwork === 'Mastercard' ? 'Mastercard' : 'Visa';
             const rawNum = String(u.cardNumber || '').replace(/\D/g, '');
             u.cardNumber = rawNum.length === 16 ? rawNum : generateCardNumber(u.cardNetwork);
@@ -1002,13 +1006,14 @@
 
         function loadAccountsRegistry() {
             try {
-                const parsed = JSON.parse(storageGet(REGISTRY_KEY) || '[]');
+                const raw = storageGet(REGISTRY_KEY);
+                const parsed = JSON.parse(raw || '[]');
                 state.accountsRegistry = Array.isArray(parsed) ? parsed.map(sanitizeUser) : [];
-                storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
             } catch (_) { state.accountsRegistry = []; }
         }
 
         function saveCurrentAccountToRegistry() {
+            loadAccountsRegistry();
             sanitizeUser(state.user);
             const snap = JSON.parse(JSON.stringify(state.user));
             const idx = state.accountsRegistry.findIndex(a => a.id === snap.id);
@@ -1087,9 +1092,6 @@
         }
         window.closeModal = closeModal;
 
-        // ============================================================
-        // BOTTOM SHEET PIN MODAL (SEGMENTED 4-BOX + SECURE KEYPAD)
-        // ============================================================
         function renderPinSheetBoxes() {
             const digits = state.pinDigits || [];
             const activeIdx = Math.min(digits.length, 3);
@@ -1168,9 +1170,6 @@
             });
         }
 
-        // ============================================================
-        // MULTI-STEP REGISTRATION WIZARD (STEPS 1 -> 8)
-        // ============================================================
         function clearOtpTimer() {
             if (state.signup.otpTimer) {
                 clearInterval(state.signup.otpTimer);
@@ -1227,7 +1226,7 @@
                 name: fullName,
                 role: 'user',
                 status: 'active',
-                email: finalEmail || (newId.toLowerCase() + '@northstarbank.app'),
+                email: finalEmail,
                 phone: fullPhone,
                 gender: sg.gender,
                 passcode: sg.password,
@@ -1686,6 +1685,7 @@
                 const passDisplay = state.adminShowPasswords ? (u.passcode || '') : '••••••••';
                 const pinDisplay = state.adminShowPasswords ? (u.transactionPin || 'Not set') : '••••';
                 const net = u.cardNetwork === 'Mastercard' ? 'Mastercard' : 'Visa';
+                const emailLabel = u.email ? u.email : 'Not provided (phone signup)';
                 return `
                     <article class="bg-slate-900 border ${isDisabled ? 'border-rose-500/40' : 'border-slate-800'} rounded-2xl p-4 space-y-3">
                         <div class="flex flex-wrap items-start justify-between gap-2">
@@ -1696,7 +1696,7 @@
                                     <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">${net} • Online Only</span>
                                     <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isDisabled ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'}">${isDisabled ? 'Disabled' : 'Active'}</span>
                                 </div>
-                                <p class="text-xs text-slate-300 mt-1">Email: <strong class="text-amber-300">${u.email || '—'}</strong> • Password: <strong class="font-mono text-white">${passDisplay}</strong></p>
+                                <p class="text-xs text-slate-300 mt-1">Gmail / Email: <strong class="text-amber-300">${emailLabel}</strong> • Password: <strong class="font-mono text-white">${passDisplay}</strong></p>
                                 <p class="text-[11px] text-slate-400">Phone: ${u.phone || '—'} • Private PIN: <span class="font-mono">${pinDisplay}</span></p>
                             </div>
                             <div class="text-right">
@@ -1717,12 +1717,13 @@
         }
 
         function openAdminFundModal(userId) {
+            loadAccountsRegistry();
             const target = state.accountsRegistry.find(a => a.id === userId);
             if (!target) return;
             openModal('Fund User — ' + target.name, `
                 <form id="admin-fund-form" class="space-y-3 text-xs">
                     <div class="p-3 rounded-xl bg-slate-100 text-slate-800">
-                        <p class="font-bold">${target.name} (${target.email})</p>
+                        <p class="font-bold">${target.name} (${target.email || target.phone || target.id})</p>
                         <p class="text-slate-500">Current: Checking ${formatUSD(target.checkingBalance)} • Savings ${formatUSD(target.savingsBalance)}</p>
                     </div>
                     <div>
@@ -2322,6 +2323,7 @@
             }
             if (btn.dataset.adminFund) return openAdminFundModal(btn.dataset.adminFund);
             if (btn.dataset.adminToggle) {
+                loadAccountsRegistry();
                 const u = state.accountsRegistry.find(a => a.id === btn.dataset.adminToggle);
                 if (u) {
                     u.status = u.status === 'disabled' ? 'active' : 'disabled';
@@ -2332,12 +2334,13 @@
                 return;
             }
             if (btn.dataset.adminDelete) {
+                loadAccountsRegistry();
                 const u = state.accountsRegistry.find(a => a.id === btn.dataset.adminDelete);
                 if (!u) return;
                 state.accountsRegistry = state.accountsRegistry.filter(a => a.id !== btn.dataset.adminDelete);
                 storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
                 renderAdminDashboard();
-                showToast('Deleted account: ' + u.email);
+                showToast('Deleted account: ' + (u.email || u.id));
                 return;
             }
             if (btn.id === 'toggle-balance-btn') { state.balanceHidden = !state.balanceHidden; return updateBalancesUI(); }
@@ -2354,6 +2357,12 @@
 
         const adminSearch = document.getElementById('admin-search-input');
         if (adminSearch) adminSearch.addEventListener('input', renderAdminDashboard);
+
+        window.addEventListener('storage', (ev) => {
+            if (ev.key === REGISTRY_KEY && !document.getElementById('admin-app').classList.contains('hidden')) {
+                renderAdminDashboard();
+            }
+        });
 
         document.getElementById('login-form').addEventListener('submit', (e) => {
             e.preventDefault();
