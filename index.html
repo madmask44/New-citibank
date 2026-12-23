@@ -2519,5 +2519,19 @@
     })();
     </script>
     <!--End of Tawk.to Script-->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://dmwzuxgetedfsvogtrvs.supabase.co";
+
+const SUPABASE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+console.log("Northstar Bank connected to Supabase!");
+</script>
 </body>
 </html>
