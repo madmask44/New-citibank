@@ -83,18 +83,46 @@
             box-shadow: 0 6px 16px rgba(0, 214, 50, 0.35);
             display: flex; align-items: center; justify-content: center;
         }
+        /* Segmented 4-Box PIN Input + Custom Secure Numeric Keypad Bottom Sheet */
+        @keyframes sheetSlideUp {
+            from { transform: translateY(100%); opacity: 0.6; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .pin-bottom-sheet { animation: sheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .pin-box {
-            width: 3.4rem; height: 3.8rem; border-radius: 1rem; border: 2px solid #cbd5e1;
-            background-color: #f8fafc; font-size: 1.5rem; font-weight: 800; color: #050d1c;
+            width: 3.6rem; height: 3.9rem; border-radius: 0.95rem; border: 2px solid #e2e8f0;
+            background-color: #f1f5f9; font-size: 1.65rem; font-weight: 800; color: #071426;
             display: flex; align-items: center; justify-content: center;
+            transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
         }
         .pin-box.filled { background-color: #ffffff; border-color: #0b1e3b; }
-        .pin-box.active { border-color: #10b981; background-color: #ecfdf5; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
-        .pin-key {
-            height: 3.35rem; border-radius: 1rem; background-color: #f1f5f9; color: #050d1c;
-            font-size: 1.2rem; font-weight: 700; border: 1px solid #e2e8f0;
+        .pin-box.active {
+            border-color: #10b981;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
         }
-        .pin-key:active { transform: scale(0.96); background-color: #d1fae5; border-color: #10b981; }
+        .pin-cursor {
+            display: inline-block; width: 2.5px; height: 1.65rem; background-color: #10b981;
+            border-radius: 2px; animation: ppCursorBlink 1s infinite;
+        }
+        .secure-key {
+            height: 3.55rem; border-radius: 0.9rem; background-color: #ffffff; color: #071426;
+            font-size: 1.35rem; font-weight: 700; border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 6px rgba(7, 20, 38, 0.06);
+            display: flex; align-items: center; justify-content: center;
+            transition: transform 0.08s ease, background-color 0.12s ease;
+        }
+        .secure-key:active { transform: scale(0.95); background-color: #ecfdf5; border-color: #10b981; }
+        .otp-box {
+            width: 2.75rem; height: 3.25rem; border-radius: 0.85rem;
+            border: 2px solid #cbd5e1; background-color: #f8fafc;
+            text-align: center; font-size: 1.35rem; font-weight: 800; color: #071426;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        .otp-box:focus {
+            outline: none; border-color: #1d4ed8; background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+        }
         @keyframes ppCursorBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
         .pp-cursor {
             display: inline-block; width: 3px; height: 2.35rem; background-color: #050d1c;
@@ -123,6 +151,8 @@
             var sp = document.getElementById('signup-panel');
             var tl = document.getElementById('auth-tab-login');
             var ts = document.getElementById('auth-tab-signup');
+            var headerTitle = document.getElementById('auth-header-title');
+            var headerSub = document.getElementById('auth-header-sub');
             if (lf) lf.classList.toggle('hidden', !isLogin);
             if (sp) sp.classList.toggle('hidden', isLogin);
             if (tl) tl.className = isLogin
@@ -131,6 +161,11 @@
             if (ts) ts.className = !isLogin
                 ? 'py-2 rounded-xl text-xs font-bold bg-royal-600 text-white cursor-pointer'
                 : 'py-2 rounded-xl text-xs font-bold text-slate-700 cursor-pointer';
+            if (headerTitle) headerTitle.textContent = isLogin ? 'North star Bank — Log In' : 'Open a Northstar Account';
+            if (headerSub) headerSub.textContent = isLogin ? 'Access your account securely' : 'Quick, secure guided registration';
+            if (!isLogin && typeof window.renderSignupStep === 'function') {
+                window.renderSignupStep();
+            }
         };
         window.openAuthModal = function (mode) {
             window.closeMobileMenu();
@@ -395,22 +430,23 @@
         </footer>
     </div>
 
+    <!-- AUTH MODAL: LOGIN + MULTI-STEP CREATE ACCOUNT WIZARD -->
     <div id="auth-modal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
-            <div class="hero-surface text-white px-5 py-4 flex items-center justify-between">
+        <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[94vh] flex flex-col">
+            <div class="hero-surface text-white px-5 py-4 flex items-center justify-between shrink-0">
                 <div>
-                    <h2 class="text-sm font-extrabold">North star Bank — Account Access</h2>
-                    <p class="text-[10px] text-slate-300">Log in or create an account</p>
+                    <h2 id="auth-header-title" class="text-sm font-extrabold">North star Bank — Account Access</h2>
+                    <p id="auth-header-sub" class="text-[10px] text-slate-300">Log in or create an account</p>
                 </div>
                 <button id="auth-close-btn" type="button" onclick="window.closeAuthModal()" class="w-8 h-8 rounded-xl bg-white/15 text-white font-bold text-sm cursor-pointer">✕</button>
             </div>
-            <div class="px-5 pt-4">
+            <div class="px-5 pt-4 shrink-0">
                 <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl">
                     <button id="auth-tab-login" type="button" onclick="window.switchAuthTab('login')" class="py-2 rounded-xl text-xs font-bold bg-royal-600 text-white cursor-pointer">Log In</button>
                     <button id="auth-tab-signup" type="button" onclick="window.switchAuthTab('signup')" class="py-2 rounded-xl text-xs font-bold text-slate-700 cursor-pointer">Create Account</button>
                 </div>
             </div>
-            <div class="p-5 overflow-y-auto">
+            <div class="p-5 overflow-y-auto flex-1">
                 <form id="login-form" class="space-y-3.5">
                     <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 font-semibold"></div>
                     <div>
@@ -424,44 +460,9 @@
                     <button type="submit" class="w-full py-3 rounded-xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-extrabold cursor-pointer">Log In</button>
                 </form>
 
-                <div id="signup-panel" class="hidden space-y-3">
-                    <form id="signup-form" class="space-y-3">
-                        <input id="signup-name" type="text" required placeholder="Full Legal Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                        <input id="signup-phone" type="tel" required placeholder="Phone Number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                        <input id="signup-email" type="email" required placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                        <div class="grid grid-cols-2 gap-2">
-                            <input id="signup-dob" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
-                            <input id="signup-address" type="text" required placeholder="Residential Address" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs">
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <input id="signup-pin" type="password" inputmode="numeric" pattern="\d{4}" maxlength="4" minlength="4" required placeholder="Create 4-Digit PIN" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono tracking-widest">
-                            <select id="signup-card-network" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 bg-white">
-                                <option value="Visa">Online Card: Visa</option>
-                                <option value="Mastercard">Online Card: Mastercard</option>
-                            </select>
-                        </div>
-                        <label for="signup-id-file" class="flex items-center gap-3 p-3 rounded-2xl border-2 border-dashed border-royal-600/50 bg-blue-50/50 cursor-pointer">
-                            <span class="w-9 h-9 rounded-xl border-2 border-navy-950 bg-white text-navy-950 font-black text-lg flex items-center justify-center shrink-0">+</span>
-                            <div class="min-w-0 flex-1">
-                                <p id="signup-id-label" class="text-xs font-bold text-navy-950 truncate">Put your ID card here</p>
-                                <p class="text-[10px] text-slate-500">Verification before account entry</p>
-                            </div>
-                            <img id="signup-id-preview" alt="ID preview" class="hidden w-12 h-9 rounded-lg object-cover border border-slate-300 shrink-0">
-                        </label>
-                        <input id="signup-id-file" type="file" accept="image/*" class="hidden">
-                        <input id="signup-passcode" type="password" minlength="6" required placeholder="Create Passcode / Password (min. 6 chars)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-                        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold cursor-pointer">Verify ID &amp; Send 6-Digit Code</button>
-                    </form>
-
-                    <div id="signup-otp-step" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                        <div class="text-center space-y-1">
-                            <p class="text-xs font-extrabold text-navy-950">6-Digit Verification Code Sent</p>
-                            <p id="signup-otp-sent-to" class="text-[11px] text-slate-600"></p>
-                            <p class="text-[11px] font-mono text-emerald-700">Demo Code: <strong id="signup-otp-demo-code"></strong></p>
-                        </div>
-                        <input id="signup-otp-input" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-center text-base font-mono font-bold tracking-widest">
-                        <button id="signup-otp-verify-btn" type="button" class="w-full py-3 rounded-xl bg-navy-950 text-white text-sm font-extrabold cursor-pointer">Verify &amp; Open Account ($0.00)</button>
-                    </div>
+                <!-- MULTI-STEP REGISTRATION WIZARD -->
+                <div id="signup-panel" class="hidden">
+                    <div id="signup-wizard-root" class="space-y-4"></div>
                 </div>
             </div>
         </div>
@@ -727,7 +728,56 @@
         </div>
     </div>
 
-    <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-navy-950 text-white text-xs font-semibold shadow-xl border border-emerald-400/30 max-w-sm text-center"></div>
+    <!-- BOTTOM SHEET MODAL: ENTER PAYMENT PIN (SEGMENTED 4-BOX + CUSTOM SECURE NUMERIC KEYPAD) -->
+    <div id="pin-sheet-backdrop" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-[2px] z-[70] flex items-end justify-center">
+        <div class="pin-bottom-sheet w-full max-w-md bg-white rounded-t-[2rem] shadow-2xl overflow-hidden flex flex-col">
+            <div class="relative px-5 py-4 border-b border-slate-100 flex items-center justify-center">
+                <button id="pin-sheet-close-btn" type="button" aria-label="Close" class="absolute left-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold text-sm flex items-center justify-center cursor-pointer">✕</button>
+                <h3 id="pin-sheet-title" class="text-base font-extrabold text-navy-950">Enter Payment PIN</h3>
+            </div>
+
+            <div class="px-5 pt-5 pb-4 text-center space-y-3">
+                <p id="pin-sheet-subtitle" class="text-xs font-medium text-slate-500">Enter your 4-digit security PIN</p>
+                <div id="pin-sheet-context" class="hidden mx-auto max-w-xs p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-950"></div>
+
+                <div id="pin-sheet-boxes" class="flex items-center justify-center gap-3.5 py-2">
+                    <div class="pin-box active"><span class="pin-cursor"></span></div>
+                    <div class="pin-box"></div>
+                    <div class="pin-box"></div>
+                    <div class="pin-box"></div>
+                </div>
+                <p id="pin-sheet-error" class="text-xs font-semibold text-rose-600 min-h-[1rem]"></p>
+            </div>
+
+            <div class="bg-slate-100 px-3.5 pt-3 pb-6 space-y-2.5 border-t border-slate-200">
+                <div class="flex items-center justify-center gap-1.5 text-[11px] font-bold text-slate-500 pb-0.5">
+                    <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14.5l-3.5-3.5 1.41-1.41L11 13.67l4.59-4.59L17 10.5l-6 6z"/>
+                    </svg>
+                    <span>Secure Numeric Keypad</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5">
+                    <button type="button" data-sheet-key="1" class="secure-key cursor-pointer">1</button>
+                    <button type="button" data-sheet-key="2" class="secure-key cursor-pointer">2</button>
+                    <button type="button" data-sheet-key="3" class="secure-key cursor-pointer">3</button>
+                    <button type="button" data-sheet-key="4" class="secure-key cursor-pointer">4</button>
+                    <button type="button" data-sheet-key="5" class="secure-key cursor-pointer">5</button>
+                    <button type="button" data-sheet-key="6" class="secure-key cursor-pointer">6</button>
+                    <button type="button" data-sheet-key="7" class="secure-key cursor-pointer">7</button>
+                    <button type="button" data-sheet-key="8" class="secure-key cursor-pointer">8</button>
+                    <button type="button" data-sheet-key="9" class="secure-key cursor-pointer">9</button>
+                    <button type="button" data-sheet-key="0" class="secure-key col-span-2 cursor-pointer">0</button>
+                    <button type="button" data-sheet-action="back" aria-label="Delete" class="secure-key cursor-pointer">
+                        <svg class="w-6 h-6 text-navy-950" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[80] px-4 py-2.5 rounded-2xl bg-navy-950 text-white text-xs font-semibold shadow-xl border border-emerald-400/30 max-w-sm text-center"></div>
 
     <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -749,6 +799,19 @@
             smsAlerts: false, lowBalanceThreshold: 500, p2pReceipts: true
         };
 
+        const COUNTRIES = [
+            { code: 'US', flag: '🇺🇸', dial: '+1', name: 'United States' },
+            { code: 'NG', flag: '🇳🇬', dial: '+234', name: 'Nigeria' },
+            { code: 'GB', flag: '🇬🇧', dial: '+44', name: 'United Kingdom' },
+            { code: 'CA', flag: '🇨🇦', dial: '+1', name: 'Canada' },
+            { code: 'GH', flag: '🇬🇭', dial: '+233', name: 'Ghana' },
+            { code: 'ZA', flag: '🇿🇦', dial: '+27', name: 'South Africa' },
+            { code: 'KE', flag: '🇰🇪', dial: '+254', name: 'Kenya' },
+            { code: 'IN', flag: '🇮🇳', dial: '+91', name: 'India' },
+            { code: 'DE', flag: '🇩🇪', dial: '+49', name: 'Germany' },
+            { code: 'FR', flag: '🇫🇷', dial: '+33', name: 'France' }
+        ];
+
         function generateCardNumber(network) {
             const prefix = network === 'Mastercard' ? '5412' : '4532';
             let digits = prefix;
@@ -768,18 +831,39 @@
         }
 
         const state = {
-            pendingIdDataUrl: '',
-            pendingSignupAccount: null,
-            pendingOtpCode: '',
             balanceHidden: false,
             cardDetailsRevealed: false,
             activeMuiKey: '',
             pendingTx: null,
             pinDigits: [],
+            pinSheetCallback: null,
+            pinSheetMaxDigits: 4,
             accountsRegistry: [],
             qrStream: null,
             qrTimer: null,
             adminShowPasswords: false,
+            signup: {
+                step: 1,
+                method: 'phone', // 'phone' | 'email'
+                firstName: '',
+                surname: '',
+                dob: '',
+                gender: '',
+                countryCode: 'US',
+                dialCode: '+1',
+                phone: '',
+                email: '',
+                password: '',
+                showPassword: false,
+                otpCode: '',
+                otpEntered: ['', '', '', '', '', ''],
+                otpSeconds: 60,
+                otpTimer: null,
+                paymentPin: '',
+                createdAccount: null,
+                loading: false,
+                errors: {}
+            },
             user: {
                 id: 'APX-482190',
                 name: 'Nikki J.',
@@ -1022,6 +1106,560 @@
         }
         window.closeModal = closeModal;
 
+        // ============================================================
+        // BOTTOM SHEET PIN MODAL (SEGMENTED 4-BOX + SECURE KEYPAD)
+        // ============================================================
+        function renderPinSheetBoxes() {
+            const digits = state.pinDigits || [];
+            const activeIdx = Math.min(digits.length, 3);
+            document.querySelectorAll('#pin-sheet-boxes .pin-box').forEach((box, idx) => {
+                const filled = idx < digits.length;
+                box.classList.toggle('filled', filled);
+                box.classList.toggle('active', idx === activeIdx && digits.length < 4);
+                if (filled) {
+                    box.innerHTML = '•';
+                } else if (idx === activeIdx && digits.length < 4) {
+                    box.innerHTML = '<span class="pin-cursor"></span>';
+                } else {
+                    box.innerHTML = '';
+                }
+            });
+        }
+
+        function openPinBottomSheet(options) {
+            state.pinDigits = [];
+            state.pinSheetCallback = options.onComplete || null;
+            const titleEl = document.getElementById('pin-sheet-title');
+            const subEl = document.getElementById('pin-sheet-subtitle');
+            const ctxEl = document.getElementById('pin-sheet-context');
+            const errEl = document.getElementById('pin-sheet-error');
+
+            if (titleEl) titleEl.textContent = options.title || 'Enter Payment PIN';
+            if (subEl) subEl.textContent = options.subtitle || 'Enter your 4-digit security PIN';
+            if (errEl) errEl.textContent = '';
+            if (ctxEl) {
+                if (options.contextHtml) {
+                    ctxEl.innerHTML = options.contextHtml;
+                    ctxEl.classList.remove('hidden');
+                } else {
+                    ctxEl.classList.add('hidden');
+                }
+            }
+            renderPinSheetBoxes();
+            document.getElementById('pin-sheet-backdrop').classList.remove('hidden');
+        }
+
+        function closePinBottomSheet() {
+            document.getElementById('pin-sheet-backdrop').classList.add('hidden');
+            state.pinDigits = [];
+            state.pinSheetCallback = null;
+        }
+
+        function setPinSheetError(msg) {
+            const errEl = document.getElementById('pin-sheet-error');
+            if (errEl) errEl.textContent = msg || '';
+        }
+
+        document.getElementById('pin-sheet-close-btn').addEventListener('click', closePinBottomSheet);
+        document.getElementById('pin-sheet-backdrop').addEventListener('click', (e) => {
+            if (e.target.id === 'pin-sheet-backdrop') closePinBottomSheet();
+        });
+        document.querySelectorAll('[data-sheet-key]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (state.pinDigits.length >= 4) return;
+                state.pinDigits.push(btn.dataset.sheetKey);
+                setPinSheetError('');
+                renderPinSheetBoxes();
+                if (state.pinDigits.length === 4 && typeof state.pinSheetCallback === 'function') {
+                    const entered = state.pinDigits.join('');
+                    const cb = state.pinSheetCallback;
+                    setTimeout(() => cb(entered), 120);
+                }
+            });
+        });
+        const sheetBackBtn = document.querySelector('[data-sheet-action="back"]');
+        if (sheetBackBtn) {
+            sheetBackBtn.addEventListener('click', () => {
+                if (!state.pinDigits.length) return;
+                state.pinDigits.pop();
+                setPinSheetError('');
+                renderPinSheetBoxes();
+            });
+        }
+
+        // ============================================================
+        // MULTI-STEP REGISTRATION WIZARD (STEPS 1 -> 8)
+        // ============================================================
+        function clearOtpTimer() {
+            if (state.signup.otpTimer) {
+                clearInterval(state.signup.otpTimer);
+                state.signup.otpTimer = null;
+            }
+        }
+
+        function startOtpCountdown() {
+            clearOtpTimer();
+            state.signup.otpSeconds = 60;
+            state.signup.otpTimer = setInterval(() => {
+                state.signup.otpSeconds = Math.max(0, state.signup.otpSeconds - 1);
+                const el = document.getElementById('sg-otp-timer');
+                const resendBtn = document.getElementById('sg-otp-resend-btn');
+                if (el) el.textContent = state.signup.otpSeconds + 's';
+                if (resendBtn) {
+                    resendBtn.disabled = state.signup.otpSeconds > 0;
+                    resendBtn.className = state.signup.otpSeconds > 0
+                        ? 'text-xs font-bold text-slate-400 cursor-not-allowed'
+                        : 'text-xs font-bold text-royal-600 underline cursor-pointer';
+                }
+                if (state.signup.otpSeconds === 0) clearOtpTimer();
+            }, 1000);
+        }
+
+        function getPasswordStrength(pw) {
+            const s = String(pw || '');
+            let score = 0;
+            if (s.length >= 8) score++;
+            if (/[A-Z]/.test(s)) score++;
+            if (/[0-9]/.test(s)) score++;
+            if (/[^A-Za-z0-9]/.test(s)) score++;
+            const labels = ['Too weak', 'Weak', 'Fair', 'Good', 'Strong'];
+            const colors = ['bg-rose-500', 'bg-rose-500', 'bg-amber-500', 'bg-blue-500', 'bg-emerald-500'];
+            return { score, label: labels[score], color: colors[score] };
+        }
+
+        function getSignupStepOrder() {
+            // 1: Name, 2: DOB, 3: Gender, 4: Mobile, 5: Email (optional), 6: Password, 7: Verify, 8: Success
+            const steps = [1, 2, 3, 4];
+            if (state.signup.method === 'email') steps.push(5);
+            steps.push(6, 7, 8);
+            return steps;
+        }
+
+        function finishAccountCreation(pin) {
+            const sg = state.signup;
+            const fullName = `${sg.firstName.trim()} ${sg.surname.trim()}`.trim();
+            const fullPhone = sg.phone.trim() ? `${sg.dialCode} ${sg.phone.trim()}` : '';
+            const finalEmail = sg.email.trim() || '';
+            const newId = 'APX-' + String(Math.floor(100000 + Math.random() * 900000));
+
+            const created = sanitizeUser({
+                id: newId,
+                name: fullName,
+                role: 'user',
+                status: 'active',
+                email: finalEmail || (newId.toLowerCase() + '@northstarbank.app'),
+                phone: fullPhone,
+                gender: sg.gender,
+                passcode: sg.password,
+                transactionPin: pin,
+                cardNetwork: 'Visa',
+                cardNumber: generateCardNumber('Visa'),
+                cardCvv: generateCvv(),
+                avatarUrl: '',
+                idCardUrl: '',
+                checkingBalance: 0,
+                savingsBalance: 0,
+                settings: Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), { dob: sg.dob }),
+                transactions: []
+            });
+
+            loadAccountsRegistry();
+            state.accountsRegistry.unshift(created);
+            storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
+            sg.paymentPin = pin;
+            sg.createdAccount = created;
+            closePinBottomSheet();
+            sg.step = 8;
+            renderSignupStep();
+        }
+
+        function renderSignupStep() {
+            const root = document.getElementById('signup-wizard-root');
+            if (!root) return;
+            const sg = state.signup;
+            const order = getSignupStepOrder();
+            const idx = Math.max(0, order.indexOf(sg.step));
+            const pct = Math.round(((idx + 1) / order.length) * 100);
+            const errs = sg.errors || {};
+
+            const headerBar = sg.step === 8 ? '' : `
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <button id="sg-back-btn" type="button" ${sg.step === 1 ? 'disabled' : ''} class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 disabled:opacity-35 text-navy-950 flex items-center justify-center font-bold cursor-pointer" aria-label="Back">←</button>
+                        <span class="text-[11px] font-bold text-slate-500">Step ${idx + 1} of ${order.length}</span>
+                        <span class="w-9"></span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                        <div class="h-full bg-royal-600 rounded-full transition-all duration-300" style="width:${pct}%"></div>
+                    </div>
+                </div>
+            `;
+
+            if (sg.loading) {
+                root.innerHTML = `
+                    ${headerBar}
+                    <div class="py-14 flex flex-col items-center justify-center text-center space-y-3">
+                        <div class="w-11 h-11 rounded-full border-4 border-slate-200 border-t-royal-600 animate-spin"></div>
+                        <p class="text-sm font-bold text-navy-950">Please wait...</p>
+                        <p class="text-xs text-slate-500">Processing securely</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let body = '';
+
+            if (sg.step === 1) {
+                body = `
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-black text-navy-950 tracking-tight">What's your name?</h3>
+                        <p class="text-xs text-slate-500">Enter the name you use in real life.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">First name</label>
+                            <input id="sg-first-name" type="text" value="${sg.firstName}" placeholder="First name" class="w-full px-3.5 py-3 rounded-xl border ${errs.firstName ? 'border-rose-500 bg-rose-50/40' : 'border-slate-300'} text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
+                            ${errs.firstName ? `<p class="text-[11px] font-semibold text-rose-600 mt-1">${errs.firstName}</p>` : ''}
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Surname</label>
+                            <input id="sg-surname" type="text" value="${sg.surname}" placeholder="Surname" class="w-full px-3.5 py-3 rounded-xl border ${errs.surname ? 'border-rose-500 bg-rose-50/40' : 'border-slate-300'} text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
+                            ${errs.surname ? `<p class="text-[11px] font-semibold text-rose-600 mt-1">${errs.surname}</p>` : ''}
+                        </div>
+                    </div>
+                    <button id="sg-next-btn" type="button" class="w-full py-3.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-extrabold shadow-md shadow-blue-600/20 cursor-pointer">Next</button>
+                `;
+            } else if (sg.step === 2) {
+                body = `
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-black text-navy-950 tracking-tight">What's your date of birth?</h3>
+                        <p class="text-xs text-slate-500">Provide your correct date of birth to verify your identity and keep your account secure.</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Date of birth</label>
+                        <input id="sg-dob" type="date" value="${sg.dob}" class="w-full px-3.5 py-3 rounded-xl border ${errs.dob ? 'border-rose-500 bg-rose-50/40' : 'border-slate-300'} text-sm bg-white focus:outline-none focus:ring-2 focus:ring-royal-600">
+                        ${errs.dob ? `<p class="text-[11px] font-semibold text-rose-600 mt-1">${errs.dob}</p>` : ''}
+                    </div>
+                    <button id="sg-next-btn" type="button" class="w-full py-3.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-extrabold shadow-md shadow-blue-600/20 cursor-pointer">Next</button>
+                `;
+            } else if (sg.step === 3) {
+                const opts = ['Female', 'Male', 'More options'];
+                body = `
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-black text-navy-950 tracking-tight">What's your gender?</h3>
+                        <p class="text-xs text-slate-500">You can change who sees this or update your selection later in Profile Settings.</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 divide-y divide-slate-200 overflow-hidden bg-white">
+                        ${opts.map(opt => `
+                            <label class="flex items-center justify-between px-4 py-3.5 cursor-pointer hover:bg-slate-50">
+                                <span class="text-sm font-semibold text-navy-950">${opt}</span>
+                                <input type="radio" name="sg-gender" value="${opt}" ${sg.gender === opt ? 'checked' : ''} class="w-5 h-5 accent-royal-600 cursor-pointer">
+                            </label>
+                        `).join('')}
+                    </div>
+                    ${errs.gender ? `<p class="text-[11px] font-semibold text-rose-600 -mt-2">${errs.gender}</p>` : ''}
+                    <button id="sg-next-btn" type="button" class="w-full py-3.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-extrabold shadow-md shadow-blue-600/20 cursor-pointer">Next</button>
+                `;
+            } else if (sg.step === 4) {
+                const countryOpts = COUNTRIES.map(c => `<option value="${c.code}" ${sg.countryCode === c.code ? 'selected' : ''}>${c.flag} ${c.dial}</option>`).join('');
+                body = `
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-black text-navy-950 tracking-tight">What's your mobile number?</h3>
+                        <p class="text-xs text-slate-500">Enter the mobile number on which you can be contacted.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="sg-country" class="px-2.5 py-3 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-navy-950 shrink-0">${countryOpts}</select>
+                        <input id="sg-phone" type="tel" inputmode="tel" value="${sg.phone}" placeholder="Mobile number" class="flex-1 min-w-0 px-3.5 py-3 rounded-xl border ${errs.phone ? 'border-rose-500 bg-rose-50/40' : 'border-slate-300'} text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
+                    </div>
+                    ${errs.phone ? `<p class="text-[11px] font-semibold text-rose-600 -mt-2">${errs.phone}</p>` : ''}
+                    <button id="sg-next-btn" type="button" class="w-full py-3.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-extrabold shadow-md shadow-blue-600/20 cursor-pointer">Next</button>
+                    <button id="sg-alt-email-btn" type="button" class="w-full py-3 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-navy-950 text-xs font-extrabold cursor-pointer">Sign up with email address</button>
+                `;
+            } else if (sg.step === 5) {
+                body = `
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-black text-navy-950 tracking-tight">What's your email address?</h3>
+                        <p class="text-xs text-slate-500">Enter the email address where you can receive your verification code.</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Email address</label>
+                        <input id="sg-email" type="email" inputmode="email" value="${sg.email}" placeholder="you@example.com" class="w-full px-3.5 py-3 rounded-xl border ${errs.email ? 'border-rose-500 bg-rose-50/40' : 'border-slate-300'} text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
+                        ${errs.email ? `<p class="text-[11px] font-semibold text-rose-600 mt-1">${errs.email}</p>` : ''}
+                    </div>
+                    <button id="sg-next-btn" type="button" class="w-full py-3.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-extrabold shadow-md shadow-blue-600/20 cursor-pointer">Next</button>
+                    <button id="sg-alt-phone-btn" type="button" class="w-full py-3 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 text-navy-950 text-xs font-extrabold cursor-pointer">Sign up with mobile number</button>
+                `;
+            } else if (sg.step === 6) {
+                const st = getPasswordStrength(sg.password);
+                body = `
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-black text-navy-950 tracking-tight">Create a password.</h3>
+                        <p class="text-xs text-slate-500">Use at least 8 characters with letters, a number, and a symbol.</p>
+                    </div>
+                    <div>
+                        <div class="relative">
+                            <input id="sg-password" type="${sg.showPassword ? 'text' : 'password'}" value="${sg.password}" placeholder="Create password" class="w-full px-3.5 py-3 pr-12 rounded-xl border ${errs.password ? 'border-rose-500 bg-rose-50/40' : 'border-slate-300'} text-sm focus:outline-none focus:ring-2 focus:ring-royal-600">
+                            <button id="sg-toggle-pw" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-600 cursor-pointer">${sg.showPassword ? 'Hide' : 'Show'}</button>
+                        </div>
+                        ${errs.password ? `<p class="text-[11px] font-semibold text-rose-600 mt-1">${errs.password}</p>` : ''}
+                        <div class="mt-2.5 space-y-1.5">
+                            <div class="flex gap-1 h-1.5">
+                                ${[1,2,3,4].map(i => `<span class="flex-1 rounded-full ${st.score >= i ? st.color : 'bg-slate-200'}"></span>`).join('')}
+                            </div>
+                            <div class="flex justify-between text-[11px] font-semibold">
+                                <span class="text-slate-500">Password strength</span>
+                                <span id="sg-pw-label" class="text-navy-950">${sg.password ? st.label : '—'}</span>
+                            </div>
+                            <ul class="text-[11px] text-slate-500 space-y-0.5 pt-1">
+                                <li class="${sg.password.length >= 8 ? 'text-emerald-600 font-semibold' : ''}">• At least 8 characters</li>
+                                <li class="${/[A-Z]/.test(sg.password) ? 'text-emerald-600 font-semibold' : ''}">• One uppercase letter</li>
+                                <li class="${/[0-9]/.test(sg.password) ? 'text-emerald-600 font-semibold' : ''}">• One number</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button id="sg-next-btn" type="button" class="w-full py-3.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-extrabold shadow-md shadow-blue-600/20 cursor-pointer">Next</button>
+                `;
+            } else if (sg.step === 7) {
+                const target = sg.method === 'email' ? sg.email : `${sg.dialCode} ${sg.phone}`;
+                body = `
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-black text-navy-950 tracking-tight">Verify your account</h3>
+                        <p class="text-xs text-slate-500">We sent a 6-digit code to <strong class="text-navy-950">${target}</strong>.</p>
+                        <p class="text-[11px] font-mono text-emerald-700">Demo Code: <strong>${sg.otpCode}</strong></p>
+                    </div>
+                    <div class="flex items-center justify-between gap-1.5 py-2">
+                        ${[0,1,2,3,4,5].map(i => `<input data-otp-idx="${i}" type="text" inputmode="numeric" maxlength="1" value="${sg.otpEntered[i] || ''}" class="otp-box">`).join('')}
+                    </div>
+                    ${errs.otp ? `<p class="text-[11px] font-semibold text-rose-600 text-center -mt-2">${errs.otp}</p>` : ''}
+                    <button id="sg-verify-btn" type="button" class="w-full py-3.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-extrabold shadow-md shadow-blue-600/20 cursor-pointer">Verify</button>
+                    <div class="flex items-center justify-between text-xs pt-1">
+                        <button id="sg-otp-resend-btn" type="button" ${sg.otpSeconds > 0 ? 'disabled' : ''} class="${sg.otpSeconds > 0 ? 'text-slate-400 cursor-not-allowed' : 'text-royal-600 underline cursor-pointer'} font-bold">Resend code (<span id="sg-otp-timer">${sg.otpSeconds}s</span>)</button>
+                        <button id="sg-change-contact-btn" type="button" class="font-bold text-slate-700 hover:text-navy-950 cursor-pointer">Change ${sg.method === 'email' ? 'email' : 'number'}</button>
+                    </div>
+                `;
+            } else if (sg.step === 8) {
+                body = `
+                    <div class="py-6 text-center space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-md shadow-emerald-200/60">
+                            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="text-2xl font-black text-navy-950 tracking-tight">Your account has been created!</h3>
+                            <p class="text-xs text-slate-600 max-w-xs mx-auto leading-relaxed">
+                                Welcome to North star Bank, <strong>${sg.firstName || 'Member'}</strong>. Your profile and Payment PIN are active and ready to use.
+                            </p>
+                        </div>
+                        <button id="sg-go-dashboard-btn" type="button" class="w-full py-3.5 rounded-2xl bg-royal-600 hover:bg-royal-700 text-white text-sm font-extrabold shadow-lg shadow-blue-600/25 cursor-pointer">Go to My Dashboard</button>
+                    </div>
+                `;
+            }
+
+            root.innerHTML = `<div class="space-y-4">${headerBar}${body}</div>`;
+            bindSignupStepEvents();
+        }
+        window.renderSignupStep = renderSignupStep;
+
+        function bindSignupStepEvents() {
+            const sg = state.signup;
+            const backBtn = document.getElementById('sg-back-btn');
+            if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                    const order = getSignupStepOrder();
+                    const idx = order.indexOf(sg.step);
+                    if (idx > 0) {
+                        sg.errors = {};
+                        clearOtpTimer();
+                        sg.step = order[idx - 1];
+                        renderSignupStep();
+                    }
+                });
+            }
+
+            if (sg.step === 1) {
+                const fn = document.getElementById('sg-first-name');
+                const sn = document.getElementById('sg-surname');
+                fn.addEventListener('input', () => { sg.firstName = fn.value; });
+                sn.addEventListener('input', () => { sg.surname = sn.value; });
+                document.getElementById('sg-next-btn').addEventListener('click', () => {
+                    sg.errors = {};
+                    if (!sg.firstName.trim()) sg.errors.firstName = 'Please enter your first name.';
+                    if (!sg.surname.trim()) sg.errors.surname = 'Please enter your surname.';
+                    if (Object.keys(sg.errors).length) return renderSignupStep();
+                    sg.step = 2;
+                    renderSignupStep();
+                });
+            } else if (sg.step === 2) {
+                const dobEl = document.getElementById('sg-dob');
+                dobEl.addEventListener('input', () => { sg.dob = dobEl.value; });
+                document.getElementById('sg-next-btn').addEventListener('click', () => {
+                    sg.errors = {};
+                    if (!sg.dob) sg.errors.dob = 'Please select your date of birth.';
+                    if (Object.keys(sg.errors).length) return renderSignupStep();
+                    sg.step = 3;
+                    renderSignupStep();
+                });
+            } else if (sg.step === 3) {
+                document.querySelectorAll('input[name="sg-gender"]').forEach(r => {
+                    r.addEventListener('change', () => { sg.gender = r.value; });
+                });
+                document.getElementById('sg-next-btn').addEventListener('click', () => {
+                    sg.errors = {};
+                    if (!sg.gender) sg.errors.gender = 'Please select an option to continue.';
+                    if (Object.keys(sg.errors).length) return renderSignupStep();
+                    sg.step = 4;
+                    renderSignupStep();
+                });
+            } else if (sg.step === 4) {
+                const cEl = document.getElementById('sg-country');
+                const pEl = document.getElementById('sg-phone');
+                cEl.addEventListener('change', () => {
+                    const found = COUNTRIES.find(c => c.code === cEl.value);
+                    if (found) { sg.countryCode = found.code; sg.dialCode = found.dial; }
+                });
+                pEl.addEventListener('input', () => { sg.phone = pEl.value; });
+                document.getElementById('sg-alt-email-btn').addEventListener('click', () => {
+                    sg.method = 'email';
+                    sg.errors = {};
+                    sg.step = 5;
+                    renderSignupStep();
+                });
+                document.getElementById('sg-next-btn').addEventListener('click', () => {
+                    sg.errors = {};
+                    const digits = sg.phone.replace(/\D/g, '');
+                    if (digits.length < 7) sg.errors.phone = 'Enter a valid mobile number (at least 7 digits).';
+                    const fullPhone = `${sg.dialCode} ${sg.phone.trim()}`;
+                    loadAccountsRegistry();
+                    if (!sg.errors.phone && state.accountsRegistry.some(a => a.phone && a.phone.replace(/\D/g, '') === fullPhone.replace(/\D/g, ''))) {
+                        sg.errors.phone = 'An account with this mobile number already exists.';
+                    }
+                    if (Object.keys(sg.errors).length) return renderSignupStep();
+                    sg.method = 'phone';
+                    sg.step = 6;
+                    renderSignupStep();
+                });
+            } else if (sg.step === 5) {
+                const eEl = document.getElementById('sg-email');
+                eEl.addEventListener('input', () => { sg.email = eEl.value; });
+                document.getElementById('sg-alt-phone-btn').addEventListener('click', () => {
+                    sg.method = 'phone';
+                    sg.errors = {};
+                    sg.step = 4;
+                    renderSignupStep();
+                });
+                document.getElementById('sg-next-btn').addEventListener('click', () => {
+                    sg.errors = {};
+                    const em = sg.email.trim();
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) sg.errors.email = 'Please enter a valid email address.';
+                    loadAccountsRegistry();
+                    if (!sg.errors.email && state.accountsRegistry.some(a => a.email && a.email.toLowerCase() === em.toLowerCase())) {
+                        sg.errors.email = 'An account with this email address already exists.';
+                    }
+                    if (Object.keys(sg.errors).length) return renderSignupStep();
+                    sg.method = 'email';
+                    sg.step = 6;
+                    renderSignupStep();
+                });
+            } else if (sg.step === 6) {
+                const pwEl = document.getElementById('sg-password');
+                const tgl = document.getElementById('sg-toggle-pw');
+                tgl.addEventListener('click', () => {
+                    sg.showPassword = !sg.showPassword;
+                    renderSignupStep();
+                });
+                pwEl.addEventListener('input', () => {
+                    sg.password = pwEl.value;
+                    const lbl = document.getElementById('sg-pw-label');
+                    if (lbl) lbl.textContent = sg.password ? getPasswordStrength(sg.password).label : '—';
+                });
+                document.getElementById('sg-next-btn').addEventListener('click', () => {
+                    sg.errors = {};
+                    if (sg.password.length < 8) sg.errors.password = 'Password must be at least 8 characters.';
+                    if (Object.keys(sg.errors).length) return renderSignupStep();
+                    sg.loading = true;
+                    renderSignupStep();
+                    setTimeout(() => {
+                        sg.loading = false;
+                        sg.otpCode = String(Math.floor(100000 + Math.random() * 900000));
+                        sg.otpEntered = ['', '', '', '', '', ''];
+                        sg.step = 7;
+                        renderSignupStep();
+                        startOtpCountdown();
+                        showToast('Verification code sent: ' + sg.otpCode);
+                    }, 700);
+                });
+            } else if (sg.step === 7) {
+                const boxes = Array.from(document.querySelectorAll('.otp-box'));
+                boxes.forEach((box, idx) => {
+                    box.addEventListener('input', () => {
+                        const val = box.value.replace(/\D/g, '').slice(-1);
+                        box.value = val;
+                        sg.otpEntered[idx] = val;
+                        if (val && boxes[idx + 1]) boxes[idx + 1].focus();
+                    });
+                    box.addEventListener('keydown', (e) => {
+                        if (e.key === 'Backspace' && !box.value && boxes[idx - 1]) {
+                            boxes[idx - 1].focus();
+                        }
+                    });
+                });
+                const resendBtn = document.getElementById('sg-otp-resend-btn');
+                if (resendBtn) {
+                    resendBtn.addEventListener('click', () => {
+                        if (sg.otpSeconds > 0) return;
+                        sg.otpCode = String(Math.floor(100000 + Math.random() * 900000));
+                        sg.otpEntered = ['', '', '', '', '', ''];
+                        startOtpCountdown();
+                        renderSignupStep();
+                        showToast('New code sent: ' + sg.otpCode);
+                    });
+                }
+                const chBtn = document.getElementById('sg-change-contact-btn');
+                if (chBtn) {
+                    chBtn.addEventListener('click', () => {
+                        clearOtpTimer();
+                        sg.step = sg.method === 'email' ? 5 : 4;
+                        renderSignupStep();
+                    });
+                }
+                document.getElementById('sg-verify-btn').addEventListener('click', () => {
+                    const code = sg.otpEntered.join('');
+                    if (code.length !== 6 || code !== sg.otpCode) {
+                        sg.errors = { otp: 'Invalid 6-digit verification code.' };
+                        return renderSignupStep();
+                    }
+                    clearOtpTimer();
+                    sg.errors = {};
+                    // Open Segmented 4-Box PIN Input + Custom Secure Numeric Keypad Bottom Sheet
+                    openPinBottomSheet({
+                        title: 'Enter Payment PIN',
+                        subtitle: 'Create your private 4-digit Payment PIN',
+                        onComplete: (pin) => {
+                            finishAccountCreation(pin);
+                        }
+                    });
+                });
+            } else if (sg.step === 8) {
+                document.getElementById('sg-go-dashboard-btn').addEventListener('click', () => {
+                    const acc = sg.createdAccount;
+                    // Reset wizard for future signups
+                    sg.step = 1;
+                    sg.firstName = '';
+                    sg.surname = '';
+                    sg.dob = '';
+                    sg.gender = '';
+                    sg.phone = '';
+                    sg.email = '';
+                    sg.password = '';
+                    sg.otpEntered = ['', '', '', '', '', ''];
+                    sg.errors = {};
+                    sg.createdAccount = null;
+                    if (acc) enterDashboardSession(acc, 'Welcome to North star Bank, ' + acc.name + '!');
+                });
+            }
+        }
+
         function enterDashboardSession(account, notice) {
             state.cardDetailsRevealed = false;
             state.user = sanitizeUser(JSON.parse(JSON.stringify(account)));
@@ -1247,94 +1885,56 @@
             }
         }
 
-        function renderPinBoxes() {
-            const digits = state.pinDigits || [];
-            const activeIdx = Math.min(digits.length, 3);
-            document.querySelectorAll('#pin-boxes .pin-box').forEach((box, idx) => {
-                const filled = idx < digits.length;
-                box.textContent = filled ? '•' : '';
-                box.classList.toggle('filled', filled);
-                box.classList.toggle('active', idx === activeIdx && digits.length < 4);
-            });
-            const btn = document.getElementById('pin-verify-btn');
-            if (btn) btn.disabled = digits.length !== 4;
-        }
-
         function startPinStep(pendingTx) {
             state.pendingTx = pendingTx;
-            state.pinDigits = [];
             const expectedPin = String(state.user.transactionPin || '').replace(/\D/g, '').slice(0, 4);
-            openModal('Transaction PIN Verification', `
-                <div class="space-y-4">
-                    <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
-                        <p class="font-bold">${pendingTx.channel}: ${pendingTx.recipient} • ${formatUSD(pendingTx.amount)}</p>
-                        <p class="text-emerald-800">Reason: ${pendingTx.reason || 'Transfer'}</p>
-                    </div>
-                    <div class="text-center space-y-2">
-                        <p class="text-xs font-semibold text-slate-600">${expectedPin ? 'Enter your private 4-digit Transaction PIN' : 'Set your private 4-digit Transaction PIN first in Settings'}</p>
-                        <div id="pin-boxes" class="flex items-center justify-center gap-3 py-1">
-                            <div class="pin-box active"></div><div class="pin-box"></div><div class="pin-box"></div><div class="pin-box"></div>
+            openPinBottomSheet({
+                title: 'Enter Payment PIN',
+                subtitle: expectedPin ? 'Enter your private 4-digit Payment PIN' : 'Set your private 4-digit PIN first in Settings',
+                contextHtml: `${pendingTx.channel}: ${pendingTx.recipient} • ${formatUSD(pendingTx.amount)}`,
+                onComplete: (enteredPin) => {
+                    if (!expectedPin || enteredPin !== expectedPin) {
+                        state.pinDigits = [];
+                        renderPinSheetBoxes();
+                        setPinSheetError(expectedPin ? 'Incorrect 4-digit Payment PIN.' : 'No private PIN configured.');
+                        return showToast('Invalid 4-digit payment PIN.');
+                    }
+                    closePinBottomSheet();
+                    const tx = state.pendingTx;
+                    openModal('Processing Transaction...', `
+                        <div class="py-7 flex flex-col items-center justify-center text-center space-y-3">
+                            <div class="w-12 h-12 rounded-full border-4 border-slate-200 border-t-emerald-600 animate-spin"></div>
+                            <p class="text-sm font-bold text-slate-900">Processing ${tx.channel} Payment...</p>
+                            <p class="text-xs text-slate-500">Verifying route to <strong>${tx.recipient}</strong></p>
                         </div>
-                        <p id="pin-feedback" class="text-xs font-semibold text-rose-600 min-h-[1rem]"></p>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2.5">
-                        ${['1','2','3','4','5','6','7','8','9'].map(d => `<button type="button" data-pin="${d}" class="pin-key cursor-pointer">${d}</button>`).join('')}
-                        <button type="button" data-pin-action="clear" class="pin-key text-xs font-bold text-slate-600 cursor-pointer">Clear</button>
-                        <button type="button" data-pin="0" class="pin-key cursor-pointer">0</button>
-                        <button type="button" data-pin-action="back" class="pin-key text-sm font-bold text-slate-700 cursor-pointer">⌫</button>
-                    </div>
-                    <button id="pin-verify-btn" type="button" disabled class="w-full py-3 rounded-xl bg-navy-950 disabled:opacity-40 text-white text-sm font-bold cursor-pointer">Verify PIN &amp; Process</button>
-                </div>
-            `);
-            document.querySelectorAll('[data-pin]').forEach(btn => btn.addEventListener('click', () => {
-                if (state.pinDigits.length >= 4) return;
-                state.pinDigits.push(btn.dataset.pin);
-                document.getElementById('pin-feedback').textContent = '';
-                renderPinBoxes();
-            }));
-            document.querySelector('[data-pin-action="clear"]').addEventListener('click', () => { state.pinDigits = []; renderPinBoxes(); });
-            document.querySelector('[data-pin-action="back"]').addEventListener('click', () => { state.pinDigits.pop(); renderPinBoxes(); });
-            document.getElementById('pin-verify-btn').addEventListener('click', () => {
-                if (!expectedPin || state.pinDigits.join('') !== expectedPin) {
-                    state.pinDigits = []; renderPinBoxes();
-                    document.getElementById('pin-feedback').textContent = expectedPin ? 'Incorrect 4-digit PIN.' : 'No private PIN configured.';
-                    return showToast('Invalid 4-digit transaction PIN.');
-                }
-                const tx = state.pendingTx;
-                openModal('Processing Transaction...', `
-                    <div class="py-7 flex flex-col items-center justify-center text-center space-y-3">
-                        <div class="w-12 h-12 rounded-full border-4 border-slate-200 border-t-emerald-600 animate-spin"></div>
-                        <p class="text-sm font-bold text-slate-900">Processing ${tx.channel} Payment...</p>
-                        <p class="text-xs text-slate-500">Verifying route to <strong>${tx.recipient}</strong></p>
-                    </div>
-                `);
-                setTimeout(() => {
-                    if (!state.pendingTx) return;
-                    openModal('Enable Transaction Safe Payment', `
-                        <form id="mui-gate-form" class="space-y-4">
-                            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1.5">
-                                <p class="font-bold text-sm">MuI Key Required</p>
-                                <p>Enter the MuI Key issued by Customer Care to release <strong>${formatUSD(tx.amount)}</strong> to <strong>${tx.recipient}</strong>.</p>
-                                <button id="gate-support-btn" type="button" class="px-3 py-1.5 rounded-lg bg-navy-950 text-white font-bold cursor-pointer">Contact Customer Support</button>
-                            </div>
-                            <input id="tx-mui-key" type="text" required placeholder="MUI-XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase">
-                            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold cursor-pointer">Enable Safe Payment &amp; Complete</button>
-                        </form>
                     `);
-                    document.getElementById('gate-support-btn').addEventListener('click', () => { closeModal(); openTawkChat(); });
-                    document.getElementById('mui-gate-form').addEventListener('submit', (ev) => {
-                        ev.preventDefault();
-                        const k = (document.getElementById('tx-mui-key').value || '').trim().toUpperCase();
-                        if (!state.activeMuiKey || k !== state.activeMuiKey) return showToast('Invalid MuI Key.');
-                        state.user.checkingBalance -= tx.amount;
-                        state.user.transactions.unshift({ title: `${tx.channel} to ${tx.recipient}`, meta: 'MuI Verified', amount: -tx.amount, type: 'expense' });
-                        state.pendingTx = null;
-                        updateBalancesUI(); renderTransactions(); saveCurrentAccountToRegistry(); closeModal();
-                        showToast('Completed ' + formatUSD(tx.amount) + ' transfer.');
-                    });
-                }, 1000);
+                    setTimeout(() => {
+                        if (!state.pendingTx) return;
+                        openModal('Enable Transaction Safe Payment', `
+                            <form id="mui-gate-form" class="space-y-4">
+                                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1.5">
+                                    <p class="font-bold text-sm">MuI Key Required</p>
+                                    <p>Enter the MuI Key issued by Customer Care to release <strong>${formatUSD(tx.amount)}</strong> to <strong>${tx.recipient}</strong>.</p>
+                                    <button id="gate-support-btn" type="button" class="px-3 py-1.5 rounded-lg bg-navy-950 text-white font-bold cursor-pointer">Contact Customer Support</button>
+                                </div>
+                                <input id="tx-mui-key" type="text" required placeholder="MUI-XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase">
+                                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 text-white text-sm font-bold cursor-pointer">Enable Safe Payment &amp; Complete</button>
+                            </form>
+                        `);
+                        document.getElementById('gate-support-btn').addEventListener('click', () => { closeModal(); openTawkChat(); });
+                        document.getElementById('mui-gate-form').addEventListener('submit', (ev) => {
+                            ev.preventDefault();
+                            const k = (document.getElementById('tx-mui-key').value || '').trim().toUpperCase();
+                            if (!state.activeMuiKey || k !== state.activeMuiKey) return showToast('Invalid MuI Key.');
+                            state.user.checkingBalance -= tx.amount;
+                            state.user.transactions.unshift({ title: `${tx.channel} to ${tx.recipient}`, meta: 'MuI Verified', amount: -tx.amount, type: 'expense' });
+                            state.pendingTx = null;
+                            updateBalancesUI(); renderTransactions(); saveCurrentAccountToRegistry(); closeModal();
+                            showToast('Completed ' + formatUSD(tx.amount) + ' transfer.');
+                        });
+                    }, 1000);
+                }
             });
-            renderPinBoxes();
         }
 
         function openTransferModal() {
@@ -1643,29 +2243,17 @@
                         return;
                     }
                     if (section === 'security') {
-                        openModal('Security & Private Transaction PIN', `
-                            <form id="update-pin-form" class="space-y-3 text-xs">
-                                <p class="text-slate-600">2FA: <strong>${cur.twoFactor ? 'Enabled' : 'Disabled'}</strong> • Face ID Passkey: <strong>${cur.faceId ? 'Enabled' : 'Disabled'}</strong></p>
-                                <div>
-                                    <label class="font-semibold text-slate-700 block mb-1">Update Private 4-Digit Transaction PIN</label>
-                                    <input id="new-private-pin" type="password" inputmode="numeric" pattern="\\d{4}" maxlength="4" minlength="4" required value="${state.user.transactionPin || ''}" placeholder="4 digits" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm tracking-widest">
-                                </div>
-                                <div class="grid grid-cols-2 gap-2">
-                                    <button type="button" id="back-to-settings-btn" class="py-2.5 rounded-xl border border-slate-300 font-bold">Back</button>
-                                    <button type="submit" class="py-2.5 rounded-xl bg-navy-950 text-white font-bold">Save PIN</button>
-                                </div>
-                            </form>
-                        `);
-                        document.getElementById('back-to-settings-btn').addEventListener('click', openSettingsModal);
-                        document.getElementById('update-pin-form').addEventListener('submit', (subEv) => {
-                            subEv.preventDefault();
-                            const pin = String(document.getElementById('new-private-pin').value || '').replace(/\D/g, '');
-                            if (pin.length !== 4) return showToast('Enter a 4-digit PIN.');
-                            state.user.transactionPin = pin;
-                            saveCurrentAccountToRegistry();
-                            syncUserUI();
-                            showToast('Private Transaction PIN updated.');
-                            openSettingsModal();
+                        openPinBottomSheet({
+                            title: 'Enter Payment PIN',
+                            subtitle: 'Choose your new 4-digit private Payment PIN',
+                            onComplete: (pin) => {
+                                state.user.transactionPin = pin;
+                                saveCurrentAccountToRegistry();
+                                syncUserUI();
+                                closePinBottomSheet();
+                                showToast('Private Payment PIN updated.');
+                                openSettingsModal();
+                            }
                         });
                         return;
                     }
@@ -1688,23 +2276,6 @@
                     document.getElementById('back-to-settings-btn').addEventListener('click', openSettingsModal);
                 });
             }
-        }
-
-        const idFileInput = document.getElementById('signup-id-file');
-        if (idFileInput) {
-            idFileInput.addEventListener('change', (e) => {
-                const file = e.target.files && e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = () => {
-                    state.pendingIdDataUrl = String(reader.result || '');
-                    document.getElementById('signup-id-label').textContent = file.name;
-                    const prev = document.getElementById('signup-id-preview');
-                    prev.src = state.pendingIdDataUrl;
-                    prev.classList.remove('hidden');
-                };
-                reader.readAsDataURL(file);
-            });
         }
 
         const avatarInput = document.getElementById('dashboard-avatar-input');
@@ -1814,6 +2385,7 @@
                 return enterAdminSession();
             }
 
+            loadAccountsRegistry();
             const match = state.accountsRegistry.find(a =>
                 (a.id && a.id.toLowerCase() === id) ||
                 (a.email && a.email.toLowerCase() === id) ||
@@ -1833,80 +2405,6 @@
             err.textContent = 'Invalid credentials. Please check your email/ID and password.';
             err.classList.remove('hidden');
         });
-
-        const signupForm = document.getElementById('signup-form');
-        if (signupForm) {
-            signupForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const name = (document.getElementById('signup-name').value || '').trim();
-                const phone = (document.getElementById('signup-phone').value || '').trim();
-                const email = (document.getElementById('signup-email').value || '').trim();
-                const dob = (document.getElementById('signup-dob').value || '').trim();
-                const address = (document.getElementById('signup-address').value || '').trim();
-                const pin = String(document.getElementById('signup-pin').value || '').replace(/\D/g, '');
-                const cardNetwork = document.getElementById('signup-card-network').value === 'Mastercard' ? 'Mastercard' : 'Visa';
-                const passcode = (document.getElementById('signup-passcode').value || '').trim();
-
-                if (pin.length !== 4) {
-                    return showToast('Please create a 4-digit private Transaction PIN.');
-                }
-
-                const newId = 'APX-' + String(Math.floor(100000 + Math.random() * 900000));
-                const otp = String(Math.floor(100000 + Math.random() * 900000));
-
-                state.pendingOtpCode = otp;
-                state.pendingSignupAccount = sanitizeUser({
-                    id: newId,
-                    name,
-                    role: 'user',
-                    status: 'active',
-                    email,
-                    phone,
-                    passcode,
-                    transactionPin: pin,
-                    cardNetwork,
-                    cardNumber: generateCardNumber(cardNetwork),
-                    cardCvv: generateCvv(),
-                    avatarUrl: '',
-                    idCardUrl: state.pendingIdDataUrl || '',
-                    checkingBalance: 0,
-                    savingsBalance: 0,
-                    settings: Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), { dob, address }),
-                    transactions: []
-                });
-
-                document.getElementById('signup-otp-sent-to').textContent = 'Sent to ' + email;
-                document.getElementById('signup-otp-demo-code').textContent = otp;
-                document.getElementById('signup-otp-input').value = '';
-                signupForm.classList.add('hidden');
-                document.getElementById('signup-otp-step').classList.remove('hidden');
-                showToast('6-digit code sent: ' + otp);
-            });
-        }
-
-        const otpVerifyBtn = document.getElementById('signup-otp-verify-btn');
-        if (otpVerifyBtn) {
-            otpVerifyBtn.addEventListener('click', () => {
-                const entered = (document.getElementById('signup-otp-input').value || '').trim();
-                if (entered !== state.pendingOtpCode || !state.pendingSignupAccount) {
-                    return showToast('Incorrect 6-digit verification code.');
-                }
-                const created = sanitizeUser(state.pendingSignupAccount);
-                state.accountsRegistry = state.accountsRegistry.filter(a => a.email.toLowerCase() !== created.email.toLowerCase());
-                state.accountsRegistry.unshift(created);
-                storageSet(REGISTRY_KEY, JSON.stringify(state.accountsRegistry));
-
-                state.pendingSignupAccount = null;
-                state.pendingOtpCode = '';
-                signupForm.reset();
-                document.getElementById('signup-id-preview').classList.add('hidden');
-                document.getElementById('signup-id-label').textContent = 'Put your ID card here';
-                document.getElementById('signup-otp-step').classList.add('hidden');
-                signupForm.classList.remove('hidden');
-
-                enterDashboardSession(created, 'Account created with $0.00 balance.');
-            });
-        }
 
         const modalBackdrop = document.getElementById('modal-backdrop');
         if (modalBackdrop) modalBackdrop.addEventListener('click', (e) => { if (e.target.id === 'modal-backdrop') closeModal(); });
